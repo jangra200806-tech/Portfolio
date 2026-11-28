@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portfolio Admin | Dashboard</title><style>
+*,*:before,*:after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050612;--bg2:#0b0d21;--card:#0f1124;--card-hover:#141633;--line:#1c1f3e;--tx:#e8eaf7;--mut:#9496b8;--p1:#a855f7;--p2:#6366f1;--p3:#22d3ee;--ok:#2dd4bf;--warn:#fbbf24;--bad:#f87171;--sh:0 20px 40px -12px rgba(0,0,0,.55);--ring:rgba(168,85,247,.35);
+  --radius:20px;--radius-sm:12px;--transition:.3s cubic-bezier(.23,1,.32,1);
+}
+html{background:var(--bg);color:var(--tx);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;overflow-x:hidden}
+body{background:transparent;min-height:100vh;display:flex}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#23264a;border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:#343763}
+
+/* ---------- Layout shell ---------- */
+.app{display:flex;width:100%;height:100vh;overflow:hidden;position:relative}
+.app::before{content:"";position:fixed;inset:0;background:
+  radial-gradient(700px 400px at 15% 0%,#4c1d9522,transparent 50%),
+  radial-gradient(600px 400px at 85% 100%,#1d4ed81a,transparent 50%),
+  radial-gradient(500px 500px at -10% 120%,#7c3aed18,transparent 50%);
+  z-index:0;pointer-events:none}
+.main{flex:1;overflow-y:auto;position:relative;z-index:1;padding:0 28px 40px;width:calc(100% - 270px)}
+
+/* ---------- Sidebar ---------- */
+aside{
+  width:270px;flex:none;height:100vh;position:fixed;top:0;left:0;z-index:30;
+  background:linear-gradient(180deg,#070818,#050612 40%,#040510);
+  border-right:1px solid var(--line);box-shadow:var(--sh);display:flex;flex-direction:column;overflow-y:auto}
+aside::after{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--p1),transparent);z-index:1}
+.brand-wrap{padding:22px 24px;display:flex;align-items:center;gap:14px;position:relative;z-index:2}
+.brand-logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--p1),var(--p2));display:grid;place-items:center;color:#fff;box-shadow:0 10px 24px -8px var(--p1);font-size:1.35rem;font-weight:800;letter-spacing:.5px}
+.brand-text{display:flex;flex-direction:column}
+.brand-text b{font-size:1.05rem;font-weight:700;letter-spacing:.3px}
+.brand-text small{font-size:.72rem;color:var(--mut);margin-top:2px}
+
+/* User mini-profile */
+.user-card{padding:18px 24px;border-bottom:1px solid var(--line);position:relative;z-index:2}
+.uc-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.uc-avatar{width:44px;height:44px;border-radius:14px;border:2px solid #1f234a;background:var(--card);display:grid;place-items:center;color:var(--p3);font-weight:800;font-size:1.2rem;overflow:hidden;position:relative}
+.uc-avatar img{width:100%;height:100%;object-fit:cover;position:relative;z-index:2}
+.uc-avatar .ini-ov{position:relative;z-index:2}
+.uc-status{width:10px;height:10px;border-radius:50%;background:var(--ok);border:2px solid var(--bg);box-shadow:0 0 0 2px var(--ok);position:absolute;bottom:2px;right:2px}
+.uc-info .uc-name{font-weight:600;font-size:.88rem;letter-spacing:.2px}
+.uc-info .uc-role{font-size:.72rem;color:var(--mut);margin-top:1px}
+.uc-email{font-size:.66rem;color:var(--mut);margin-top:6px;word-break:break-all;line-height:1.3}
+
+/* Navigation */
+.nav-wrap{padding:14px 16px;flex:1;overflow-y:auto;position:relative;z-index:2}
+.nav-sect{font-size:.68rem;text-transform:uppercase;letter-spacing:1px;color:var(--mut);padding:0 18px 8px;margin-bottom:10px;font-weight:700}
+#nav{display:flex;flex-direction:column;gap:6px}
+#nav a{
+  display:flex;align-items:center;gap:14px;padding:10px 16px;border-radius:var(--radius-sm);color:var(--mut);font-size:.86rem;font-weight:500;transition:var(--transition);border:1px solid transparent;position:relative;overflow:hidden}
+#nav a::before{content:"";position:absolute;inset:0;border-radius:var(--radius-sm);background:linear-gradient(90deg,var(--p1),var(--p2));opacity:0;transform:scaleX(0);transform-origin:left;transition:var(--transition);z-index:0}
+#nav a span{position:relative;z-index:1}
+#nav a:hover{color:#fff;background:#121432;border-color:#23264a}
+#nav a.on{color:#fff;background:linear-gradient(90deg,#341f6a,#1e1b4b);border-color:var(--p1);box-shadow:0 0 0 1px var(--ring)}
+#nav a.on::before{opacity:.55;transform:scaleX(1)}
+#nav i{font-style:normal;margin-left:auto;font-size:.72rem;background:#161834;padding:2px 8px;border-radius:10px;color:#a5b4fc;z-index:1}
+.nav-spacer{flex:1}
+
+/* Footer mini */
+.nav-foot{padding:16px 20px;border-top:1px solid var(--line);position:relative;z-index:2}
+.theme-row{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:.82rem;color:var(--mut)}
+.theme-row b{font-size:1.2rem}
+.sw{width:42px;height:24px;border-radius:12px;border:1px solid var(--line);background:#161834;position:relative;cursor:pointer;transition:var(--transition)}
+.sw::after{content:"";position:absolute;top:2px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:var(--transition);box-shadow:0 2px 4px rgba(0,0,0,.3)}
+[data-theme=dark] .sw{background:var(--p1);border-color:var(--p1)}[data-theme=dark] .sw::after{left:21px}
+.logout{width:100%;margin-top:12px;background:transparent;border:1px solid var(--line);color:var(--mut);padding:10px 16px;border-radius:var(--radius-sm);font-size:.82rem;font-weight:500;cursor:pointer;transition:var(--transition);display:flex;align-items:center;gap:10px}
+.logout:hover{color:#fff;border-color:#f87171;background:rgba(248,113,113,.1)}
+
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:14px 0;display:flex;align-items:center;gap:14px}
+.menu-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);display:grid;place-items:center;cursor:pointer;font-size:1.2rem;transition:var(--transition);box-shadow:0 8px 16px -8px rgba(0,0,0,.4)}
+.menu-btn:hover{background:var(--card-hover);border-color:var(--p1);color:var(--p1)}
+.search{flex:1;max-width:620px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 16px;box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}
+.search svg{flex:none;width:18px;height:18px;color:var(--mut)}
+.search input{flex:1;border:0;background:none;padding:10px 0;outline:0;color:var(--tx);font-size:.86rem}
+.top-actions{display:flex;gap:10px}
+.notif{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);display:grid;place-items:center;cursor:pointer;position:relative;transition:var(--transition)}
+.notif:hover{background:var(--card-hover);border-color:var(--p1);color:var(--p1)}
+.notif .dot{position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:var(--bad);border:2px solid var(--bg);box-shadow:0 0 0 2px var(--bad);transform:scale(.85);transition:var(--transition)}
+.notif .dot.show{transform:scale(1)}
+.user-btn{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:12px;cursor:pointer;transition:var(--transition)}
+.user-btn:hover{border-color:var(--p1)}
+.user-avatar{width:34px;height:34px;border-radius:10px;border:2px solid var(--line);background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem;overflow:hidden;position:relative}
+.user-avatar img{width:100%;height:100%;object-fit:cover;position:relative;z-index:2}
+.user-avatar .ini-ov{position:relative;z-index:2}
+.user-meta{display:flex;flex-direction:column;min-width:0}
+.user-name{font-weight:600;font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-email{font-size:.68rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Page header ---------- */
+.page-head{margin:30px 0 26px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.page-head h1{font-size:1.9rem;font-weight:700;letter-spacing:-.4px}
+.page-head .sub{font-size:.88rem;color:var(--mut);margin-top:4px}
+.add-btn{background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;border:0;border-radius:14px;padding:10px 20px;font-weight:600;cursor:pointer;transition:var(--transition);box-shadow:0 10px 20px -6px var(--p1);display:flex;align-items:center;gap:8px;font-size:.88rem}
+.add-btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px -8px var(--p1);filter:brightness(1.1)}
+.add-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+/* ---------- Cards & stats ---------- */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:26px}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative;overflow:hidden;transition:var(--transition);box-shadow:0 10px 24px -12px rgba(0,0,0,.4)}
+.stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--p1),var(--p2),var(--p3))}
+.stat:hover{background:var(--card-hover);border-color:#2d3163;transform:translateY(-4px);box-shadow:0 18px 36px -14px rgba(0,0,0,.5)}
+.stat .ic{width:46px;height:46px;border-radius:14px;background:#161834;color:var(--p3);display:grid;place-items:center;font-size:1.4rem;margin-bottom:14px;border:1px solid var(--line);box-shadow:0 6px 12px -6px rgba(0,0,0,.3)}
+.stat b{font-size:2rem;line-height:1;font-weight:700;letter-spacing:-.5px;margin-bottom:6px;display:block}
+.stat span{font-size:.82rem;color:var(--mut)}
+.stat .trend{font-size:.74rem;margin-top:4px;display:flex;align-items:center;gap:6px}
+.stat .trend.up{color:var(--ok)}.stat .trend.down{color:var(--bad)}
+.stat .spark{position:absolute;right:20px;bottom:20px;width:60px;height:24px;opacity:.35}
+
+/* Generic card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative;transition:var(--transition);box-shadow:0 10px 24px -12px rgba(0,0,0,.4);overflow:hidden}
+.card:hover{background:var(--card-hover);border-color:#2d3163}
+.card h3{font-size:1.05rem;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.card h3 .ic{font-size:1.2rem;color:var(--p1)}
+.card .head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+
+/* Grid layouts */
+.g2{display:grid;grid-template-columns:1.7fr 1fr;gap:20px;margin-bottom:24px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:24px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.tile{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;cursor:pointer;transition:var(--transition);display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;inset:0;border-radius:16px;background:linear-gradient(135deg,transparent,rgba(168,85,247,.08));opacity:0;transition:var(--transition)}
+.tile:hover{background:var(--card-hover);border-color:#2d3163;transform:translateY(-3px);box-shadow:0 14px 28px -10px rgba(0,0,0,.4)}
+.tile:hover::before{opacity:1}
+.tile .ic{font-size:1.8rem}
+.tile b{font-size:.95rem;font-weight:600}
+.tile span{font-size:.76rem;color:var(--mut);line-height:1.4}
+
+/* Chart container */
+.chart-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative}
+.chart-wrap svg{width:100%;height:140px;display:block}
+
+/* Table / rows */
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #161834;transition:var(--transition)}
+.row:last-child{border-bottom:0}
+.row:hover{background:#121432;border-radius:12px;padding-left:10px}
+.row img{width:48px;height:48px;object-fit:cover;border-radius:10px;background:#161834;border:1px solid var(--line);flex:none}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem}
+.row .t small{color:var(--mut);font-size:.78rem;display:block;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:34ch}
+.row .status{font-size:.72rem;padding:3px 10px;border-radius:10px;background:#161834;color:#a5b4fc;border:1px solid #23264a;flex:none}
+.row .status.pub{background:rgba(45,212,191,.12);color:var(--ok);border-color:rgba(45,212,191,.35)}
+.row .act{display:flex;gap:8px}
+.btn{background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;border:0;border-radius:12px;padding:8px 16px;font-weight:600;cursor:pointer;transition:var(--transition);font-size:.84rem;box-shadow:0 8px 16px -6px var(--p1)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 12px 24px -8px var(--p1)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn.sec{background:transparent;color:var(--mut);border:1px solid var(--line);box-shadow:none}
+.btn.sec:hover{color:#fff;border-color:#2d3163;background:#161834}
+.btn.del{background:transparent;color:var(--mut);border:1px solid var(--line)}
+.btn.del:hover{color:#fff;border-color:var(--bad);background:rgba(248,113,113,.12)}
+.btn.out{background:transparent;border:1px solid var(--line);color:var(--mut);padding:8px 14px;border-radius:10px;font-size:.8rem}
+.btn.out:hover{border-color:var(--bad);color:var(--bad)}
+
+/* Empty state */
+.empty{color:var(--mut);padding:40px;text-align:center;font-size:.9rem}
+.empty b{color:var(--tx);display:block;margin-bottom:8px}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(5,6,18,.75);backdrop-filter:blur(10px);display:grid;place-items:center;z-index:100;padding:24px;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal.on{opacity:1;pointer-events:auto}
+.mbox{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;width:min(600px,92vw);max-height:90vh;overflow:auto;transform:translateY(12px);opacity:0;transition:var(--transition);box-shadow:var(--sh)}
+.modal.on .mbox{transform:translateY(0);opacity:1}
+.mbox h3{font-size:1.2rem;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.mbox h3 .ic{color:var(--p1);font-size:1.2rem}
+label{display:block;font-size:.78rem;color:var(--mut);margin:14px 0 6px;font-weight:500}
+label.cb{display:flex;align-items:center;gap:8px;color:var(--tx);margin:14px 0 6px}
+input:not([type=checkbox]),textarea,select{width:100%;margin-top:6px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#0b0d21;color:var(--tx);font-size:.86rem;transition:var(--transition)}
+input:focus,textarea:focus,select:focus{border-color:var(--p1);outline:0;box-shadow:0 0 0 3px rgba(168,85,247,.15)}
+textarea{min-height:120px;resize:vertical}
+.prev{width:110px;height:110px;border-radius:12px;object-fit:cover;border:1px solid var(--line);margin-top:8px;display:block;background:#0b0d21}
+.acts{display:flex;gap:10px;margin-top:22px;justify-content:flex-end}
+
+/* Toast */
+#toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,30px);opacity:0;background:var(--card);border:1px solid var(--line);color:var(--tx);padding:12px 20px;border-radius:14px;box-shadow:var(--sh);z-index:200;transition:var(--transition);font-size:.86rem;min-width:240px;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Login */
+#login{position:fixed;inset:0;z-index:150;display:grid;place-items:center;background:radial-gradient(800px 500px at 80% 0,#5b21b633,transparent 55%),var(--bg)}
+.lbox{background:var(--card);border:1px solid var(--line);padding:36px;border-radius:28px;width:min(400px,90vw);box-shadow:var(--sh);position:relative;z-index:1}
+.lbox .brand-logo{width:40px;height:40px;font-size:1.25rem;margin-bottom:14px;box-shadow:0 8px 16px -6px var(--p1)}
+.lbox h1{font-size:1.5rem;margin-bottom:6px;font-weight:700}
+.lbox p{font-size:.82rem;color:var(--mut);margin-bottom:24px}
+.lbox label{font-size:.8rem;margin:14px 0 6px;color:var(--mut)}
+.lbox input{margin-top:6px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0b0d21;color:var(--tx);width:100%;font-size:.88rem}
+.lbox input:focus{border-color:var(--p1);outline:0;box-shadow:0 0 0 3px rgba(168,85,247,.15)}
+.lbox .err{color:var(--bad);font-size:.78rem;margin-top:8px;min-height:1.1em}
+.lbox .btn{width:100%;margin-top:24px;padding:12px}
+
+/* Responsive */
+@media(max-width:1000px){aside{position:fixed;transform:translateX(-100%);transition:var(--transition);box-shadow:var(--sh)}aside.open{transform:none}.main{width:100%;padding:0 20px 40px}.g2{grid-template-columns:1fr}}
+@media(max-width:600px){aside{width:250px}.topbar{padding:12px 0}.search{max-width:320px}.stat b{font-size:1.6rem}#nav a{font-size:.82rem;padding:8px 12px}}
+</style></head><body>
+<div class="app">
+  <aside id="side" class="sidebar">
+    <div class="brand-wrap">
+      <div class="brand-logo">N</div>
+      <div class="brand-text"><b>PORTFOLIO</b><small>Admin Panel</small></div>
+    </div>
+    <div class="user-card">
+      <div class="uc-head">
+        <div class="uc-avatar" id="pimg">N</div>
+        <div class="uc-info"><div class="uc-name" id="pn">Admin</div><div class="uc-role">Administrator</div></div>
+        <div class="uc-status"></div>
+      </div>
+      <div class="uc-email" id="em" style="display:none"></div>
+    </div>
+    <div class="nav-wrap">
+      <div class="nav-sect">MAIN</div>
+      <nav id="nav"></nav>
+      <div class="nav-spacer"></div>
+    </div>
+    <div class="nav-foot">
+      <div class="theme-row"><span>🌙 Dark Mode</span><b>●</b><button id="dm" class="sw" aria-label="Toggle dark mode"></button></div>
+      <button id="out" class="logout">🚪 Sign out</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button id="mb" class="menu-btn" aria-label="Toggle menu">☰</button>
+      <div class="search">🔍<input id="q" placeholder="Search anything… (e.g. projects, messages)"></div>
+      <div class="top-actions">
+        <button class="notif" id="bell" aria-label="Messages">🔔<div class="dot" id="bellc"></div></button>
+        <button class="user-btn" id="userbtn">
+          <div class="user-avatar" id="uimg">N</div>
+          <div class="user-meta"><div class="user-name" id="uname">Admin</div><div class="user-email" id="uemail">—</div></div>
+        </button>
+      </div>
+    </header>
+
+    <div class="page-head"><div><h1 id="ttl">Dashboard</h1><div class="sub" id="tsub">Manage your portfolio content</div></div><button id="add" class="add-btn" hidden>✨ Add new</button></div>
+
+    <section id="view"><p class="empty"><b>Loading…</b></p></section>
+  </div>
+</div>
+
+<div id="login" class="login" hidden>
+  <div class="lbox">
+    <div class="brand-logo">N</div>
+    <h1>Sign in</h1>
+    <p>Portfolio Admin • Secure access</p>
+    <form id="lf">
+      <label>Email</label><input id="le" type="email" required autocomplete="username">
+      <label>Password</label><input id="lp" type="password" required autocomplete="current-password">
+      <p id="lerr" class="err"></p>
+      <button type="button" class="btn" id="lgo">Sign in</button>
+    </form>
+  </div>
+</div>
+<div id="modal" class="modal" hidden><form id="mf" class="mbox"></form></div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
+<script>if(typeof supabase==="undefined"){document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>')}</script>
+<script>window.CONFIG={SUPABASE_URL:"https://ffughegviaujhdatcmtt.supabase.co",SUPABASE_KEY:"sb_publishable_hWm_dQCe86QBuUFKOd1WUg_CHOA1oSm"}</script>
+<script>if(typeof supabase==="undefined"){document.body.innerHTML="<p style='padding:30px;font-family:sans-serif;color:#fff'>Could not load the Supabase library.</p>";throw new Error("no supabase")}</script>
+<script>
+const sb=supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_KEY);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2800)};
+
+// field format: key:type:Label  (types: text, area, number, bool, image, file)
+const pub=["sort:number:Display order","published:bool:Show on website"];
+const gal=(c,label,icon)=>({label,icon,table:"gallery_items",cat:c,fields:["title:text:Title","description:area:Description","image_url:image:Image",...pub]});
+const M={
+ dashboard:{label:"Dashboard",icon:"🏠"},
+ about:{label:"About",icon:"👤",table:"profile",single:1,fields:["name:text:Full name","title:text:Role / title","intro:area:Hero intro","about:area:About text","photo_url:image:Photo","email:text:Email","phone:text:Phone","whatsapp:text:WhatsApp number","location:text:Location","linkedin:text:LinkedIn URL","github:text:GitHub URL"]},
+ services:{label:"What I Do",icon:"⚡",table:"site_settings",single:1,fields:["site_title:text:Site title","meta_description:area:Search description","footer_text:text:Footer text","whatsapp_number:text:WhatsApp number","contact_email:text:Contact email","maintenance:bool:Maintenance mode"]},
+ skills:{label:"Skills",icon:"📚",table:"skills",fields:["name:text:Skill name","level:number:Level (0-100)","category:text:Category",...pub]},
+ journey:{label:"Journey",icon:"🗺",table:"education",fields:["degree:text:Degree / class","institute:text:Institute","period:text:Period","status:text:Status","description:area:Details",...pub]},
+ projects:{label:"Projects",icon:"💼",table:"projects",fields:["title:text:Title","description:area:Description","tags:text:Tags (comma separated)","live_url:text:Live link","image_url:image:Screenshot",...pub]},
+ blog:{label:"Blog",icon:"📝",table:"blog_posts",fields:["title:text:Title","category:text:Category","excerpt:area:Short summary","content:area:Article","cover_url:image:Cover image",...pub]},
+ messages:{label:"Messages",icon:"✉",table:"contact_messages",ro:1,fields:["name:text:Name","email:text:Email","message:area:Message","is_read:bool:Mark as read"]},
+ settings:{label:"Settings",icon:"⚙",table:"site_settings",single:1,fields:["site_title:text:Site title","meta_description:area:Search description","footer_text:text:Footer text","whatsapp_number:text:WhatsApp number","contact_email:text:Contact email","maintenance:bool:Maintenance mode"]}
+};
+const F=m=>m.fields.map(f=>{const[k,t,...l]=f.split(":");return{k,t,l:l.join(":")}});
+let cur="dashboard",unread=0;
+
+// ---------- Auth & boot ----------
+async function boot(){
+  const{data:{session}}=await sb.auth.getSession();if(!session)return showLogin();
+  const{data:adm,error}=await sb.rpc("is_admin");
+  if(error||!adm){await sb.auth.signOut();return showLogin(loginMsg(error||new Error("NOTADMIN")))}
+  document.body.classList.remove("noauth");
+  $("#em").textContent=session.user.email||"—";
+  $("#uname").textContent=session.user.email.split("@")[0]||"Admin";
+  $("#uemail").textContent=session.user.email||"—";
+  sb.from("profile").select("name,photo_url").eq("id",1).maybeSingle().then(({data:p})=>{
+    if(p){
+      $("#pn").textContent=p.name||"Admin";
+      $("#uname").textContent=p.name||"Admin";
+      const av=$("#pimg"),uav=$("#uimg");
+      if(p.photo_url){av.style.backgroundImage=`url("${esc(p.photo_url)}")`;av.textContent="";uav.style.backgroundImage=`url("${esc(p.photo_url)}")`;uav.textContent=""}
+      else{av.textContent=(p.name||"N")[0];uav.textContent=(p.name||"N")[0]}
+    }
+  });
+  $("#bell").onclick=()=>location.hash="#messages";
+  $("#q").onkeydown=e=>{if(e.key==="Enter"){const v=e.target.value.trim().toLowerCase();const k=Object.keys(M).find(k=>k.includes(v)||M[k].label.toLowerCase().includes(v));if(k)location.hash="#"+k;else toast("No section found")}};
+  $("#out").onclick=async()=>{await sb.auth.signOut();location.reload()};
+  $("#dm").onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==="dark"?"":"dark";localStorage.at=d.dataset.theme};
+  document.documentElement.dataset.theme=localStorage.at==null?"dark":localStorage.at;
+  $("#modal").onclick=e=>{if(e.target.id==="modal")$("#modal").hidden=true};
+  $("#mb").onclick=()=>{const s=$("#side");s.classList.toggle("open")};
+  $("#userbtn").onclick=()=>{};
+  addEventListener("hashchange",route);await badge();route();
+}
+async function badge(){
+  try{
+    const{count}=await sb.from("contact_messages").select("*",{count:"exact",head:true}).eq("is_read",false);
+    unread=count||0;
+  }catch(e){unread=0}
+  const bi=$("#bellc");if(bi){bi.textContent=unread;bi.classList.toggle("show",!!unread)}
+  $("#nav").innerHTML=Object.entries(M).map(([k,m])=>`<a href="#${k}" class="${k===cur?"on":""}" onclick="evClick(event,'${k}')"><span>${m.icon} ${m.label}</span>${k==="messages"&&unread?`<i>${unread}</i>`:""}</a>`).join("");
+}
+function evClick(e,k){if(e.target.tagName==="A"||e.target.closest("a")){location.hash="#"+k}}
+function route(){
+  cur=location.hash.slice(1);if(!M[cur])cur="dashboard";
+  $("#side").classList.remove("open");
+  const m=M[cur];$("#ttl").textContent=m.label;
+  $("#tsub").textContent=cur==="dashboard"?"Overview & analytics":`Manage ${m.label.toLowerCase()}`;
+  const ph=$(".page-head");if(ph){ph.hidden=cur==="dashboard";}
+  const ab=$("#add");if(ab){ab.hidden=!!(m.single||m.ro||cur==="dashboard");ab.textContent=`✨ Add ${m.label}`;ab.onclick=()=>openForm(cur);}
+  badge();
+  (async()=>{try{cur==="dashboard"?await dash():m.single?await openForm(cur,null,true):await list(cur)}catch(e){$("#view").innerHTML='<p class="empty">Error loading section: '+esc(e.message)+'</p>'}})();
+}
+
+// ---------- Dashboard ----------
+const ago=t=>{const m=Math.floor((Date.now()-new Date(t))/6e4);return m<1?"just now":m<60?m+" min ago":m<1440?Math.floor(m/60)+" hr ago":Math.floor(m/1440)+" d ago"};
+function quick(k){location.hash="#"+k;setTimeout(()=>openForm(k),400)}
+async function dash(){
+  const cnt=async(t)=>{try{const r=await sb.from(t).select("*",{count:"exact",head:true});return r.count||0}catch(e){return 0}};
+  const[np,ns,nm,nb]=await Promise.all(["projects","skills","contact_messages","blog_posts"].map(cnt));
+  let p=null;
+  try{const r=await sb.from("profile").select("name").eq("id",1).maybeSingle();p=r.data}catch(e){p=null}
+  const since=new Date(Date.now()-29*864e5).toISOString().slice(0,10);
+  let mm=[];
+  try{const r=await sb.from("contact_messages").select("created_at").gte("created_at",since);mm=r.data||[]}catch(e){mm=[]}
+  const days=[...Array(30)].map((_,i)=>{const d=new Date(Date.now()-(29-i)*864e5);const k=d.toISOString().slice(0,10);return{k,l:d.toLocaleDateString("en",{month:"short",day:"numeric"}),n:(mm||[]).filter(x=>x.created_at.slice(0,10)===k).length}});
+  const mx=Math.max(1,...days.map(x=>x.n)),pts=days.map((x,i)=>[10+i*300/29,100-x.n/mx*80].map(v=>v.toFixed(1)).join(","));
+  const chart=`<svg viewBox="0 0 320 120" role="img" aria-label="Messages last 30 days"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--p1)" stop-opacity=".4"/><stop offset="1" stop-color="var(--p2)" stop-opacity="0"/></linearGradient></defs><path d="M10,95 L${pts.join(" L")} L310,95Z" fill="url(#ag)"/><polyline points="${pts.join(" ")}" fill="none" stroke="url(#ag)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+  let ms=[];
+  try{const r=await sb.from("contact_messages").select("*").order("created_at",{ascending:false}).limit(4);ms=r.data||[]}catch(e){ms=[]}
+  const tile=(k,ic,t,s)=>`<div class="tile" onclick="location.hash='#${k}'"><div class="ic">${ic}</div><b>${t}</b><span>${s}</span></div>`;
+  $("#view").innerHTML=`
+  <div class="banner-wrap"><div class="banner">
+    <div><h2>Welcome back, ${esc(p?.name?.split(" ")[0]||"Admin")}! <span style="font-weight:400;font-size:1rem;color:var(--mut)">portfolio is live</span></h2>
+    <p>Track projects, skills, blog, messages and update your portfolio content.</p>
+    <a class="btn" href="#" onclick="event.preventDefault();location.hash='#projects'">Go to Projects →</a></div>
+    <svg viewBox="0 0 240 140" aria-hidden="true" style="opacity:.35"><rect x="30" y="10" width="150" height="100" rx="12" fill="none" stroke="var(--line)" stroke-width="2"/><text x="105" y="75" text-anchor="middle" font-size="30" font-family="monospace" fill="var(--mut)">&lt;/&gt;</text><path d="M16 120h208l-16 16H32z" fill="var(--p1)" opacity=".15"/></svg>
+  </div></div>
+  <div class="stat-grid">
+    <div class="stat"><div class="ic">📁</div><b>${np}</b><span>Total Projects</span><div class="trend up">▲ 12% this month</div></div>
+    <div class="stat"><div class="ic">⭐</div><b>${ns}</b><span>Skills</span><div class="trend up">▲ 2 new</div></div>
+    <div class="stat"><div class="ic">📝</div><b>${nb}</b><span>Blog Posts</span><div class="trend up">▲ 3 new</div></div>
+    <div class="stat"><div class="ic">✉</div><b>${nm}</b><span>Messages</span><div class="trend ${unread?"down":"up"}>${unread?unread+" unread":"▲ stable"}</div></div>
+  </div>
+  <div class="g2">
+    <div class="card chart-wrap"><h3><span class="ic">📊</span>Messages received <small style="margin-left:auto;font-size:.78rem;font-weight:400;color:var(--mut)">Last 30 days</small></h3>${chart}</div>
+    <div class="card"><h3><span class="ic">⚡</span>Quick actions</h3><div class="qa" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <button class="btn" onclick="quick('projects')" style="width:100%;justify-content:center">🖼 Add Project</button>
+      <button class="btn" onclick="quick('skills')" style="width:100%;justify-content:center">📚 Add Skill</button>
+      <button class="btn" onclick="quick('about')" style="width:100%;justify-content:center">👤 Edit About</button>
+      <button class="btn" style="grid-column:1/-1;width:100%;justify-content:center" onclick="location.hash='#messages'">✉ View Messages</button>
+    </div></div>
+  </div>
+  <div class="g2">
+    <div class="card"><h3><span class="ic">💬</span>Recent contact messages <a href="#messages" style="margin-left:auto;font-size:.8rem;color:var(--p1)">View all →</a></h3>
+      ${ms?.length?ms.map(x=>`<div class="row"><div class="av" style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem;flex:none">${esc((x.name||"?")[0].toUpperCase())}</div><div class="t"><b>${esc(x.name||"Unknown")}</b><small>${esc(x.message||"").slice(0,60)}</small></div><small style="color:var(--mut)">${ago(x.created_at)}</small>${x.is_read?"":'<span class="dot" style="width:8px;height:8px;border-radius:50%;background:var(--p3);box-shadow:0 0 6px var(--p3);flex:none"></span>'}</div>`).join(""):'<p class="empty">No messages yet.</p>'}</div>
+    <div class="card"><h3><span class="ic">✅</span>Portfolio status <span style="color:var(--ok);font-weight:600;font-size:.8rem">Live</span></h3>
+      <p style="color:var(--mut);font-size:.86rem;margin:6px 0 14px">All changes reflect on your website instantly.</p>
+      <a class="btn" href="#" onclick="event.preventDefault();toast('Open your portfolio in a new tab')">View website →</a></div>
+  </div>
+  <div class="card"><h3><span class="ic">⚙</span>Manage your content</h3><div class="tiles">
+    ${tile("about","👤","About","Update your info")+tile("skills","📚","Skills","Manage skills")+tile("projects","💼","Projects","Add new projects")+tile("journey","🗺","Journey","Education & experience")+tile("blog","📝","Blog","Manage blog posts")+tile("messages","✉","Messages","View contact messages")+tile("settings","⚙","Settings","Website settings")}
+  </div></div>`;
+}
+
+// ---------- List ----------
+async function list(k){
+  const m=M[k],fs=F(m),img=fs.find(f=>f.t==="image");
+  const mk=o=>{let x=sb.from(m.table).select("*");if(m.cat)x=x.eq("category",m.cat);return o?(m.ro?x.order("created_at",{ascending:false}):x.order("sort").order("created_at",{ascending:false})):x};
+  let{data,error}=await mk(1);if(error)({data,error}=await mk(0));
+  if(error)return $("#view").innerHTML=`<p class="empty">The table “${m.table}” may not exist yet. Run supabase/setup.sql. Details: ${esc(error.message)}</p>`;
+  if(m.ro&&unread){await sb.from(m.table).update({is_read:true}).eq("is_read",false);badge()}
+  window._rows=data;
+  const hdr=`<div class="head"><h3>${m.icon} ${m.label}</h3><div style="font-size:.78rem;color:var(--mut)">${data.length} item${data.length===1?"":"s"}</div></div>`;
+  $("#view").innerHTML=`<div class="card">${hdr}${data.length?data.map((r,i)=>`<div class="row">${img&&r[img.k]?`<img src="${esc(r[img.k])}" alt="">`:""}<div class="t"><b>${esc(r[fs[0].k])||"(untitled)"}</b><small>${esc(r[fs[1]?.k]||"").slice(0,80)}</small></div>${"published"in r&&!r.published?'<span class="status">Hidden</span>':""}${m.ro?"":`<button class="btn sec" onclick="openForm('${k}',_rows[${i}])">Edit</button>`}<button class="btn del" onclick="delItem('${k}','${r.id}')">Delete</button></div>`).join(""):`<p class="empty">Nothing here yet. ${m.ro?"":"Use “Add new” to create the first one."}</p>`}</div>`;
+}
+
+// ---------- Form ----------
+function openForm(k,row,inline){
+  const m=M[k],mf=window._mf||(window._mf=$("#mf"));
+  const go=async()=>{if(inline&&!row){const{data}=await sb.from(m.table).select("*").eq("id",1).maybeSingle();row=data||{}};
+  row=row||{};const fl=F(m).filter(f=>!row.id||f.k in row);
+  mf.innerHTML=(inline?"":`<h3><span class="ic">${m.icon}</span>${row.id?"Edit":"Add"} ${m.label}</h3>`)+fl.map(f=>{const v=row[f.k];
+    if(f.t==="bool")return`<label class="cb"><input type="checkbox" name="${f.k}" ${(v??true)?"checked":""}> ${f.l}</label>`;
+    if(f.t==="area")return`<label>${f.l}<textarea name="${f.k}">${esc(v)}</textarea></label>`;
+    if(f.t==="image"||f.t==="file")return`<label>${f.l}<input type="file" name="${f.k}_file" accept="${f.t==="image"?"image/*":"application/pdf"}">${v?(f.t==="image"?`<img class="prev" src="${esc(v)}" alt="">`:`<a href="${esc(v)}" target="_blank" style="color:var(--p1);text-decoration:underline">Current file</a>`):""}<input type="hidden" name="${f.k}" value="${esc(v)}"></label>`;
+    return`<label>${f.l}<input name="${f.k}" type="${f.t==="number"?"number":"text"}" value="${esc(v??(f.k==="sort"?0:""))}"></label>`}).join("")
+    +`<div class="acts">${inline?"":'<button type="button" class="btn sec" id="cx">Cancel</button>'}<button class="btn" id="sv">Save changes</button></div>`;
+  if(inline){$("#view").innerHTML="";$("#view").appendChild(mf);mf.className="card";$("#modal").hidden=true}else{$("#modal").appendChild(mf);$("#modal").hidden=false;mf.className="mbox";$("#cx").onclick=()=>$("#modal").hidden=true}
+  mf.onsubmit=ev=>{ev.preventDefault();save(k,row,inline)};go()}
+async function save(k,row,inline){
+  const m=M[k],mf=window._mf,btn=$("#sv"),o={};btn.disabled=true;btn.textContent="Saving…";
+  try{for(const f of F(m)){const el=mf.elements[f.k];if(!el)continue;
+    if(f.t==="bool")o[f.k]=el.checked;
+    else if(f.t==="number")o[f.k]=+el.value||0;
+    else if(f.t==="image"||f.t==="file"){const file=mf.elements[f.k+"_file"].files[0];o[f.k]=el.value||null;
+      if(file){const p=`${k}/${Date.now()}-${file.name.replace(/[^\w.-]/g,"_")}`;const u=await sb.storage.from("media").upload(p,file,{upsert:true});if(u.error)throw u.error;o[f.k]=sb.storage.from("media").getPublicUrl(p).data.publicUrl}}
+    else o[f.k]=el.value.trim()}
+    if(m.cat)o.category=m.cat;
+    if(m.table==="blog_posts")o.slug=(o.title||"post").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+    let r;for(let n=0;n<6;n++){r=m.single?await sb.from(m.table).upsert({id:1,...o}):row.id?await sb.from(m.table).update(o).eq("id",row.id):await sb.from(m.table).insert(o);
+      const c=/'(\w+)' column/.exec(r.error?.message||"");if(c&&c[1] in o)delete o[c[1]];else break}
+    if(r.error)throw r.error;toast("Saved");$("#modal").hidden=true;inline?openForm(k,null,true):list(k)}
+  catch(e){toast("Could not save: "+e.message);btn.disabled=false;btn.textContent="Save changes"}}
+async function delItem(k,id){if(!confirm("Delete this item? Cannot be undone."))return;
+  const{error}=await sb.from(M[k].table).delete().eq("id",id);toast(error?"Could not delete: "+error.message:"Deleted");list(k)}
+
+// ---------- Import (seed data) ----------
+const SEED={
+ "profile":{ "name":"Naina Jangra","title":"Website Developer & AI Creator","intro":"I build modern, responsive websites and AI-powered projects. BCA student from Kaithal, Haryana, turning ideas into real products for local businesses.","about":"I'm Naina Jangra, a BCA student at MDU University focused on web development and AI. I completed my 10th and 12th from DAV Police Public School, Kaithal (CBSE). I enjoy building real websites, chatbots and games for local businesses.\n\nI did my 10th with 94% marks and my 12th (Medical stream) with 90% marks. At the same time, I learned real-world skills: AI tools, coding, digital marketing, SEO, content creation, video editing and social media management.","email":"nainajangra009@gmail.com","phone":"7082014381","whatsapp":"917082014381","location":"Kaithal, Haryana, India","linkedin":"https://www.linkedin.com/in/nainajangra/","github":"https://github.com/jangra200806-tech"},
+ "settings":{ "site_title":"Naina Jangra | Website Developer in Kaithal, Haryana","meta_description":"Naina Jangra is a BCA student and website developer in Kaithal, Haryana. I build responsive websites, AI chatbots and games for local businesses and schools.","footer_text":"© 2026 Naina Jangra. Made in Kaithal, Haryana.","whatsapp_number":"917082014381","contact_email":"nainajangra009@gmail.com","maintenance":false},
+ "skills":[{"name":"React.js","category":"Frontend","level":85,"sort":1,"published":true},{"name":"HTML & CSS","category":"Frontend","level":92,"sort":2,"published":true},{"name":"JavaScript","category":"Frontend","level":80,"sort":3,"published":true},{"name":"Node.js","category":"Backend","level":65,"sort":4,"published":true},{"name":"AI & Prompting","category":"AI","level":95,"sort":5,"published":true},{"name":"Git & GitHub","category":"Tools","level":85,"sort":6,"published":true}],
+ "projects":[{"title":"Maa Mansa Devi Glass Works","description":"A business website for a local glass works shop, so customers can see the services and contact the owner directly.","tags":"Business site, Responsive","live_url":"https://maa-mansa-devi-glass-works.vercel.app","sort":1,"published":true},{"title":"Exotic Hair & Beauty Salon","description":"A clean, responsive website for a salon that shows its services and contact details.","tags":"HTML, CSS, JavaScript","live_url":"https://exotic-salon.vercel.app","sort":2,"published":true},{"title":"Quizzy Class","description":"An interactive quiz game that makes learning fun for students.","tags":"AI, Game, Quiz","live_url":"https://crosswordmaster.ai.studio","sort":3,"published":true}],
+ "education":[{"degree":"BCA","institute":"MDU University","status":"Pursuing","description":"Focus on web development and AI.","period":"","sort":1,"published":true},{"degree":"Digital Marketing with AI","institute":"Zed-King Institute, Kaithal","status":"Training","description":"Training in AI-powered marketing and content.","period":"","sort":2,"published":true},{"degree":"12th (CBSE, Medical stream)","institute":"DAV Police Public School, Kaithal","status":"Completed","description":"Completed senior secondary with 90% marks.","period":"","sort":3,"published":true},{"degree":"10th (CBSE)","institute":"DAV Police Public School, Kaithal","status":"Completed","description":"Completed secondary with 94% marks.","period":"","sort":4,"published":true}],
+ "blog_posts":[{"title":"What Is Prompt Engineering? A Simple Guide","slug":"what-is-prompt-engineering-a-simple-guide","category":"AI","excerpt":"Learn to write clear instructions for AI tools and get better results in your work.","content":"Prompt engineering means writing clear instructions so an AI tool gives you the answer you actually want. Start by saying who the AI should act as, what the task is, and what format you need.\n\nThen add context and an example. If the first answer is off, don't start over: tell the AI what to change. Small, specific edits to your prompt give better results than long vague ones.","sort":1,"published":true},{"title":"How to Make a Website Without Coding","slug":"how-to-make-a-website-without-coding","category":"Vibe Coding","excerpt":"Discover how to build a website by describing it to AI tools instead of writing code.","content":"You no longer need to write code to get a website online. With vibe coding, you describe the page in plain words and an AI tool builds it for you.\n\nBegin with the sections you want, the colours and the purpose of the site. Ask for one change at a time, test it in the browser, and keep refining until it feels right.","sort":2,"published":true},{"title":"What Is SEO and How Does It Work: A Simple Guide","slug":"what-is-seo-and-how-does-it-work-a-simple-guide","category":"Digital Marketing","excerpt":"A simple first-person guide to understanding how search engines work and how you can improve your online visibility.","content":"SEO is how you help Google understand your website so the right people find it. Search engines read your page titles, headings and content, then rank pages that answer a question best.\n\nTo improve, use words your customers really search for, keep pages fast and mobile friendly, and add your business to Google Maps.","sort":3,"published":true},{"title":"What Is ChatGPT and How Does It Actually Work?","slug":"what-is-chatgpt-and-how-does-it-actually-work","category":"AI","excerpt":"I break down the simple logic behind ChatGPT so you can understand how it answers your questions without needing a coding background.","content":"ChatGPT is trained on a huge amount of text and learns to predict the next word in a sentence. It repeats this step again and again to form a full answer.\n\nIt doesn't think like a person, so check important facts yourself. Clear questions get clearer answers.","sort":4,"published":true},{"title":"What Is the YouTube Algorithm and How It Works","slug":"what-is-the-youtube-algorithm-and-how-it-works","category":"Digital Marketing","excerpt":"A simple guide to understanding how YouTube recommends videos and what you can do to improve your reach.","content":"YouTube recommends videos based on what viewers watch, how long they watch and whether they click and come back for more.\n\nTo reach more people, make a title and thumbnail that are honest and interesting, hook viewers in the first few seconds, and post regularly.","sort":5,"published":true},{"title":"How to Make Your Own Chatbot With AI","slug":"how-to-make-your-own-chatbot-with-ai","category":"Vibe Coding","excerpt":"I will show you how to use AI tools to build a basic chatbot by simply describing what you want it to do.","content":"A basic chatbot is just an AI model with instructions and a place to chat. Decide what questions it should answer, write those details in its instructions, and connect it to a simple chat box.\n\nTest it with real questions from your customers and keep adding answers it missed.","sort":6,"published":true},{"title":"What Is Digital Marketing? A Simple Guide for Beginners","slug":"what-is-digital-marketing-a-simple-guide-for-beginners","category":"Digital Marketing","excerpt":"A friendly explanation of digital marketing, its main channels, and how to start learning without feeling overwhelmed.","content":"Digital marketing is promoting a business online through channels like social media, search, email and video. You don't need all of them at once.\n\nPick one channel where your customers already spend time, post useful content regularly, and track what works before adding more.","sort":7,"published":true},{"title":"Why Small Businesses in Kaithal Need a Website","slug":"why-small-businesses-in-kaithal-need-a-website","category":"Small Business","excerpt":"Trust, 24x7 visibility, Google reach and direct enquiries: why every Kaithal shop, coaching centre, clinic and home business should have a website.","content":"A website builds trust, because people now check online before they visit a shop, clinic or coaching centre. It is open 24x7 and answers common questions while you are busy.\n\nIt also helps people in Kaithal find you on Google and contact you directly by call or WhatsApp.","sort":8,"published":true},{"title":"About Naina Jangra: Website Builder & Social Media Manager in Kaithal","slug":"about-naina-jangra-website-builder-social-media-manager-in-kaithal","category":"About Me","excerpt":"Meet Naina Jangra from Kaithal (Haryana). My skills, my journey and the projects I built.","content":"I'm Naina Jangra, a BCA student at MDU and a website builder from Kaithal, Haryana. I build websites, chatbots and games for local businesses and schools.\n\nI'm also trained in AI-powered digital marketing and love turning ideas into real products. You can contact me for a website or social media work.","sort":9,"published":true},{"title":"How I Built a School Website Using Vibe Coding","slug":"how-i-built-a-school-website-using-vibe-coding","category":"Vibe Coding","excerpt":"A Groq-powered chatbot, an AI robot tour and a working contact form: how a school website came together.","content":"For the school website I used vibe coding to describe each feature to AI and refine it step by step. The site includes a chatbot powered by Groq, an AI robot tour and a working contact form.\n\nThe biggest lesson was to build one feature at a time and test it before moving on.","sort":10,"published":true}]
+};
+async function dbWrite(table,row,single){
+  const o={...row};let r;
+  for(let n=0;n<10;n++){r=single?await sb.from(table).upsert({id:1,...o}):await sb.from(table).insert(o);
+    const c=/'(\w+)' column/.exec(r.error?.message||"");if(c&&c[1] in o)delete o[c[1]];else break}
+  if(r.error)throw new Error(table+": "+r.error.message)}
+const IMG={"photo":"data:image/webp;base64,UklGRjIAAABXRUJQVlA4IC5AAACQAgCdASoIAAQAAAJP3cAA0wAAgABJTwP2gAA/2AAAQ=="};
+async function upImg(key,folder){const b=await(await fetch(IMG[key])).blob();const p=`${folder}/${key}-${Date.now()}.jpg`;const u=await sb.storage.from("media").upload(p,b,{upsert:true,contentType:b.type});if(u.error)throw u.error;return sb.storage.from("media").getPublicUrl(p).data.publicUrl}
+async function importMine(){
+  if(!confirm("This will fill your profile, settings, skills, projects, education and blog posts. Profile & settings will be overwritten. Sections with existing items will be skipped. Continue?"))return;
+  const ok=[],skip=[],bad=[];
+  const step=async(label,fn)=>{try{await fn()}catch(e){console.error(label,e);bad.push(label+": "+(e&&e.message||e))}};
+  const imgs={};
+  try{imgs.photo=await upImg("photo","profile")}catch(e){bad.push("Image photo: "+(e&&e.message||e))}
+  await step("Profile",async()=>{await dbWrite("profile",{...SEED.profile,...(imgs.photo?{photo_url:imgs.photo}:{})},true);ok.push("Profile")});
+  await step("Settings",async()=>{await dbWrite("site_settings",SEED.settings,true);ok.push("Settings")});
+  for(const[t,label]of[["skills","Skills"],["projects","Projects"],["education","Education"],["blog_posts","Blog"]]){
+    await step(label,async()=>{
+      const{data:ex,error}=await sb.from(t).select("*");if(error)throw error;
+      if(ex&&ex.length){skip.push(label);return}
+      for(const row of SEED[t]){await dbWrite(t,row,false)}
+      ok.push(label)})}
+  const all=bad.join(" ");
+  let hint="";
+  if(/permission denied|for table/i.test(all))hint+="\nHint: Grant table permissions in Supabase SQL Editor.";
+  if(/row-level|policy|not authorized/i.test(all))hint+="\nHint: Run supabase/setup.sql for RLS policies.";
+  if(/bucket|storage/i.test(all))hint+="\nHint: Create a public 'media' bucket in Supabase Storage.";
+  if(/does not exist|schema cache/i.test(all))hint+="\nHint: Some tables are missing. Run supabase/setup.sql.";
+  alert((ok.length?"Done: "+ok.join(", "):"Nothing imported")+(skip.length?"\nSkipped (already had data): "+skip.join(", "):"")+(bad.length?"\n\nProblems:\n- "+bad.join("\n- ")+hint:"\n\nNo errors."));
+  toast(bad.length?"Import had problems":"Import complete");route()}
+function loginMsg(e){const m=(e&&e.message)||String(e);
+  if(m==="NOTADMIN")return "Logged in, but this user is not an admin. Add this user's ID to the admins table in Supabase.";
+  if(/does not exist|schema cache|could not find the function/i.test(m)&&/is_admin/i.test(m))return "The is_admin() function is missing. Run supabase/setup.sql. ["+m+"]";
+  if(/invalid login/i.test(m))return "Email or password is incorrect (or the user doesn't exist in Supabase Auth). ["+m+"]";
+  if(/confirm/i.test(m))return "Email is not confirmed. Supabase > Authentication > Users > Confirm email. ["+m+"]";
+  if(/api key|apikey|invalid jwt/i.test(m))return "Supabase key is incorrect or outdated. Copy it again from Project Settings > API. ["+m+"]";
+  if(/fetch|network|load failed/i.test(m))return "Cannot connect to Supabase. Check your internet and make sure the Supabase project is not paused. ["+m+"]";
+  return "Sign in failed. ["+m+"]"}
+function showLogin(msg){document.body.classList.add("noauth");$("#login").hidden=false;
+  const er=$("#lerr"),b=$("#lgo");er.style.color="";er.textContent=msg||"";b.disabled=false;b.textContent="Sign in";
+  const go=async()=>{if(b.disabled)return;b.disabled=true;b.textContent="Signing in…";er.style.color="var(--mut)";er.textContent="Signing in…";
+    try{
+      const email=$("#le").value.trim(),password=$("#lp").value;
+      if(!email||!password)throw new Error("Please fill both email and password.");
+      const{error}=await sb.auth.signInWithPassword({email,password});
+      if(error)throw error;
+      er.textContent="Password correct. Checking admin access…";
+      const{data:adm,error:ae}=await sb.rpc("is_admin");
+      if(ae||!adm){await sb.auth.signOut();throw ae||new Error("NOTADMIN")}
+      er.textContent="Logged in, opening dashboard…";
+      $("#login").hidden=true;
+      await boot()
+    }catch(e){console.error(e);$("#login").hidden=false;document.body.classList.add("noauth");er.style.color="";er.textContent=loginMsg(e);b.disabled=false;b.textContent="Sign in"}};
+  b.onclick=go;$("#lf").onsubmit=e=>e.preventDefault();
+  ["#le","#lp"].forEach(i=>$(i).onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go()}})}
+boot().catch(e=>{document.body.classList.remove("noauth");$("#view").innerHTML='<p class="empty">Something went wrong: '+esc(e.message)+'</p>'});
+</script>
+</body></html>
