@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
 <meta name="google-site-verification" content="iTyk9KwwjgQDY6_qTh8KRP_falr3NQDRqF3sLCEi5Q8" />
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-30218HJZ7N"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)};gtag('js',new Date);gtag('config','G-30218HJZ7N');
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Naina Jangra | Website Developer in Kaithal, Haryana</title>
@@ -821,6 +826,14 @@ const th=$("#theme");const setT=t=>{document.documentElement.dataset.theme=t;th.
 const ls=[...document.querySelectorAll(".nav-links a")];
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)ls.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
 document.querySelectorAll("header[id],section[id]").forEach(s=>so.observe(s));
+
+// Google Analytics 4 page view tracking for hash-based navigation
+(function(){
+  let lastHash=location.hash||"#home";
+  function sendPageView(h){if(typeof gtag==="function"){const path=h.replace(/^#/,"/")||"/";gtag("event","page_view",{page_path:path,page_title:document.title})}}
+  addEventListener("hashchange",()=>{const h=location.hash||"#home";if(h!==lastHash){lastHash=h;sendPageView(h)}});
+  sendPageView(lastHash);
+})();
 
 // blog reader
 const rd=$("#rd");let ri2=0;
