@@ -1,0 +1,11 @@
+{
+  "name": "portfolio-cron",
+  "version": "1.0.0",
+  "description": "Render Cron Job for portfolio maintenance",
+  "main": "cron.js",
+  "scripts": {
+    "cron": "node cron.js"
+  },
+  "type": "commonjs",
+  "dependencies": {}
+}
