@@ -3,12 +3,5 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/admin", "destination": "/admin/index.html" }
-  ],
-  "crons": [
-    { "path": "/api/cron/sitemap", "schedule": "0 3 * * *" }
-  ],
-  "headers": [
-    { "source": "/sitemap.xml", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, must-revalidate" }] },
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
   ]
 }
