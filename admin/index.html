@@ -119,6 +119,89 @@ input[type=checkbox]{accent-color:#7C3AED;width:18px;height:18px}
 .ai-model select{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--tx)}
 .ai-error{background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C;padding:12px;border-radius:8px;margin-top:12px}
 .ai-success{background:#F0FDF4;border:1px solid #BBF7D0;color:#166534;padding:12px;border-radius:8px;margin-top:12px}
+
+/* ===== AI Blog Agent Enhanced Styles ===== */
+.seo-checklist{background:var(--soft);border-radius:12px;padding:16px;margin-bottom:16px}
+.seo-checklist h5{margin-bottom:12px}
+.checklist{display:grid;gap:6px}
+.check-item{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bg);border-radius:8px;font-size:.85rem}
+.check-item.pass{background:#F0FDF4;border:1px solid #BBF7D0}
+.check-item.fail{background:#FEF2F2;border:1px solid #FECACA}
+.check-icon{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-weight:700}
+.check-item.pass .check-icon{background:#D8F5E3;color:#15803D}
+.check-item.fail .check-icon{background:#FECACA;color:#B91C1C}
+.publish-summary{background:var(--soft);border-radius:12px;padding:16px;margin-bottom:16px}
+.publish-summary h5{margin-bottom:12px}
+.publish-summary p{margin:6px 0;color:var(--tx)}
+
+/* ===== Blog Manager Styles ===== */
+.blog-dash{display:grid;gap:16px}
+.dash-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.dash-stats .stat{margin:0;text-align:center;background:var(--grad);color:#fff}
+.dash-stats .stat b{font-size:2rem;display:block}
+.dash-stats .stat span{font-size:.8rem;opacity:.9}
+.dash-actions{display:flex;gap:10px;flex-wrap:wrap}
+.blog-filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.blog-filters .search-input{flex:1;min-width:200px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.blog-filters .fl{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 14px;color:var(--tx)}
+.blog-table-wrap{overflow-x:auto}
+.blog-table{width:100%;border-collapse:collapse;font-size:.85rem}
+.blog-table th,.blog-table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.blog-table th{background:var(--soft);color:var(--mut);font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.5px}
+.blog-table tr:hover{background:var(--soft)}
+.blog-table .cat-tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.65rem;font-weight:600;color:#fff}
+.blog-table .badge{font-size:.7rem;padding:3px 10px;border-radius:20px;font-weight:600}
+.blog-table .badge.ok{background:#D8F5E3;color:#15803D}
+.blog-table .badge.warn{background:#FEF3C7;color:#92400E}
+.blog-form-wrap{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;max-width:1100px}
+.blog-form-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+.seo-score{display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--soft);border-radius:12px;font-size:.85rem}
+.seo-score-val{font-weight:700;font-size:1.2rem}
+.seo-status{font-weight:600;padding:2px 10px;border-radius:20px;font-size:.75rem}
+.blog-form{display:grid;gap:24px}
+.form-grid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:24px}
+@media(max-width:900px){.form-grid{grid-template-columns:1fr}}
+.form-main{display:grid;gap:16px}
+.slug-row{display:flex;gap:10px;flex-wrap:wrap}
+.slug-row > *{flex:1;min-width:140px}
+.rich-editor-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.rich-toolbar{display:flex;gap:4px;padding:8px;background:var(--soft);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.re-btn{width:34px;height:34px;border-radius:8px;border:1px solid transparent;background:var(--bg);color:var(--tx);cursor:pointer;display:grid;place-items:center;font-size:.85rem;transition:.2s}
+.re-btn:hover{background:var(--line)}
+.re-btn.sep{width:1px;background:var(--line);margin:0 4px}
+.rich-editor{min-height:300px;padding:16px;outline:none;line-height:1.7}
+.rich-editor:focus{box-shadow:inset 0 0 0 2px var(--t1)}
+.rich-editor p{margin:0 0 1em}
+.rich-editor h2,.rich-editor h3{margin:1.5em 0 .5em}
+.rich-editor ul,.rich-editor ol{margin:1em 0 1em 2em}
+.rich-editor img{max-width:100%;height:auto;border-radius:8px;margin:.5em 0}
+.rich-editor a{color:var(--t1);text-decoration:underline}
+.form-sidebar{display:grid;gap:16px}
+.form-sidebar fieldset{border:1px solid var(--line);border-radius:12px;padding:16px}
+.form-sidebar legend{font-weight:600;padding:0 8px;color:var(--tx)}
+.form-sidebar label{margin-top:12px}
+.form-sidebar .cb{margin-top:0}
+.cover-preview{max-width:100%;border-radius:8px;margin-top:8px;border:1px solid var(--line)}
+.form-actions{display:flex;gap:10px;justify-content:flex-end;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+
+/* ===== Media Library Styles ===== */
+.media-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px}
+.media-actions{display:flex;gap:10px}
+.media-filters{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.media-filters .search-input{flex:1;min-width:200px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.media-filters .fl{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 14px;color:var(--tx)}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.media-item{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.media-item:hover{transform:translateY(-4px);box-shadow:0 12px 24px var(--sh)}
+.media-preview{height:120px;overflow:hidden;background:var(--bg)}
+.media-preview img,.media-preview video{width:100%;height:100%;object-fit:cover}
+.file-icon{width:100%;height:100%;display:grid;place-items:center;font-size:3rem;color:var(--mut);background:var(--soft)}
+.media-info{padding:12px}
+.media-name{font-size:.8rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.media-meta{font-size:.7rem;color:var(--mut);margin-bottom:8px}
+.media-actions{display:flex;gap:6px}
+.media-actions .btn{padding:6px 10px;font-size:.75rem}
+@media(max-width:600px){.media-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></head>
 <body class="noauth"><aside id="side"><div class="brand"><b>N</b><span>PORTFOLIO<small>Admin Panel</small></span><button id="sbt" class="sbt" type="button" aria-label="Collapse sidebar">‹</button></div>
@@ -160,7 +243,9 @@ const M={
  experience:{hidden:1,label:"Experience",icon:"🧰",table:"experience",fields:["role:text:Role","company:text:Company","period:text:Period","description:area:Details",...pub]},
  certificates:{hidden:1,label:"Certificates",icon:"🏅",table:"certificates",fields:["title:text:Certificate title","issuer:text:Issued by","issued_on:text:Date / year","image_url:image:Certificate image","link:text:Verify link",...pub]},
   projects:{label:"Projects",icon:"💼",table:"projects",fields:["title:text:Title","description:area:Description","tags:text:Tags (comma separated)","live_url:text:Live link","image_url:image:Screenshot",...pub]},
-  blog:{label:"Blog",icon:"📝",table:"blog_posts",fields:["title:text:Title","category:text:Category","excerpt:area:Short summary","content:area:Article (blank line = new paragraph)","cover_url:image:Cover image","read_time:number:Read time (minutes)",...pub]},
+   blog:{label:"Blog",icon:"📝",table:"blog_posts",fields:["title:text:Title","category:text:Category","excerpt:area:Short summary","content:area:Article (blank line = new paragraph)","cover_url:image:Cover image","read_time:number:Read time (minutes)",...pub]},
+  blog_mgr:{label:"Blog Manager",icon:"📋",table:"blog_posts",mgr:1,fields:["title:text:Title","category:select:Category:Artificial Intelligence,Web Development,Digital Marketing,Social Media,Personal Branding,Content Creation","excerpt:area:Excerpt","content:rich:Content","cover_url:image:Cover Image","read_time:number:Read Time (min)","tags:text:Tags (comma-separated)","meta_title:text:Meta Title","meta_description:area:Meta Description","og_image:image:OG Image","faq:area:FAQ (JSON array)","publish_at:text:Schedule (ISO datetime)","published:bool:Published","sort:number:Sort Order"]},
+  media:{label:"Media Library",icon:"🖼",table:"media",mgr:1,fields:["name:text:Name","url:text:URL","type:text:Type","size:number:Size (bytes)"]},
   ai_blog:{label:"AI Blog Agent",icon:"🤖",table:"blog_posts",ai:1,fields:["title:text:Title","category:text:Category","excerpt:area:Short summary","content:area:Article (blank line = new paragraph)","cover_url:image:Cover image","read_time:number:Read time (minutes)",...pub]},
   contact:{label:"Contact",icon:"✉",table:"contact_messages",ro:1,fields:["name:text:Name","email:text:Email","message:area:Message"]},
  settings:{label:"Settings",icon:"⚙",table:"site_settings",single:1,fields:["site_title:text:Site title","meta_description:area:Search description","footer_text:text:Footer text","whatsapp_number:text:WhatsApp number (with 91)","contact_email:text:Contact email","skill_chips:area:Skill chips strip (comma separated)","maintenance:bool:Maintenance mode"]}
@@ -192,6 +277,11 @@ function route(){const _o=document.getElementById("pvfull");if(_o)_o.remove();cu
   if(m.prev){$("#add").hidden=true;badge();return prev()}
   if(m.ha){$("#add").hidden=true;badge();return ha()}
   if(m.ai){$("#add").hidden=true;badge();return aiBlog()}
+  if(m.mgr){
+    $("#add").hidden=true;badge();
+    if(cur==="blog_mgr")return blogManager();
+    if(cur==="media")return mediaLibrary();
+  }
   const t=SUB[cur]?window._sub&&SUB[cur].includes(window._sub)?window._sub:SUB[cur][0]:cur;window._sub=t;const mt=M[t];
   $("#add").hidden=!!(mt.single||mt.ro);$("#add").onclick=()=>openForm(t);badge();
   mt.single?openForm(t,null,true):list(t)}
@@ -248,7 +338,7 @@ async function delItem(k,id){if(!await ask("Delete this item? This cannot be und
 
 
 /* ============================================================================
-   AI Blog Agent - Generate blog posts with AI
+   AI Blog Agent - Generate blog posts with AI (8-step workflow, 25 fields)
    ============================================================================ */
 const AI_MODELS = [
   {id:"llama-3.3-70b-versatile", name:"Llama 3.3 70B (Groq) - Fast & Smart"},
@@ -256,7 +346,29 @@ const AI_MODELS = [
   {id:"mixtral-8x7b-32768", name:"Mixtral 8x7B (Groq) - Balanced"},
   {id:"gemma2-9b-it", name:"Gemma 2 9B (Groq) - Lightweight"}
 ];
-let aiState = {step:1, topic:"", outline:"", article:"", slug:"", category:"", read_time:5, cover_url:""};
+const AI_STEPS = [
+  {n:1, t:"Topic & Keywords", desc:"Enter topic, keywords, audience, tone, and word count"},
+  {n:2, t:"Generate Outline", desc:"AI creates structured outline with headings and key points"},
+  {n:3, t:"Refine Outline", desc:"Edit and approve the outline before writing"},
+  {n:4, t:"Write Article", desc:"AI writes the full article based on approved outline"},
+  {n:5, t:"SEO Optimization", desc:"AI optimizes meta tags, schema, and readability"},
+  {n:6, t:"Media Selection", desc:"Choose cover image, OG image, and inline media"},
+  {n:7, t:"Review & Checklist", desc:"Final review with SEO score and publish checklist"},
+  {n:8, t:"Publish / Schedule", desc:"Save as draft, publish now, or schedule for later"}
+];
+let aiState = {
+  step:1,
+  topic:"", keywords:"", audience:"beginners", tone:"friendly", wordCount:"1500", model:"llama-3.3-70b-versatile",
+  outline:"", refinedOutline:"", article:"", seoOptimized:"",
+  title:"", slug:"", category:"Artificial Intelligence", read_time:5,
+  cover_url:"", cover_alt:"",
+  og_image:"", og_title:"", og_description:"",
+  twitter_card:"summary_large_image", twitter_title:"", twitter_description:"", twitter_image:"",
+  meta_title:"", meta_description:"", schema_type:"BlogPosting",
+  tags:"", faq:"", related_posts:"", author_override:"",
+  publish_at:"", status:"draft", seo_score:0,
+  editingId:null
+};
 
 async function aiBlog(){
   $("#view").innerHTML = `<div class="ai-blog" id="aiBlog"></div>`;
@@ -266,20 +378,14 @@ async function aiBlog(){
 function renderAiStep(){
   const c = $("#aiBlog");
   if(!c) return;
-  const steps = [
-    {n:1, t:"Topic & Keywords", desc:"Enter your blog topic, target keywords, and any specific angle"},
-    {n:2, t:"Generate Outline", desc:"AI creates a structured outline with headings and key points"},
-    {n:3, t:"Write Article", desc:"AI writes the full article based on the approved outline"},
-    {n:4, t:"Review & Publish", desc:"Edit, add cover image, set SEO, then save to blog"}
-  ];
-  const progress = ((aiState.step-1)/3)*100;
+  const progress = ((aiState.step-1)/7)*100;
   
   c.innerHTML = `
     <div class="ai-progress">
       <div class="bar"><div style="width:${progress}%"></div></div>
-      <span>Step ${aiState.step} of 4</span>
+      <span>Step ${aiState.step} of 8</span>
     </div>
-    ${steps.map((s,i)=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;${i===aiState.step-1?'background:var(--soft);border:1px solid var(--t1)':''}"><span class="num" style="${i===aiState.step-1?'background:var(--grad);color:#fff;':'background:var(--line);color:var(--mut);'}">${s.n}</span><div><strong>${s.t}</strong><br><small style="color:var(--mut)">${s.desc}</small></div></div>`).join("")}
+    ${AI_STEPS.map((s,i)=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;${i===aiState.step-1?'background:var(--soft);border:1px solid var(--t1)':''}"><span class="num" style="${i===aiState.step-1?'background:var(--grad);color:#fff;':'background:var(--line);color:var(--mut);'}">${s.n}</span><div><strong>${s.t}</strong><br><small style="color:var(--mut)">${s.desc}</small></div></div>`).join("")}
     <div id="aiStepContent"></div>
   `;
   renderAiStepContent();
@@ -295,11 +401,13 @@ function renderAiStepContent(){
         <h4><span class="num">1</span>Topic & Keywords</h4>
         <label>Blog Topic / Title Idea<input type="text" id="aiTopic" placeholder="e.g. How to build a website with AI tools" value="${esc(aiState.topic)}"></label>
         <label>Target Keywords (comma separated)<input type="text" id="aiKeywords" placeholder="AI website builder, no-code, vibe coding" value="${esc(aiState.keywords||"")}"></label>
-        <label>Target Audience<select id="aiAudience"><option value="beginners">Beginners</option><option value="intermediate">Intermediate</option><option value="business">Small Business Owners</option><option value="developers">Developers</option></select></label>
-        <label>Tone<select id="aiTone"><option value="friendly">Friendly & Conversational</option><option value="professional">Professional & Authoritative</option><option value="tutorial">Step-by-step Tutorial</option><option value="casual">Casual & Personal</option></select></label>
-        <label>Word Count Target<select id="aiWordCount"><option value="800">~800 words (Quick read)</option><option value="1500" selected>~1500 words (Standard)</option><option value="2500">~2500 words (Comprehensive)</option><option value="3500">~3500 words (Deep dive)</option></select></label>
-        <div class="ai-model">
-          <label>AI Model<select id="aiModel">${AI_MODELS.map(m=>`<option value="${m.id}">${m.name}</option>`).join("")}</select></label>
+        <div class="row">
+          <div><label>Target Audience<select id="aiAudience"><option value="beginners" ${aiState.audience==="beginners"?"selected":""}>Beginners</option><option value="intermediate" ${aiState.audience==="intermediate"?"selected":""}>Intermediate</option><option value="business" ${aiState.audience==="business"?"selected":""}>Small Business Owners</option><option value="developers" ${aiState.audience==="developers"?"selected":""}>Developers</option></select></label></div>
+          <div><label>Tone<select id="aiTone"><option value="friendly" ${aiState.tone==="friendly"?"selected":""}>Friendly & Conversational</option><option value="professional" ${aiState.tone==="professional"?"selected":""}>Professional & Authoritative</option><option value="tutorial" ${aiState.tone==="tutorial"?"selected":""}>Step-by-step Tutorial</option><option value="casual" ${aiState.tone==="casual"?"selected":""}>Casual & Personal</option></select></label></div>
+        </div>
+        <div class="row">
+          <div><label>Word Count Target<select id="aiWordCount"><option value="800" ${aiState.wordCount==="800"?"selected":""}>~800 words (Quick read)</option><option value="1500" ${aiState.wordCount==="1500"?"selected":""}>~1500 words (Standard)</option><option value="2500" ${aiState.wordCount==="2500"?"selected":""}>~2500 words (Comprehensive)</option><option value="3500" ${aiState.wordCount==="3500"?"selected":""}>~3500 words (Deep dive)</option></select></label></div>
+          <div><label>AI Model<select id="aiModel">${AI_MODELS.map(m=>`<option value="${m.id}" ${aiState.model===m.id?"selected":""}>${m.name}</option>`).join("")}</select></label></div>
         </div>
         <div class="ai-actions">
           <button class="btn" onclick="aiGenerateOutline()">Generate Outline →</button>
@@ -315,39 +423,121 @@ function renderAiStepContent(){
         <div class="ai-actions">
           <button class="btn sec" onclick="aiState.step=1;renderAiStep()">← Back</button>
           <button class="btn" onclick="aiRegenerateOutline()">🔄 Regenerate</button>
-          <button class="btn" onclick="aiGenerateArticle()">Write Article →</button>
+          <button class="btn" onclick="aiState.step=3;renderAiStep()">Refine Outline →</button>
         </div>
       </div>
     `;
   }else if(aiState.step === 3){
     c.innerHTML = `
       <div class="ai-step">
-        <h4><span class="num">3</span>Write Article</h4>
-        <label>Generated Article<textarea id="aiArticle" readonly>${esc(aiState.article)}</textarea></label>
-        <div class="ai-tokens" id="aiTokens"></div>
+        <h4><span class="num">3</span>Refine Outline</h4>
+        <label>Edit Outline<textarea id="aiRefinedOutline" placeholder="Modify the outline as needed...">${esc(aiState.refinedOutline||aiState.outline)}</textarea></label>
         <div class="ai-actions">
           <button class="btn sec" onclick="aiState.step=2;renderAiStep()">← Back</button>
-          <button class="btn" onclick="aiRegenerateArticle()">🔄 Regenerate</button>
-          <button class="btn" onclick="aiState.step=4;renderAiStep()">Review & Publish →</button>
+          <button class="btn" onclick="aiState.refinedOutline=$('#aiRefinedOutline').value; aiState.step=4; renderAiStep()">Write Article →</button>
         </div>
       </div>
     `;
   }else if(aiState.step === 4){
     c.innerHTML = `
       <div class="ai-step">
-        <h4><span class="num">4</span>Review & Publish</h4>
-        <label>Final Title<input type="text" id="aiFinalTitle" value="${esc(aiState.title||aiState.topic)}"></label>
-        <div class="row">
-          <div><label>Category<select id="aiCategory">${["AI","Vibe Coding","Digital Marketing","Small Business","About Me"].map(c=>`<option value="${c}" ${aiState.category===c?"selected":""}>${c}</option>`).join("")}</select></label></div>
-          <div><label>Read Time (min)<input type="number" id="aiReadTime" value="${aiState.read_time||5}" min="1" max="30"></label></div>
-        </div>
-        <label>Slug (auto from title)<input type="text" id="aiSlug" value="${esc(aiState.slug)}" placeholder="auto-generated"></label>
-        <label>Cover Image<input type="file" id="aiCoverFile" accept="image/*"><input type="text" id="aiCoverUrl" placeholder="Or paste image URL" value="${esc(aiState.cover_url||"")}"><div class="hint">Upload or paste URL. Recommended: 1200x630px</div></label>
-        <label>Meta Description (SEO)<textarea id="aiMetaDesc" placeholder="Auto-generated from excerpt" rows="2">${esc(aiState.meta_description||"")}</textarea></label>
+        <h4><span class="num">4</span>Write Article</h4>
+        <label>Generated Article<textarea id="aiArticle" readonly>${esc(aiState.article)}</textarea></label>
+        <div class="ai-tokens" id="aiTokens"></div>
         <div class="ai-actions">
           <button class="btn sec" onclick="aiState.step=3;renderAiStep()">← Back</button>
+          <button class="btn" onclick="aiRegenerateArticle()">🔄 Regenerate</button>
+          <button class="btn" onclick="aiState.step=5;renderAiStep()">SEO Optimization →</button>
+        </div>
+      </div>
+    `;
+    updateTokenCount();
+  }else if(aiState.step === 5){
+    c.innerHTML = `
+      <div class="ai-step">
+        <h4><span class="num">5</span>SEO Optimization</h4>
+        <label>Meta Title<input type="text" id="aiMetaTitle" value="${esc(aiState.meta_title)}" placeholder="Defaults to article title (50-60 chars)"></label>
+        <label>Meta Description<textarea id="aiMetaDesc" rows="2" placeholder="150-160 chars for search results">${esc(aiState.meta_description)}</textarea></label>
+        <div class="row">
+          <div><label>Schema Type<select id="aiSchemaType"><option value="BlogPosting" ${aiState.schema_type==="BlogPosting"?"selected":""}>BlogPosting</option><option value="Article" ${aiState.schema_type==="Article"?"selected":""}>Article</option><option value="TechArticle" ${aiState.schema_type==="TechArticle"?"selected":""}>TechArticle</option></select></label></div>
+          <div><label>Twitter Card<select id="aiTwitterCard"><option value="summary_large_image" ${aiState.twitter_card==="summary_large_image"?"selected":""}>Summary Large Image</option><option value="summary" ${aiState.twitter_card==="summary"?"selected":""}>Summary</option></select></label></div>
+        </div>
+        <div class="ai-actions">
+          <button class="btn sec" onclick="aiState.step=4;renderAiStep()">← Back</button>
+          <button class="btn" onclick="aiGenerateSEO()">🔄 Auto-generate SEO</button>
+          <button class="btn" onclick="aiState.step=6;renderAiStep()">Media Selection →</button>
+        </div>
+      </div>
+    `;
+  }else if(aiState.step === 6){
+    c.innerHTML = `
+      <div class="ai-step">
+        <h4><span class="num">6</span>Media Selection</h4>
+        <label>Cover Image<input type="file" id="aiCoverFile" accept="image/*"><input type="text" id="aiCoverUrl" placeholder="Or paste image URL" value="${esc(aiState.cover_url||"")}"><div class="hint">Upload or paste URL. Recommended: 1200x630px</div></label>
+        <label>Cover Alt Text<input type="text" id="aiCoverAlt" value="${esc(aiState.cover_alt)}" placeholder="Accessibility description"></label>
+        <label>OG Image (Social Sharing)<input type="text" id="aiOGImage" value="${esc(aiState.og_image)}" placeholder="Open Graph image URL (defaults to cover)"></label>
+        <label>OG Title<input type="text" id="aiOGTitle" value="${esc(aiState.og_title)}" placeholder="Open Graph title"></label>
+        <label>OG Description<textarea id="aiOGDesc" rows="2" placeholder="Open Graph description">${esc(aiState.og_description)}</textarea></label>
+        <div class="row">
+          <div><label>Twitter Title<input type="text" id="aiTwitterTitle" value="${esc(aiState.twitter_title)}" placeholder="Twitter card title"></label></div>
+          <div><label>Twitter Description<textarea id="aiTwitterDesc" rows="2" placeholder="Twitter card description"></textarea></label></div>
+        </div>
+        <label>Twitter Image<input type="text" id="aiTwitterImage" value="${esc(aiState.twitter_image)}" placeholder="Twitter card image (defaults to OG image)"></label>
+        <div class="ai-actions">
+          <button class="btn sec" onclick="aiState.step=5;renderAiStep()">← Back</button>
+          <button class="btn" onclick="aiState.step=7;renderAiStep()">Review & Checklist →</button>
+        </div>
+      </div>
+    `;
+  }else if(aiState.step === 7){
+    // Calculate SEO score
+    calcSeoScore();
+    c.innerHTML = `
+      <div class="ai-step">
+        <h4><span class="num">7</span>Review & Checklist</h4>
+        <div class="seo-checklist">
+          <h5>SEO Score: <span id="aiSeoScore" style="color:${aiState.seo_score>=80?'var(--ok)':aiState.seo_score>=50?'var(--p2)':'var(--p1)'}">${aiState.seo_score}</span>/100</h5>
+          <div class="checklist" id="aiChecklist"></div>
+        </div>
+        <label>Final Title<input type="text" id="aiFinalTitle" value="${esc(aiState.title||aiState.topic)}"></label>
+        <div class="row">
+          <div><label>Category<select id="aiCategory">${BLOG_CATEGORIES.map(c=>`<option value="${c}" ${aiState.category===c?"selected":""}>${c}</option>`).join("")}</select></label></div>
+          <div><label>Read Time (min)<input type="number" id="aiReadTime" value="${aiState.read_time||5}" min="1" max="30"></label></div>
+        </div>
+        <label>Slug<input type="text" id="aiSlug" value="${esc(aiState.slug)}" placeholder="auto-generated"></label>
+        <label>Tags (comma-separated)<input type="text" id="aiTags" value="${esc(aiState.tags)}" placeholder="AI, web development, tutorial"></label>
+        <label>FAQ (JSON array)<textarea id="aiFAQ" rows="4" placeholder='[{"question":"Q?","answer":"A."}]'>${esc(aiState.faq)}</textarea></label>
+        <label>Related Posts (comma-separated slugs)<input type="text" id="aiRelated" value="${esc(aiState.related_posts)}" placeholder="post-slug-1, post-slug-2"></label>
+        <div class="row">
+          <div><label>Status<select id="aiStatus"><option value="draft" ${aiState.status==="draft"?"selected":""}>Draft</option><option value="published" ${aiState.status==="published"?"selected":""}>Published</option><option value="scheduled" ${aiState.status==="scheduled"?"selected":""}>Scheduled</option></select></label></div>
+          <div><label>Schedule Date<input type="datetime-local" id="aiPublishAt" value="${aiState.publish_at||""}"></label></div>
+        </div>
+        <div class="ai-actions">
+          <button class="btn sec" onclick="aiState.step=6;renderAiStep()">← Back</button>
           <button class="btn" onclick="aiSaveDraft()">Save as Draft</button>
           <button class="btn" style="background:var(--t2)" onclick="aiPublish()">Publish Now</button>
+          <button class="btn" onclick="aiSchedule()">Schedule</button>
+        </div>
+        <div id="aiResult"></div>
+      </div>
+    `;
+    renderChecklist();
+  }else if(aiState.step === 8){
+    c.innerHTML = `
+      <div class="ai-step">
+        <h4><span class="num">8</span>Publish / Schedule</h4>
+        <div class="publish-summary">
+          <h5>Ready to Publish</h5>
+          <p><strong>Title:</strong> ${esc(aiState.title||aiState.topic)}</p>
+          <p><strong>Category:</strong> ${esc(aiState.category)}</p>
+          <p><strong>Status:</strong> ${esc(aiState.status)}</p>
+          <p><strong>SEO Score:</strong> ${aiState.seo_score}/100</p>
+        </div>
+        <div class="ai-actions">
+          <button class="btn sec" onclick="aiState.step=7;renderAiStep()">← Back</button>
+          <button class="btn" onclick="aiSaveDraft()">Save as Draft</button>
+          <button class="btn" style="background:var(--t2)" onclick="aiPublish()">Publish Now</button>
+          <button class="btn" onclick="aiSchedule()">Schedule for Later</button>
         </div>
         <div id="aiResult"></div>
       </div>
@@ -388,12 +578,15 @@ Return a structured outline with:
 4. Key takeaways / conclusion
 5. Suggested meta description (150-160 chars)
 6. Suggested slug
+7. Suggested tags (5-10)
+8. Suggested FAQ questions (3-5)
 
 Format as clean markdown outline.`;
     
-    const result = await callGroq(prompt, model, 2000);
+    const result = await callGroq(prompt, model, 3000);
     aiState.outline = result;
-    aiState.step = 2;
+    aiState.refinedOutline = result;
+    aiState.step = 3;
     renderAiStep();
     toast("Outline generated!");
   }catch(e){
@@ -411,9 +604,10 @@ async function aiGenerateArticle(){
   const btn = event.target; btn.disabled=true; btn.textContent="Writing…";
   
   try{
+    const outline = aiState.refinedOutline || aiState.outline;
     const prompt = `Write a complete blog article based on this outline:
 
-${aiState.outline}
+${outline}
 
 Requirements:
 - Target audience: ${aiState.audience}
@@ -427,9 +621,9 @@ Requirements:
 
 Return ONLY the article content (HTML formatted), no extra commentary.`;
     
-    const result = await callGroq(prompt, aiState.model, 4000);
+    const result = await callGroq(prompt, aiState.model, 6000);
     aiState.article = result;
-    aiState.step = 3;
+    aiState.step = 5;
     renderAiStep();
     updateTokenCount();
     toast("Article written!");
@@ -447,7 +641,104 @@ async function aiRegenerateArticle(){
 function updateTokenCount(){
   const words = (aiState.article||"").split(/\s+/).filter(Boolean).length;
   const estTokens = Math.round(words * 1.3);
-  $("#aiTokens").innerHTML = `~${words} words • ~${estTokens} tokens • ${aiState.read_time||5} min read`;
+  aiState.read_time = Math.max(1, Math.round(words / 200));
+  $("#aiTokens").innerHTML = `~${words} words • ~${estTokens} tokens • ${aiState.read_time} min read`;
+}
+
+async function aiGenerateSEO(){
+  const btn = event.target; btn.disabled=true; btn.textContent="Generating…";
+  
+  try{
+    const prompt = `Generate SEO metadata for this blog article:
+
+Title: ${aiState.title||aiState.topic}
+Content: ${(aiState.article||"").slice(0,2000)}
+Category: ${aiState.category}
+Target Keywords: ${aiState.keywords}
+
+Generate:
+1. Meta Title (50-60 chars, include primary keyword)
+2. Meta Description (150-160 chars, compelling, include keyword)
+3. OG Title (60-70 chars)
+4. OG Description (150-160 chars)
+5. Twitter Title
+6. Twitter Description
+7. Suggested Tags (5-10 comma-separated)
+8. FAQ (3-5 questions as JSON array)
+
+Return as JSON object.`;
+    
+    const result = await callGroq(prompt, aiState.model, 2000);
+    try{
+      const seo = JSON.parse(result);
+      aiState.meta_title = seo.meta_title || seo["Meta Title"] || "";
+      aiState.meta_description = seo.meta_description || seo["Meta Description"] || "";
+      aiState.og_title = seo.og_title || seo["OG Title"] || "";
+      aiState.og_description = seo.og_description || seo["OG Description"] || "";
+      aiState.twitter_title = seo.twitter_title || seo["Twitter Title"] || "";
+      aiState.twitter_description = seo.twitter_description || seo["Twitter Description"] || "";
+      aiState.tags = seo.tags || seo["Suggested Tags"] || "";
+      aiState.faq = JSON.stringify(seo.faq || seo["FAQ"] || []);
+      renderAiStep();
+      toast("SEO metadata generated!");
+    }catch(e){
+      // Fallback: try to extract from text
+      aiState.meta_description = aiState.meta_description || (aiState.article||"").replace(/<[^>]+>/g,"").slice(0,160);
+      toast("SEO generated (partial)");
+    }
+  }catch(e){
+    toast("Error: "+e.message);
+  }finally{
+    btn.disabled=false; btn.textContent="🔄 Auto-generate SEO";
+  }
+}
+
+function calcSeoScore(){
+  let score = 0;
+  const checks = {
+    title: (aiState.title||aiState.topic||"").length >= 30,
+    titleLength: (aiState.title||aiState.topic||"").length <= 60,
+    metaTitle: aiState.meta_title.length > 0,
+    metaDesc: aiState.meta_description.length >= 70,
+    metaDescLength: aiState.meta_description.length <= 160,
+    ogTitle: aiState.og_title.length > 0,
+    ogDesc: aiState.og_description.length > 0,
+    twitterTitle: aiState.twitter_title.length > 0,
+    twitterDesc: aiState.twitter_description.length > 0,
+    cover: aiState.cover_url.length > 0,
+    ogImage: aiState.og_image.length > 0 || aiState.cover_url.length > 0,
+    tags: (aiState.tags||"").split(",").filter(Boolean).length >= 3,
+    faq: (aiState.faq||"").length > 10,
+    content: (aiState.article||"").replace(/<[^>]+>/g,"").length >= 300,
+    slug: aiState.slug.length > 0,
+    category: aiState.category.length > 0,
+    readTime: aiState.read_time > 0,
+  };
+  Object.values(checks).forEach(v=>{if(v)score+=6.25});
+  aiState.seo_score = Math.round(Math.min(100, score));
+}
+
+function renderChecklist(){
+  const checks = [
+    {label:"Title 30-60 chars", pass:(aiState.title||aiState.topic||"").length>=30 && (aiState.title||aiState.topic||"").length<=60},
+    {label:"Meta title set", pass:aiState.meta_title.length>0},
+    {label:"Meta description 70-160 chars", pass:aiState.meta_description.length>=70 && aiState.meta_description.length<=160},
+    {label:"OG title set", pass:aiState.og_title.length>0},
+    {label:"OG description set", pass:aiState.og_description.length>0},
+    {label:"Twitter card configured", pass:aiState.twitter_title.length>0 && aiState.twitter_description.length>0},
+    {label:"Cover image added", pass:aiState.cover_url.length>0},
+    {label:"OG image set", pass:aiState.og_image.length>0 || aiState.cover_url.length>0},
+    {label:"Tags (3+)", pass:(aiState.tags||"").split(",").filter(Boolean).length>=3},
+    {label:"FAQ schema ready", pass:(aiState.faq||"").length>10},
+    {label:"Content 300+ words", pass:(aiState.article||"").replace(/<[^>]+>/g,"").length>=300},
+    {label:"Slug generated", pass:aiState.slug.length>0},
+    {label:"Category selected", pass:aiState.category.length>0},
+    {label:"Read time set", pass:aiState.read_time>0},
+    {label:"Schema type set", pass:aiState.schema_type.length>0},
+    {label:"Content has headings", pass:/<h[23]>/.test(aiState.article||"")},
+  ];
+  
+  $("#aiChecklist").innerHTML = checks.map(c=>`<div class="check-item ${c.pass?"pass":"fail"}"><span class="check-icon">${c.pass?"✓":"✗"}</span><span>${c.label}</span></div>`).join("");
 }
 
 async function aiSaveDraft(){
@@ -458,19 +749,62 @@ async function aiPublish(){
   await aiSavePost(true);
 }
 
+async function aiSchedule(){
+  aiState.status = "scheduled";
+  aiState.publish_at = $("#aiPublishAt").value;
+  await aiSavePost(false);
+}
+
 async function aiSavePost(published){
   const title = $("#aiFinalTitle").value.trim();
   const category = $("#aiCategory").value;
   const read_time = parseInt($("#aiReadTime").value)||5;
   const slug = $("#aiSlug").value.trim() || title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
   const cover_url = $("#aiCoverUrl").value.trim() || "";
+  const cover_alt = $("#aiCoverAlt").value.trim();
+  const og_image = $("#aiOGImage").value.trim() || cover_url;
+  const og_title = $("#aiOGTitle").value.trim() || title;
+  const og_description = $("#aiOGDesc").value.trim();
+  const twitter_card = $("#aiTwitterCard").value;
+  const twitter_title = $("#aiTwitterTitle").value.trim() || title;
+  const twitter_description = $("#aiTwitterDesc").value.trim();
+  const twitter_image = $("#aiTwitterImage").value.trim() || og_image;
+  const meta_title = $("#aiMetaTitle").value.trim() || title;
   const meta_description = $("#aiMetaDesc").value.trim();
+  const schema_type = $("#aiSchemaType").value;
+  const tags = $("#aiTags").value.trim();
+  const faq = $("#aiFAQ").value.trim();
+  const related_posts = $("#aiRelated").value.trim();
+  const status = $("#aiStatus").value;
+  const publish_at = $("#aiPublishAt").value || null;
   const excerpt = (aiState.article||"").replace(/<[^>]+>/g,"").slice(0,300);
   const content = aiState.article;
   
   if(!title || !content){toast("Title and content required"); return;}
   
-  const btn = event.target; btn.disabled=true; btn.textContent=published?"Publishing…":"Saving…";
+  aiState.title = title;
+  aiState.category = category;
+  aiState.read_time = read_time;
+  aiState.slug = slug;
+  aiState.cover_url = cover_url;
+  aiState.cover_alt = cover_alt;
+  aiState.og_image = og_image;
+  aiState.og_title = og_title;
+  aiState.og_description = og_description;
+  aiState.twitter_card = twitter_card;
+  aiState.twitter_title = twitter_title;
+  aiState.twitter_description = twitter_description;
+  aiState.twitter_image = twitter_image;
+  aiState.meta_title = meta_title;
+  aiState.meta_description = meta_description || excerpt.slice(0,160);
+  aiState.schema_type = schema_type;
+  aiState.tags = tags;
+  aiState.faq = faq;
+  aiState.related_posts = related_posts;
+  aiState.status = status;
+  aiState.publish_at = publish_at;
+  
+  const btn = event.target; btn.disabled=true; btn.textContent=published?"Publishing…":(status==="scheduled"?"Scheduling…":"Saving…");
   const resultDiv = $("#aiResult"); resultDiv.innerHTML="";
   
   try{
@@ -486,27 +820,42 @@ async function aiSavePost(published){
     
     const o = {
       title, category, excerpt, content, cover_url:finalCoverUrl,
-      read_time, slug, published, sort:0,
-      meta_description: meta_description || excerpt.slice(0,160)
+      read_time, slug, published:published?true:status==="published", sort:0,
+      meta_title, meta_description, og_image, og_title, og_description,
+      twitter_card, twitter_title, twitter_description, twitter_image,
+      schema_type, tags, faq, related_posts,
+      publish_at, status
     };
     
+    // Remove undefined/null fields that might cause column errors
+    Object.keys(o).forEach(k=>{if(o[k]===undefined||o[k]==="")delete o[k]});
+    
     let r;
-    for(let n=0;n<6;n++){
-      r = await sb.from("blog_posts").insert(o);
-      const c = /'(\w+)' column/.exec(r.error?.message||"");
-      if(c&&c[1] in o)delete o[c[1]]; else break;
+    if(aiState.editingId){
+      for(let n=0;n<6;n++){
+        r = await sb.from("blog_posts").update(o).eq("id",aiState.editingId);
+        const c = /'(\w+)' column/.exec(r.error?.message||"");
+        if(c&&c[1] in o)delete o[c[1]]; else break;
+      }
+    }else{
+      for(let n=0;n<6;n++){
+        r = await sb.from("blog_posts").insert(o);
+        const c = /'(\w+)' column/.exec(r.error?.message||"");
+        if(c&&c[1] in o)delete o[c[1]]; else break;
+      }
     }
+    
     if(r.error)throw r.error;
     
-    toast(published?"Published!":"Saved as draft!");
-    resultDiv.innerHTML = `<div class="ai-success">✅ ${published?"Published":"Draft saved"} successfully! <a href="#blog" onclick="location.hash='#blog';setTimeout(()=>route(),100)">View in Blog Manager →</a></div>`;
-    aiState = {step:1, topic:"", outline:"", article:"", slug:"", category:"", read_time:5, cover_url:""};
+    toast(published?"Published!":(status==="scheduled"?"Scheduled!":"Saved as draft!"));
+    resultDiv.innerHTML = `<div class="ai-success">✅ ${published?"Published":(status==="scheduled"?"Scheduled":"Draft saved")} successfully! <a href="#blog_mgr" onclick="location.hash='#blog_mgr';setTimeout(()=>route(),100)">View in Blog Manager →</a></div>`;
+    aiState = {step:1, topic:"", keywords:"", audience:"beginners", tone:"friendly", wordCount:"1500", model:"llama-3.3-70b-versatile", outline:"", refinedOutline:"", article:"", title:"", slug:"", category:"Artificial Intelligence", read_time:5, cover_url:"", cover_alt:"", og_image:"", og_title:"", og_description:"", twitter_card:"summary_large_image", twitter_title:"", twitter_description:"", twitter_image:"", meta_title:"", meta_description:"", schema_type:"BlogPosting", tags:"", faq:"", related_posts:"", author_override:"", publish_at:"", status:"draft", seo_score:0, editingId:null};
     setTimeout(()=>{aiState.step=1;renderAiStep();},1500);
   }catch(e){
     resultDiv.innerHTML = `<div class="ai-error">❌ Error: ${esc(e.message)}</div>`;
     toast("Error: "+e.message);
   }finally{
-    btn.disabled=false; btn.textContent=published?"Publish Now":"Save as Draft";
+    btn.disabled=false; btn.textContent=published?"Publish Now":(status==="scheduled"?"Schedule":"Save as Draft");
   }
 }
 
@@ -533,46 +882,56 @@ async function aiEditPost(id){
   if(error||!data){toast("Error loading post"); return;}
   
   aiState = {
-    step:4,
+    step:7,
     topic: data.title,
     title: data.title,
     article: data.content,
     outline: "",
+    refinedOutline: "",
     slug: data.slug,
-    category: data.category||"AI",
+    category: data.category||"Artificial Intelligence",
     read_time: data.read_time||5,
     cover_url: data.cover_url||"",
+    cover_alt: data.cover_alt||"",
+    og_image: data.og_image||"",
+    og_title: data.og_title||"",
+    og_description: data.og_description||"",
+    twitter_card: data.twitter_card||"summary_large_image",
+    twitter_title: data.twitter_title||"",
+    twitter_description: data.twitter_description||"",
+    twitter_image: data.twitter_image||"",
+    meta_title: data.meta_title||"",
     meta_description: data.meta_description||"",
-    editingId: data.id
+    schema_type: data.schema_type||"BlogPosting",
+    tags: data.tags||"",
+    faq: data.faq||"",
+    related_posts: data.related_posts||"",
+    author_override: data.author_override||"",
+    publish_at: data.publish_at||"",
+    status: data.status||(data.published?"published":"draft"),
+    seo_score: 0,
+    editingId: data.id,
+    keywords:"", audience:"beginners", tone:"friendly", wordCount:"1500", model:"llama-3.3-70b-versatile"
   };
   renderAiStep();
   toast("Loaded post for editing");
 }
 
 async function callGroq(prompt, model, maxTokens){
-  // Using Groq API via a serverless function or direct call
-  // For now, we'll use a simple fetch to Groq (requires API key in env)
-  // In production, use a Vercel serverless function to hide the API key
-  
-  const GROQ_API_KEY = "gsk_demo_key"; // Replace with actual key in production
-  
-  // Simulate AI response for demo (replace with real API call)
-  if(GROQ_API_KEY === "gsk_demo_key"){
+  try{
+    const res = await fetch("/api/groq",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({prompt, model, maxTokens, temperature:0.7})
+    });
+    const data = await res.json();
+    if(!res.ok)throw new Error(data.error||"API error");
+    return data.content;
+  }catch(e){
+    console.warn("API call failed, using demo mode:",e);
     await new Promise(r=>setTimeout(r,1500));
     return generateDemoResponse(prompt);
   }
-  
-  const res = await fetch("https://api.groq.com/openai/v1/chat/completions",{
-    method:"POST",
-    headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ_API_KEY},
-    body:JSON.stringify({
-      model, messages:[{role:"user",content:prompt}],
-      max_tokens:maxTokens, temperature:0.7
-    })
-  });
-  if(!res.ok)throw new Error("Groq API error: "+res.status);
-  const json = await res.json();
-  return json.choices[0].message.content;
 }
 
 function generateDemoResponse(prompt){
@@ -581,6 +940,95 @@ function generateDemoResponse(prompt){
 
 ## Introduction
 - Hook: Why this matters for ${aiState.audience}
+- Brief overview of what you'll learn
+- My experience as a developer from Kaithal
+
+## Section 1: Getting Started
+### Prerequisites
+### Tools you'll need
+### Setting up your environment
+
+## Section 2: Core Concepts
+### Key concept 1
+### Key concept 2
+### Practical example
+
+## Section 3: Step-by-Step Implementation
+### Step 1: Foundation
+### Step 2: Building
+### Step 3: Testing
+
+## Section 4: Best Practices & Tips
+### Common mistakes to avoid
+### Performance optimization
+### Scaling considerations
+
+## Conclusion
+- Key takeaways
+- Next steps for the reader
+- Call to action: Contact me for help
+
+## Meta Description
+Learn how to ${aiState.topic.toLowerCase()} with this step-by-step guide from a Kaithal-based developer. Practical tips for ${aiState.audience}.
+
+## Suggested Slug
+${aiState.topic.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+
+## Suggested Tags
+AI, web development, tutorial, guide, beginner-friendly
+
+## Suggested FAQ
+[{"question":"What is ${aiState.topic}?","answer":"${aiState.topic} is a technique for..."},{"question":"How long does it take to learn?","answer":"With consistent practice, you can learn the basics in a few weeks."},{"question":"Do I need coding experience?","answer":"No, this guide is designed for beginners with no prior coding experience."}]`;
+  }else if(prompt.includes("SEO metadata") || prompt.includes("Generate SEO")){
+    return `{"meta_title":"${aiState.topic} - Complete Guide","meta_description":"Learn ${aiState.topic.toLowerCase()} with this comprehensive step-by-step guide from Kaithal-based developer Naina Jangra.","og_title":"${aiState.topic} - Complete Guide","og_description":"Master ${aiState.topic.toLowerCase()} with practical examples and tips.","twitter_title":"${aiState.topic} - Complete Guide","twitter_description":"Learn ${aiState.topic.toLowerCase()} from a Kaithal-based developer.","tags":"${aiState.topic.toLowerCase()}, guide, tutorial, beginner, web development","faq":[{"question":"What is ${aiState.topic}?","answer":"${aiState.topic} is a technique for..."},{"question":"How long does it take to learn?","answer":"With consistent practice, you can learn the basics in a few weeks."},{"question":"Do I need coding experience?","answer":"No, this guide is designed for beginners with no prior coding experience."}]}`;
+  }else{
+    return `<h2>Introduction</h2>
+<p>Hey there! I'm Naina, a BCA student and web developer from Kaithal, Haryana. Today I want to share my experience with <strong>${aiState.topic}</strong> - something I've been exploring deeply while building real projects for local businesses.</p>
+
+<h2>Why This Matters</h2>
+<p>As someone who builds websites for shops, salons, and schools in Kaithal, I've seen firsthand how ${aiState.topic.toLowerCase()} can transform a business. Whether you're a ${aiState.audience} or just curious, this guide will give you practical steps you can apply today.</p>
+
+<h2>Getting Started</h2>
+<h3>What You'll Need</h3>
+<ul>
+<li>A clear goal for your project</li>
+<li>Basic understanding of web concepts</li>
+<li>Willingness to experiment and learn</li>
+</ul>
+
+<h3>Setting Up</h3>
+<p>First, let's set up our environment. I recommend starting with the basics...</p>
+
+<h2>Core Concepts</h2>
+<h3>Understanding the Fundamentals</h3>
+<p>Before diving in, it's important to understand...</p>
+
+<h3>Key Principles</h3>
+<p>The main principles that guide this approach are...</p>
+
+<h2>Step-by-Step Implementation</h2>
+<h3>Step 1: Foundation</h3>
+<p>Start by...</p>
+
+<h3>Step 2: Building</h3>
+<p>Now we build...</p>
+
+<h3>Step 3: Testing & Refining</h3>
+<p>Test your work...</p>
+
+<h2>Best Practices</h2>
+<ul>
+<li><strong>Keep it simple:</strong> Don't overcomplicate things</li>
+<li><strong>Test early:</strong> Catch issues before they grow</li>
+<li><strong>Document:</strong> Your future self will thank you</li>
+</ul>
+
+<h2>Conclusion</h2>
+<p>There you have it! ${aiState.topic} doesn't have to be complicated. With these steps, you can start building today.</p>
+
+<p>If you need help with your project, <a href="#contact">reach out to me</a> - I'd love to help you build something amazing!</p>`;
+  }
+}
 - Brief overview of what you'll learn
 - My experience as a developer from Kaithal
 
@@ -663,6 +1111,637 @@ ${aiState.topic.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}`;
   }
 }
 
+
+/* ============================================================================
+   Blog Manager - Enhanced blog management with rich text, SEO, scheduling
+   ============================================================================ */
+const BLOG_CATEGORIES=["Artificial Intelligence","Web Development","Digital Marketing","Social Media","Personal Branding","Content Creation"];
+
+async function blogManager(){
+  $("#view").innerHTML=`<div id="blogMgr"></div>`;
+  renderBlogManager();
+}
+
+async function renderBlogManager(){
+  const c=$("#blogMgr");
+  if(!c) return;
+  
+  // Load posts
+  const {data:posts,error}=await sb.from("blog_posts").select("*").order("created_at",{ascending:false});
+  if(error){c.innerHTML=`<p class="empty">Error: ${esc(error.message)}</p>`;return}
+  
+  const published=posts?.filter(p=>p.published).length||0;
+  const drafts=posts?.filter(p=>!p.published).length||0;
+  const scheduled=posts?.filter(p=>p.publish_at&&new Date(p.publish_at)>new Date()&&!p.published).length||0;
+  
+  c.innerHTML=`
+    <div class="blog-dash">
+      <div class="dash-stats">
+        <div class="stat"><b>${posts?.length||0}</b><span>Total Posts</span></div>
+        <div class="stat"><b>${published}</b><span>Published</span></div>
+        <div class="stat"><b>${drafts}</b><span>Drafts</span></div>
+        <div class="stat"><b>${scheduled}</b><span>Scheduled</span></div>
+      </div>
+      <div class="dash-actions">
+        <button class="btn fill" onclick="blogNewPost()">+ New Post</button>
+        <button class="btn sec" onclick="blogImport()">Import</button>
+        <button class="btn sec" onclick="location.hash='#ai_blog'">AI Blog Agent</button>
+      </div>
+      <div class="blog-filters">
+        <input type="search" id="blogSearch" placeholder="Search posts..." class="search-input">
+        <select id="blogCatFilter" class="fl"><option value="">All Categories</option>${BLOG_CATEGORIES.map(c=>`<option value="${c}">${c}</option>`).join("")}</select>
+        <select id="blogStatusFilter" class="fl"><option value="">All Status</option><option value="published">Published</option><option value="draft">Draft</option><option value="scheduled">Scheduled</option></select>
+      </div>
+      <div class="blog-table-wrap">
+        <table class="blog-table" id="blogTable">
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="blogSelectAll"></th>
+              <th>Cover</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Read Time</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="blogPagination" class="pagination"></div>
+    </div>
+  `;
+  
+  renderBlogTable(posts||[]);
+  bindBlogFilters(posts||[]);
+}
+
+let blogCurrentPage=1;
+const BLOG_PER_PAGE=15;
+let blogFilteredPosts=[];
+
+function renderBlogTable(posts){
+  blogFilteredPosts=posts;
+  const start=(blogCurrentPage-1)*BLOG_PER_PAGE;
+  const pagePosts=blogFilteredPosts.slice(start,start+BLOG_PER_PAGE);
+  const tbody=$("#blogTable tbody");
+  
+  if(!pagePosts.length){
+    tbody.innerHTML=`<tr><td colspan="8" class="empty">No posts found</td></tr>`;
+    $("#blogPagination").innerHTML="";
+    return;
+  }
+  
+  tbody.innerHTML=pagePosts.map(p=>{
+    const status=p.published?"published":(p.publish_at&&new Date(p.publish_at)>new Date()?"scheduled":"draft");
+    const statusClass=status==="published"?"ok":(status==="scheduled"?"warn":"");
+    const cover=p.cover_url?`<img src="${esc(p.cover_url)}" style="width:60px;height:40px;object-fit:cover;border-radius:6px">`:"—";
+    const date=p.created_at?new Date(p.created_at).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"";
+    return `<tr data-id="${p.id}">
+      <td><input type="checkbox" class="blogRowCheck" value="${p.id}"></td>
+      <td>${cover}</td>
+      <td><strong>${esc(p.title||"(untitled)")}</strong><br><small style="color:var(--mut)">${esc(p.slug||"")}</small></td>
+      <td><span class="cat-tag" style="background:${getCatColor(p.category)}">${esc(p.category||"")}</span></td>
+      <td><span class="badge ${statusClass}">${status}</span></td>
+      <td>${p.read_time||5} min</td>
+      <td>${date}</td>
+      <td>
+        <button class="btn sec" onclick="blogEditPost('${p.id}')" title="Edit">✎</button>
+        <button class="btn sec" onclick="blogDuplicatePost('${p.id}')" title="Duplicate">⎘</button>
+        <button class="btn del" onclick="blogDeletePost('${p.id}')" title="Delete">🗑</button>
+      </td>
+    </tr>`;
+  }).join("");
+  
+  renderBlogPagination();
+  $("#blogSelectAll").onchange=e=>{tbody.querySelectorAll(".blogRowCheck").forEach(c=>c.checked=e.target.checked)};
+}
+
+function bindBlogFilters(posts){
+  const search=$("#blogSearch");
+  const catFilter=$("#blogCatFilter");
+  const statusFilter=$("#blogStatusFilter");
+  
+  const filter=()=>{
+    const q=search.value.toLowerCase().trim();
+    const cat=catFilter.value;
+    const status=statusFilter.value;
+    
+    const filtered=posts.filter(p=>{
+      const matchSearch=!q||(p.title||"").toLowerCase().includes(q)||(p.excerpt||"").toLowerCase().includes(q);
+      const matchCat=!cat||p.category===cat;
+      const matchStatus=!status||(status==="published"?p.published:(status==="draft"?!p.published&&(!p.publish_at||new Date(p.publish_at)<=new Date()):p.publish_at&&new Date(p.publish_at)>new Date()));
+      return matchSearch&&matchCat&&matchStatus;
+    });
+    blogCurrentPage=1;
+    renderBlogTable(filtered);
+  };
+  
+  search.addEventListener("input",debounce(filter,300));
+  catFilter.onchange=filter;
+  statusFilter.onchange=filter;
+}
+
+function renderBlogPagination(){
+  const totalPages=Math.ceil(blogFilteredPosts.length/BLOG_PER_PAGE);
+  if(totalPages<=1){$("#blogPagination").innerHTML="";return}
+  let html="";
+  html+=`<button class="page-btn${blogCurrentPage===1?"":""}" ${blogCurrentPage===1?"disabled":""} data-page="${blogCurrentPage-1}">← Prev</button>`;
+  for(let i=1;i<=totalPages;i++){
+    if(i===1||i===totalPages||(i>=blogCurrentPage-1&&i<=blogCurrentPage+1)){
+      html+=`<button class="page-btn${i===blogCurrentPage?" on":""}" data-page="${i}">${i}</button>`;
+    }else if(i===blogCurrentPage-2||i===blogCurrentPage+2){
+      html+=`<span class="page-btn" style="opacity:.5;cursor:default">…</span>`;
+    }
+  }
+  html+=`<button class="page-btn${blogCurrentPage===totalPages?"":""}" ${blogCurrentPage===totalPages?"disabled":""} data-page="${blogCurrentPage+1}">Next →</button>`;
+  $("#blogPagination").innerHTML=html;
+  $("#blogPagination").querySelectorAll(".page-btn:not(:disabled)").forEach(b=>b.onclick=()=>{blogCurrentPage=+b.dataset.page;renderBlogTable(blogFilteredPosts)});
+}
+
+function getCatColor(cat){
+  const colors={"Artificial Intelligence":"rgba(255,90,42,0.2)","Web Development":"rgba(255,179,71,0.2)","Digital Marketing":"rgba(255,122,74,0.2)","Social Media":"rgba(236,72,153,0.2)","Personal Branding":"rgba(139,92,246,0.2)","Content Creation":"rgba(6,182,212,0.2)"};
+  return colors[cat]||"rgba(255,90,42,0.2)";
+}
+
+async function blogNewPost(){
+  blogOpenForm();
+}
+
+async function blogEditPost(id){
+  const {data,error}=await sb.from("blog_posts").select("*").eq("id",id).maybeSingle();
+  if(error||!data){toast("Error loading post");return}
+  blogOpenForm(data);
+}
+
+async function blogDuplicatePost(id){
+  const {data,error}=await sb.from("blog_posts").select("*").eq("id",id).maybeSingle();
+  if(error||!data){toast("Error loading post");return}
+  const copy={...data};
+  delete copy.id;
+  delete copy.created_at;
+  delete copy.updated_at;
+  copy.title=copy.title+" (Copy)";
+  copy.slug=copy.slug+"-copy";
+  copy.published=false;
+  copy.sort=0;
+  const {error:err}=await sb.from("blog_posts").insert(copy);
+  if(err){toast("Error: "+err.message);return}
+  toast("Post duplicated");
+  renderBlogManager();
+}
+
+async function blogDeletePost(id){
+  if(!await ask("Delete this post? This cannot be undone.","Delete"))return;
+  const {error}=await sb.from("blog_posts").delete().eq("id",id);
+  toast(error?"Could not delete: "+error.message:"Deleted");
+  renderBlogManager();
+}
+
+function blogOpenForm(post){
+  const isEdit=!!post;
+  post=post||{};
+  
+  $("#view").innerHTML=`
+    <div class="blog-form-wrap">
+      <div class="blog-form-header">
+        <h3>${isEdit?"Edit":"New"} Blog Post</h3>
+        <div class="seo-score" id="seoScoreBox" style="display:${isEdit?"block":"none"}">
+          <span>SEO Score: </span><span id="seoScore" class="seo-score-val">0</span>/100
+          <span id="seoStatus" class="seo-status"></span>
+        </div>
+      </div>
+      <form id="blogForm" class="blog-form">
+        <div class="form-grid">
+          <div class="form-main">
+            <label>Title<input type="text" name="title" value="${esc(post.title||"")}" required placeholder="Enter post title"></label>
+            <div class="slug-row">
+              <label>Slug<input type="text" name="slug" value="${esc(post.slug||"")}" placeholder="auto-generated"></label>
+              <button type="button" class="btn sec" onclick="autoSlug()">Auto-generate</button>
+            </div>
+            <label>Category<select name="category" required>${BLOG_CATEGORIES.map(c=>`<option value="${c}" ${post.category===c?"selected":""}>${c}</option>`).join("")}</select></label>
+            <label>Excerpt<textarea name="excerpt" rows="3" placeholder="Short summary for listings and SEO">${esc(post.excerpt||"")}</textarea></label>
+            <label>Content</label>
+            <div class="rich-editor-wrap">
+              <div class="rich-toolbar" id="richToolbar"></div>
+              <div class="rich-editor" id="richEditor" contenteditable="true" data-field="content">${post.content||""}</div>
+              <textarea name="content" id="contentHidden" hidden>${esc(post.content||"")}</textarea>
+            </div>
+          </div>
+          <div class="form-sidebar">
+            <fieldset><legend>Publishing</legend>
+              <label class="cb"><input type="checkbox" name="published" ${post.published?"checked":""}> Published</label>
+              <label>Schedule for later<input type="datetime-local" name="publish_at" value="${post.publish_at?post.publish_at.slice(0,16):""}"></label>
+              <label>Sort Order<input type="number" name="sort" value="${post.sort||0}"></label>
+            </fieldset>
+            <fieldset><legend>Cover Image</legend>
+              <input type="file" name="cover_file" accept="image/*" id="coverFile">
+              <input type="text" name="cover_url" id="coverUrl" value="${esc(post.cover_url||"")}" placeholder="Or paste image URL">
+              ${post.cover_url?`<img src="${esc(post.cover_url)}" class="cover-preview" alt="Current cover">`:""}
+              <div class="hint">Upload or paste URL. Recommended: 1200x630px</div>
+            </fieldset>
+            <fieldset><legend>SEO</legend>
+              <label>Meta Title<input type="text" name="meta_title" value="${esc(post.meta_title||"")}" placeholder="Defaults to post title"></label>
+              <label>Meta Description<textarea name="meta_description" rows="2" placeholder="150-160 chars for search results">${esc(post.meta_description||"")}</textarea></label>
+              <label>OG Image<input type="text" name="og_image" value="${esc(post.og_image||"")}" placeholder="Open Graph image URL"></label>
+            </fieldset>
+            <fieldset><legend>Advanced</legend>
+              <label>Read Time (min)<input type="number" name="read_time" value="${post.read_time||5}" min="1" max="60"></label>
+              <label>Tags (comma-separated)<input type="text" name="tags" value="${esc(post.tags||"")}" placeholder="AI, web development, tutorial"></label>
+              <label>FAQ (JSON array)<textarea name="faq" rows="4" placeholder='[{"question":"Q?","answer":"A."}]'>${esc(post.faq||"")}</textarea></label>
+            </fieldset>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn sec" onclick="renderBlogManager()">Cancel</button>
+          <button type="button" class="btn" onclick="blogSaveDraft()">Save as Draft</button>
+          <button type="submit" class="btn fill" id="publishBtn">${isEdit?"Update":"Publish"}</button>
+        </div>
+      </form>
+    </div>
+  `;
+  
+  initRichEditor();
+  bindBlogForm(post);
+  updateSeoScore();
+}
+
+function initRichEditor(){
+  const toolbar=$("#richToolbar");
+  const editor=$("#richEditor");
+  const hidden=$("#contentHidden");
+  
+  const buttons=[
+    {cmd:"bold",icon:"<b>B</b>",title:"Bold (Ctrl+B)"},
+    {cmd:"italic",icon:"<i>I</i>",title:"Italic (Ctrl+I)"},
+    {cmd:"underline",icon:"<u>U</u>",title:"Underline (Ctrl+U)"},
+    {cmd:"strikethrough",icon:"<s>S</s>",title:"Strikethrough"},
+    {sep:true},
+    {cmd:"formatBlock",arg:"h2",icon:"H2",title:"Heading 2"},
+    {cmd:"formatBlock",arg:"h3",icon:"H3",title:"Heading 3"},
+    {sep:true},
+    {cmd:"insertUnorderedList",icon:"•••",title:"Bullet List"},
+    {cmd:"insertOrderedList",icon:"1.2.3",title:"Numbered List"},
+    {sep:true},
+    {cmd:"createLink",icon:"🔗",title:"Add Link",prompt:"Enter URL:"},
+    {cmd:"insertImage",icon:"🖼",title:"Insert Image",prompt:"Enter image URL:"},
+    {sep:true},
+    {cmd:"removeFormat",icon:"Tx",title:"Clear Formatting"},
+    {cmd:"undo",icon:"↶",title:"Undo"},
+    {cmd:"redo",icon:"↷",title:"Redo"},
+  ];
+  
+  toolbar.innerHTML=buttons.map(b=>b.sep?`<span class="sep"></span>`:`<button type="button" class="re-btn" data-cmd="${b.cmd}" data-arg="${b.arg||""}" data-prompt="${b.prompt||""}" title="${b.title}">${b.icon}</button>`).join("");
+  
+  toolbar.querySelectorAll(".re-btn").forEach(btn=>{
+    btn.onclick=()=>{
+      const cmd=btn.dataset.cmd;
+      const arg=btn.dataset.arg;
+      const prompt=btn.dataset.prompt;
+      
+      if(prompt){
+        const val=window.prompt(prompt);
+        if(val) document.execCommand(cmd,false,val);
+      }else if(arg){
+        document.execCommand(cmd,false,arg);
+      }else{
+        document.execCommand(cmd,false,null);
+      }
+      editor.focus();
+      syncEditor();
+      updateSeoScore();
+    };
+  });
+  
+  editor.addEventListener("input",()=>{syncEditor();updateSeoScore()});
+  editor.addEventListener("paste",e=>{
+    e.preventDefault();
+    const text=e.clipboardData.getData("text/plain");
+    document.execCommand("insertText",false,text);
+    syncEditor();
+    updateSeoScore();
+  });
+  
+  function syncEditor(){
+    hidden.value=editor.innerHTML;
+  }
+}
+
+function bindBlogForm(post){
+  const form=$("#blogForm");
+  const publishBtn=$("#publishBtn");
+  const titleInput=form.elements.title;
+  const slugInput=form.elements.slug;
+  
+  titleInput.addEventListener("input",()=>{
+    if(!slugInput.dataset.manual){
+      slugInput.value=slugify(titleInput.value);
+    }
+    updateSeoScore();
+  });
+  
+  slugInput.addEventListener("input",()=>{slugInput.dataset.manual=true;updateSeoScore()});
+  
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    await blogSave(true);
+  };
+  
+  window.blogSaveDraft=()=>blogSave(false);
+  
+  async function blogSave(published){
+    const form=$("#blogForm");
+    const btn=published?publishBtn:form.querySelector('button[onclick="blogSaveDraft()"]');
+    btn.disabled=true;btn.textContent=published?"Publishing…":"Saving…";
+    
+    try{
+      const coverFile=form.elements.cover_file?.files[0];
+      let coverUrl=form.elements.cover_url.value.trim();
+      
+      if(coverFile){
+        const p=`blog/${Date.now()}-${coverFile.name.replace(/[^\w.-]/g,"_")}`;
+        const u=await sb.storage.from("media").upload(p,coverFile,{upsert:true});
+        if(u.error)throw u.error;
+        coverUrl=sb.storage.from("media").getPublicUrl(p).data.publicUrl;
+      }
+      
+      const o={
+        title:form.elements.title.value.trim(),
+        slug:form.elements.slug.value.trim()||slugify(form.elements.title.value),
+        category:form.elements.category.value,
+        excerpt:form.elements.excerpt.value.trim(),
+        content:form.elements.content.value,
+        cover_url:coverUrl,
+        read_time:parseInt(form.elements.read_time.value)||5,
+        tags:form.elements.tags.value.trim(),
+        meta_title:form.elements.meta_title.value.trim()||form.elements.title.value.trim(),
+        meta_description:form.elements.meta_description.value.trim()||form.elements.excerpt.value.trim().slice(0,160),
+        og_image:form.elements.og_image.value.trim()||coverUrl,
+        faq:form.elements.faq.value.trim(),
+        published:published?true:form.elements.published.checked,
+        publish_at:form.elements.publish_at.value||null,
+        sort:parseInt(form.elements.sort.value)||0
+      };
+      
+      if(!o.title||!o.content){toast("Title and content required");btn.disabled=false;btn.textContent=published?"Publish":"Save as Draft";return}
+      
+      let r;
+      if(post.id){
+        for(let n=0;n<6;n++){
+          r=await sb.from("blog_posts").update(o).eq("id",post.id);
+          const c=/'(\w+)' column/.exec(r.error?.message||"");
+          if(c&&c[1] in o)delete o[c[1]];else break;
+        }
+      }else{
+        for(let n=0;n<6;n++){
+          r=await sb.from("blog_posts").insert(o);
+          const c=/'(\w+)' column/.exec(r.error?.message||"");
+          if(c&&c[1] in o)delete o[c[1]];else break;
+        }
+      }
+      
+      if(r.error)throw r.error;
+      toast(published?"Published!":"Saved as draft!");
+      renderBlogManager();
+    }catch(e){
+      toast("Error: "+e.message);
+      btn.disabled=false;btn.textContent=published?"Publish":"Save as Draft";
+    }
+  }
+}
+
+function autoSlug(){
+  const title=$("#blogForm").elements.title.value;
+  $("#blogForm").elements.slug.value=slugify(title);
+  $("#blogForm").elements.slug.dataset.manual=false;
+  updateSeoScore();
+}
+
+function slugify(t){
+  return (t||"post").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+}
+
+function updateSeoScore(){
+  const form=$("#blogForm");
+  if(!form) return;
+  
+  let score=0;
+  const checks={
+    title:form.elements.title.value.trim().length>=30,
+    titleLength:form.elements.title.value.trim().length<=60,
+    excerpt:form.elements.excerpt.value.trim().length>=50,
+    excerptLength:form.elements.excerpt.value.trim().length<=160,
+    content:form.elements.content.value.replace(/<[^>]+>/g,"").length>=300,
+    metaTitle:form.elements.meta_title.value.trim().length>0,
+    metaDesc:form.elements.meta_description.value.trim().length>=70,
+    metaDescLength:form.elements.meta_description.value.trim().length<=160,
+    cover:form.elements.cover_url.value.trim().length>0,
+    tags:form.elements.tags.value.trim().split(",").filter(Boolean).length>=3,
+    slug:form.elements.slug.value.trim().length>0,
+  };
+  
+  Object.values(checks).forEach(v=>{if(v)score+=10});
+  
+  const scoreEl=$("#seoScore");
+  const statusEl=$("#seoStatus");
+  if(scoreEl){
+    scoreEl.textContent=Math.min(100,score);
+    scoreEl.style.color=score>=80?"var(--ok)":(score>=50?"var(--p2)":"var(--p1)");
+    statusEl.textContent=score>=80?"Excellent":(score>=50?"Good":"Needs improvement");
+    statusEl.style.color=scoreEl.style.color;
+  }
+}
+
+/* ============================================================================
+   Media Library - Manage uploaded images and files
+   ============================================================================ */
+async function mediaLibrary(){
+  $("#view").innerHTML=`<div id="mediaLib"></div>`;
+  renderMediaLibrary();
+}
+
+async function renderMediaLibrary(){
+  const c=$("#mediaLib");
+  if(!c) return;
+  
+  c.innerHTML=`
+    <div class="media-header">
+      <h3>Media Library</h3>
+      <div class="media-actions">
+        <input type="file" id="mediaUpload" accept="image/*,video/*,application/pdf" multiple hidden>
+        <button class="btn fill" onclick="$('#mediaUpload').click()">Upload Files</button>
+        <button class="btn sec" onclick="mediaRefresh()">Refresh</button>
+      </div>
+    </div>
+    <div class="media-filters">
+      <input type="search" id="mediaSearch" placeholder="Search files..." class="search-input">
+      <select id="mediaTypeFilter" class="fl"><option value="">All Types</option><option value="image">Images</option><option value="video">Videos</option><option value="application/pdf">PDFs</option></select>
+    </div>
+    <div class="media-grid" id="mediaGrid"></div>
+    <div class="pagination" id="mediaPagination"></div>
+  `;
+  
+  await loadMediaFiles();
+  bindMediaEvents();
+}
+
+let mediaFiles=[];
+let mediaCurrentPage=1;
+const MEDIA_PER_PAGE=24;
+
+async function loadMediaFiles(){
+  try{
+    const {data,error}=await sb.storage.from("media").list("",{limit:1000});
+    if(error) throw error;
+    
+    mediaFiles=(data||[]).map(f=>({
+      name:f.name,
+      id:f.id,
+      size:f.metadata?.size||0,
+      type:f.metadata?.mimetype||"",
+      updated_at:f.updated_at,
+      url:sb.storage.from("media").getPublicUrl(f.name).data.publicUrl
+    })).sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at));
+    
+    renderMediaGrid();
+  }catch(e){
+    console.error("Media load error:",e);
+    $("#mediaGrid").innerHTML=`<p class="empty">Error loading media: ${esc(e.message)}</p>`;
+  }
+}
+
+function renderMediaGrid(){
+  const search=$("#mediaSearch").value.toLowerCase().trim();
+  const typeFilter=$("#mediaTypeFilter").value;
+  
+  const filtered=mediaFiles.filter(f=>{
+    const matchSearch=!search||f.name.toLowerCase().includes(search);
+    const matchType=!typeFilter||f.type.startsWith(typeFilter.split("/")[0]);
+    return matchSearch&&matchType;
+  });
+  
+  const start=(mediaCurrentPage-1)*MEDIA_PER_PAGE;
+  const pageFiles=filtered.slice(start,start+MEDIA_PER_PAGE);
+  const grid=$("#mediaGrid");
+  
+  if(!pageFiles.length){
+    grid.innerHTML=`<p class="empty">${mediaFiles.length?"No files match your filter.":"No files uploaded yet."}</p>`;
+    $("#mediaPagination").innerHTML="";
+    return;
+  }
+  
+  grid.innerHTML=pageFiles.map(f=>{
+    const isImage=f.type.startsWith("image/");
+    const isVideo=f.type.startsWith("video/");
+    const isPDF=f.type==="application/pdf";
+    const preview=isImage?`<img src="${esc(f.url)}" alt="${esc(f.name)}" loading="lazy">`:
+      isVideo?`<video src="${esc(f.url)}" muted loop playsinline style="width:100%;height:120px;object-fit:cover;border-radius:8px"></video>`:
+      `<div class="file-icon">📄</div>`;
+    
+    const sizeKB=(f.size/1024).toFixed(1);
+    const date=f.updated_at?new Date(f.updated_at).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"2-digit",minute:"2-digit"}):"";
+    
+    return `<div class="media-item" data-name="${esc(f.name)}">
+      <div class="media-preview">${preview}</div>
+      <div class="media-info">
+        <div class="media-name" title="${esc(f.name)}">${esc(f.name)}</div>
+        <div class="media-meta">${sizeKB} KB • ${date}</div>
+        <div class="media-actions">
+          <button class="btn sec" onclick="copyMediaUrl('${esc(f.url)}')" title="Copy URL">📋</button>
+          <button class="btn sec" onclick="insertMediaToEditor('${esc(f.url)}',${isImage})" title="Insert to editor">➕</button>
+          <button class="btn del" onclick="deleteMediaFile('${esc(f.name)}')" title="Delete">🗑</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+  
+  renderMediaPagination(filtered.length);
+}
+
+function bindMediaEvents(){
+  $("#mediaUpload").onchange=async e=>{
+    const files=e.target.files;
+    if(!files.length) return;
+    
+    const btn=$("#mediaLib .btn.fill");
+    btn.disabled=true;btn.textContent="Uploading…";
+    
+    for(const file of files){
+      try{
+        const name=`${Date.now()}-${file.name.replace(/[^\w.-]/g,"_")}`;
+        const {error}=await sb.storage.from("media").upload(name,file,{upsert:true});
+        if(error) throw error;
+      }catch(err){
+        toast("Failed to upload "+file.name+": "+err.message);
+      }
+    }
+    
+    btn.disabled=false;btn.textContent="Upload Files";
+    e.target.value="";
+    await loadMediaFiles();
+    toast("Files uploaded!");
+  };
+  
+  $("#mediaSearch").addEventListener("input",debounce(()=>{mediaCurrentPage=1;renderMediaGrid()},300));
+  $("#mediaTypeFilter").onchange=()=>{mediaCurrentPage=1;renderMediaGrid()};
+}
+
+function renderMediaPagination(total){
+  const totalPages=Math.ceil(total/MEDIA_PER_PAGE);
+  if(totalPages<=1){$("#mediaPagination").innerHTML="";return}
+  let html="";
+  html+=`<button class="page-btn${mediaCurrentPage===1?"":""}" ${mediaCurrentPage===1?"disabled":""} data-page="${mediaCurrentPage-1}">← Prev</button>`;
+  for(let i=1;i<=totalPages;i++){
+    if(i===1||i===totalPages||(i>=mediaCurrentPage-1&&i<=mediaCurrentPage+1)){
+      html+=`<button class="page-btn${i===mediaCurrentPage?" on":""}" data-page="${i}">${i}</button>`;
+    }else if(i===mediaCurrentPage-2||i===mediaCurrentPage+2){
+      html+=`<span class="page-btn" style="opacity:.5;cursor:default">…</span>`;
+    }
+  }
+  html+=`<button class="page-btn${mediaCurrentPage===totalPages?"":""}" ${mediaCurrentPage===totalPages?"disabled":""} data-page="${mediaCurrentPage+1}">Next →</button>`;
+  $("#mediaPagination").innerHTML=html;
+  $("#mediaPagination").querySelectorAll(".page-btn:not(:disabled)").forEach(b=>b.onclick=()=>{mediaCurrentPage=+b.dataset.page;renderMediaGrid()});
+}
+
+async function deleteMediaFile(name){
+  if(!await ask("Delete this file? This cannot be undone.","Delete"))return;
+  try{
+    const {error}=await sb.storage.from("media").remove([name]);
+    if(error) throw error;
+    toast("File deleted");
+    await loadMediaFiles();
+  }catch(e){
+    toast("Error: "+e.message);
+  }
+}
+
+function copyMediaUrl(url){
+  navigator.clipboard.writeText(url);
+  toast("URL copied to clipboard!");
+}
+
+function insertMediaToEditor(url,isImage){
+  // Try to insert into rich editor if open
+  const editor=$("#richEditor");
+  if(editor){
+    if(isImage){
+      document.execCommand("insertImage",false,url);
+    }else{
+      document.execCommand("createLink",false,url);
+    }
+    editor.focus();
+    syncEditor();
+    updateSeoScore();
+    toast("Inserted into editor");
+  }else{
+    toast("No editor open");
+  }
+}
+
+function mediaRefresh(){
+  loadMediaFiles();
+}
 
 /* ---------- Contact details (Call / WhatsApp / GitHub / LinkedIn / Email) ---------- */
 async function contactInfo(){
@@ -981,108 +2060,108 @@ const SEED={
    "published": true
   }
  ],
- "blog_posts": [
-  {
-   "title": "What Is Prompt Engineering? A Simple Guide",
-   "slug": "what-is-prompt-engineering-a-simple-guide",
-   "category": "AI",
-   "excerpt": "Learn to write clear instructions for AI tools and get better results in your work.",
-   "content": "Prompt engineering means writing clear instructions so an AI tool gives you the answer you actually want. Start by saying who the AI should act as, what the task is, and what format you need.\n\nThen add context and an example. If the first answer is off, don't start over: tell the AI what to change. Small, specific edits to your prompt give better results than long vague ones.",
-   "sort": 1,
-   "read_time": 5,
-   "published": true
-  },
-  {
-   "title": "How to Make a Website Without Coding",
-   "slug": "how-to-make-a-website-without-coding",
-   "category": "Vibe Coding",
-   "excerpt": "Discover how to build a website by describing it to AI tools instead of writing code.",
-   "content": "You no longer need to write code to get a website online. With vibe coding, you describe the page in plain words and an AI tool builds it for you.\n\nBegin with the sections you want, the colours and the purpose of the site. Ask for one change at a time, test it in the browser, and keep refining until it feels right.",
-   "sort": 2,
-   "read_time": 5,
-   "published": true
-  },
-  {
-   "title": "What Is SEO and How Does It Work: A Simple Guide",
-   "slug": "what-is-seo-and-how-does-it-work-a-simple-guide",
-   "category": "Digital Marketing",
-   "excerpt": "A simple first-person guide to understanding how search engines work and how you can improve your online visibility.",
-   "content": "SEO is how you help Google understand your website so the right people find it. Search engines read your page titles, headings and content, then rank pages that answer a question best.\n\nTo improve, use words your customers really search for, keep pages fast and mobile friendly, and add your business to Google Maps.",
-   "sort": 3,
-   "read_time": 5,
-   "published": true
-  },
-  {
-   "title": "What Is ChatGPT and How Does It Actually Work?",
-   "slug": "what-is-chatgpt-and-how-does-it-actually-work",
-   "category": "AI",
-   "excerpt": "I break down the simple logic behind ChatGPT so you can understand how it answers your questions without needing a coding background.",
-   "content": "ChatGPT is trained on a huge amount of text and learns to predict the next word in a sentence. It repeats this step again and again to form a full answer.\n\nIt doesn't think like a person, so check important facts yourself. Clear questions get clearer answers.",
-   "sort": 4,
-   "read_time": 5,
-   "published": true
-  },
-  {
-   "title": "What Is the YouTube Algorithm and How It Works",
-   "slug": "what-is-the-youtube-algorithm-and-how-it-works",
-   "category": "Digital Marketing",
-   "excerpt": "A simple guide to understanding how YouTube recommends videos and what you can do to improve your reach.",
-   "content": "YouTube recommends videos based on what viewers watch, how long they watch and whether they click and come back for more.\n\nTo reach more people, make a title and thumbnail that are honest and interesting, hook viewers in the first few seconds, and post regularly.",
-   "sort": 5,
-   "read_time": 5,
-   "published": true
-  },
-  {
-   "title": "How to Make Your Own Chatbot With AI",
-   "slug": "how-to-make-your-own-chatbot-with-ai",
-   "category": "Vibe Coding",
-   "excerpt": "I will show you how to use AI tools to build a basic chatbot by simply describing what you want it to do.",
-   "content": "A basic chatbot is just an AI model with instructions and a place to chat. Decide what questions it should answer, write those details in its instructions, and connect it to a simple chat box.\n\nTest it with real questions from your customers and keep adding answers it missed.",
-   "sort": 6,
-   "read_time": 6,
-   "published": true
-  },
-  {
-   "title": "What Is Digital Marketing? A Simple Guide for Beginners",
-   "slug": "what-is-digital-marketing-a-simple-guide-for-beginners",
-   "category": "Digital Marketing",
-   "excerpt": "A friendly explanation of digital marketing, its main channels, and how to start learning without feeling overwhelmed.",
-   "content": "Digital marketing is promoting a business online through channels like social media, search, email and video. You don't need all of them at once.\n\nPick one channel where your customers already spend time, post useful content regularly, and track what works before adding more.",
-   "sort": 7,
-   "read_time": 5,
-   "published": true
-  },
-  {
-   "title": "Why Small Businesses in Kaithal Need a Website",
-   "slug": "why-small-businesses-in-kaithal-need-a-website",
-   "category": "Small Business",
-   "excerpt": "Trust, 24x7 visibility, Google reach and direct enquiries: why every Kaithal shop, coaching centre, clinic and home business should have a website.",
-   "content": "A website builds trust, because people now check online before they visit a shop, clinic or coaching centre. It is open 24x7 and answers common questions while you are busy.\n\nIt also helps people in Kaithal find you on Google and contact you directly by call or WhatsApp.",
-   "sort": 8,
-   "read_time": 5,
-   "published": true
-  },
-  {
-   "title": "About Naina Jangra: Website Builder & Social Media Manager in Kaithal",
-   "slug": "about-naina-jangra-website-builder-social-media-manager-in-kaithal",
-   "category": "About Me",
-   "excerpt": "Meet Naina Jangra from Kaithal (Haryana). My skills, my journey and the projects I built.",
-   "content": "I'm Naina Jangra, a BCA student at MDU and a website builder from Kaithal, Haryana. I build websites, chatbots and games for local businesses and schools.\n\nI'm also trained in AI-powered digital marketing and love turning ideas into real products. You can contact me for a website or social media work.",
-   "sort": 9,
-   "read_time": 5,
-   "published": true
-  },
-  {
-   "title": "How I Built a School Website Using Vibe Coding",
-   "slug": "how-i-built-a-school-website-using-vibe-coding",
-   "category": "Vibe Coding",
-   "excerpt": "A Groq-powered chatbot, an AI robot tour and a working contact form: how a school website came together.",
-   "content": "For the school website I used vibe coding to describe each feature to AI and refine it step by step. The site includes a chatbot powered by Groq, an AI robot tour and a working contact form.\n\nThe biggest lesson was to build one feature at a time and test it before moving on.",
-   "sort": 10,
-   "read_time": 5,
-   "published": true
-  }
- ],
+  "blog_posts": [
+   {
+    "title": "What Is Prompt Engineering? A Simple Guide",
+    "slug": "what-is-prompt-engineering-a-simple-guide",
+    "category": "Artificial Intelligence",
+    "excerpt": "Learn to write clear instructions for AI tools and get better results in your work.",
+    "content": "Prompt engineering means writing clear instructions so an AI tool gives you the answer you actually want. Start by saying who the AI should act as, what the task is, and what format you need.\n\nThen add context and an example. If the first answer is off, don't start over: tell the AI what to change. Small, specific edits to your prompt give better results than long vague ones.",
+    "sort": 1,
+    "read_time": 5,
+    "published": true
+   },
+   {
+    "title": "How to Make a Website Without Coding",
+    "slug": "how-to-make-a-website-without-coding",
+    "category": "Web Development",
+    "excerpt": "Discover how to build a website by describing it to AI tools instead of writing code.",
+    "content": "You no longer need to write code to get a website online. With vibe coding, you describe the page in plain words and an AI tool builds it for you.\n\nBegin with the sections you want, the colours and the purpose of the site. Ask for one change at a time, test it in the browser, and keep refining until it feels right.",
+    "sort": 2,
+    "read_time": 5,
+    "published": true
+   },
+   {
+    "title": "What Is SEO and How Does It Work: A Simple Guide",
+    "slug": "what-is-seo-and-how-does-it-work-a-simple-guide",
+    "category": "Digital Marketing",
+    "excerpt": "A simple first-person guide to understanding how search engines work and how you can improve your online visibility.",
+    "content": "SEO is how you help Google understand your website so the right people find it. Search engines read your page titles, headings and content, then rank pages that answer a question best.\n\nTo improve, use words your customers really search for, keep pages fast and mobile friendly, and add your business to Google Maps.",
+    "sort": 3,
+    "read_time": 5,
+    "published": true
+   },
+   {
+    "title": "What Is ChatGPT and How Does It Actually Work?",
+    "slug": "what-is-chatgpt-and-how-does-it-actually-work",
+    "category": "Artificial Intelligence",
+    "excerpt": "I break down the simple logic behind ChatGPT so you can understand how it answers your questions without needing a coding background.",
+    "content": "ChatGPT is trained on a huge amount of text and learns to predict the next word in a sentence. It repeats this step again and again to form a full answer.\n\nIt doesn't think like a person, so check important facts yourself. Clear questions get clearer answers.",
+    "sort": 4,
+    "read_time": 5,
+    "published": true
+   },
+   {
+    "title": "What Is the YouTube Algorithm and How It Works",
+    "slug": "what-is-the-youtube-algorithm-and-how-it-works",
+    "category": "Digital Marketing",
+    "excerpt": "A simple guide to understanding how YouTube recommends videos and what you can do to improve your reach.",
+    "content": "YouTube recommends videos based on what viewers watch, how long they watch and whether they click and come back for more.\n\nTo reach more people, make a title and thumbnail that are honest and interesting, hook viewers in the first few seconds, and post regularly.",
+    "sort": 5,
+    "read_time": 5,
+    "published": true
+   },
+   {
+    "title": "How to Make Your Own Chatbot With AI",
+    "slug": "how-to-make-your-own-chatbot-with-ai",
+    "category": "Web Development",
+    "excerpt": "I will show you how to use AI tools to build a basic chatbot by simply describing what you want it to do.",
+    "content": "A basic chatbot is just an AI model with instructions and a place to chat. Decide what questions it should answer, write those details in its instructions, and connect it to a simple chat box.\n\nTest it with real questions from your customers and keep adding answers it missed.",
+    "sort": 6,
+    "read_time": 6,
+    "published": true
+   },
+   {
+    "title": "What Is Digital Marketing? A Simple Guide for Beginners",
+    "slug": "what-is-digital-marketing-a-simple-guide-for-beginners",
+    "category": "Digital Marketing",
+    "excerpt": "A friendly explanation of digital marketing, its main channels, and how to start learning without feeling overwhelmed.",
+    "content": "Digital marketing is promoting a business online through channels like social media, search, email and video. You don't need all of them at once.\n\nPick one channel where your customers already spend time, post useful content regularly, and track what works before adding more.",
+    "sort": 7,
+    "read_time": 5,
+    "published": true
+   },
+   {
+    "title": "Why Small Businesses in Kaithal Need a Website",
+    "slug": "why-small-businesses-in-kaithal-need-a-website",
+    "category": "Social Media",
+    "excerpt": "Trust, 24x7 visibility, Google reach and direct enquiries: why every Kaithal shop, coaching centre, clinic and home business should have a website.",
+    "content": "A website builds trust, because people now check online before they visit a shop, clinic or coaching centre. It is open 24x7 and answers common questions while you are busy.\n\nIt also helps people in Kaithal find you on Google and contact you directly by call or WhatsApp.",
+    "sort": 8,
+    "read_time": 5,
+    "published": true
+   },
+   {
+    "title": "About Naina Jangra: Website Builder & Social Media Manager in Kaithal",
+    "slug": "about-naina-jangra-website-builder-social-media-manager-in-kaithal",
+    "category": "Personal Branding",
+    "excerpt": "Meet Naina Jangra from Kaithal (Haryana). My skills, my journey and the projects I built.",
+    "content": "I'm Naina Jangra, a BCA student at MDU and a website builder from Kaithal, Haryana. I build websites, chatbots and games for local businesses and schools.\n\nI'm also trained in AI-powered digital marketing and love turning ideas into real products. You can contact me for a website or social media work.",
+    "sort": 9,
+    "read_time": 5,
+    "published": true
+   },
+   {
+    "title": "How I Built a School Website Using Vibe Coding",
+    "slug": "how-i-built-a-school-website-using-vibe-coding",
+    "category": "Web Development",
+    "excerpt": "A Groq-powered chatbot, an AI robot tour and a working contact form: how a school website came together.",
+    "content": "For the school website I used vibe coding to describe each feature to AI and refine it step by step. The site includes a chatbot powered by Groq, an AI robot tour and a working contact form.\n\nThe biggest lesson was to build one feature at a time and test it before moving on.",
+    "sort": 10,
+    "read_time": 5,
+    "published": true
+   }
+  ],
  "goals": [
   {"category": "goal", "title": "Tech & AI Skills", "description": "website & app development, AI tools and useful tool building. | I have built a business website for Maa Mansa Devi Glass Works, a salon website, and an AI quiz game called Quizzy Class. See them in the Projects section.", "sort": 1, "published": true},
   {"category": "goal", "title": "Digital Marketing & SEO", "description": "helping businesses rank on Google and grow online.", "sort": 2, "published": true},

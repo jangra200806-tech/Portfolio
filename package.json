@@ -1,11 +1,16 @@
 {
-  "name": "portfolio-cron",
+  "name": "naina-portfolio",
   "version": "1.0.0",
-  "description": "Render Cron Job for portfolio maintenance",
-  "main": "cron.js",
+  "description": "Naina Jangra Portfolio with Blog System",
+  "private": true,
   "scripts": {
-    "cron": "node cron.js"
+    "sitemap": "node scripts/generate-sitemap.js",
+    "test": "echo \"No tests specified\""
   },
-  "type": "commonjs",
-  "dependencies": {}
+  "dependencies": {
+    "@supabase/supabase-js": "^2.58.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
 }

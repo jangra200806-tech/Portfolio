@@ -4,16 +4,36 @@
 -- It does NOT delete or overwrite any existing data.
 
 -- ============================================================================
--- 1. blog_posts table - add missing columns
+-- 1. blog_posts table - add missing columns (25 fields for AI Blog Agent)
 -- ============================================================================
 ALTER TABLE IF EXISTS blog_posts
   ADD COLUMN IF NOT EXISTS slug TEXT,
   ADD COLUMN IF NOT EXISTS cover_url TEXT,
+  ADD COLUMN IF NOT EXISTS cover_alt TEXT,
   ADD COLUMN IF NOT EXISTS read_time INTEGER DEFAULT 5,
   ADD COLUMN IF NOT EXISTS sort INTEGER DEFAULT 0,
   ADD COLUMN IF NOT EXISTS published BOOLEAN DEFAULT true,
   ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ DEFAULT NOW(),
-  ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ DEFAULT NOW();
+  ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ DEFAULT NOW(),
+  -- SEO fields
+  ADD COLUMN IF NOT EXISTS meta_title TEXT,
+  ADD COLUMN IF NOT EXISTS meta_description TEXT,
+  ADD COLUMN IF NOT EXISTS og_image TEXT,
+  ADD COLUMN IF NOT EXISTS og_title TEXT,
+  ADD COLUMN IF NOT EXISTS og_description TEXT,
+  ADD COLUMN IF NOT EXISTS twitter_card TEXT DEFAULT 'summary_large_image',
+  ADD COLUMN IF NOT EXISTS twitter_title TEXT,
+  ADD COLUMN IF NOT EXISTS twitter_description TEXT,
+  ADD COLUMN IF NOT EXISTS twitter_image TEXT,
+  ADD COLUMN IF NOT EXISTS schema_type TEXT DEFAULT 'BlogPosting',
+  -- Content organization
+  ADD COLUMN IF NOT EXISTS tags TEXT,
+  ADD COLUMN IF NOT EXISTS faq JSONB,
+  ADD COLUMN IF NOT EXISTS related_posts TEXT,
+  ADD COLUMN IF NOT EXISTS author_override TEXT,
+  -- Scheduling & status
+  ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 'draft',
+  ADD COLUMN IF NOT EXISTS publish_at TIMESTAMPTZ;
 
 -- Unique constraint on slug (for SEO-friendly URLs)
 DO $$
@@ -31,6 +51,12 @@ CREATE INDEX IF NOT EXISTS idx_blog_posts_published_sort
 
 CREATE INDEX IF NOT EXISTS idx_blog_posts_slug
   ON blog_posts (slug);
+
+-- Additional indexes for scheduling and status
+CREATE INDEX IF NOT EXISTS idx_blog_posts_status_publish
+  ON blog_posts (status, publish_at) WHERE status = 'scheduled';
+CREATE INDEX IF NOT EXISTS idx_blog_posts_category_published
+  ON blog_posts (category, published, created_at DESC);
 
 -- ============================================================================
 -- 2. profile table - add missing columns (single row, id=1)
