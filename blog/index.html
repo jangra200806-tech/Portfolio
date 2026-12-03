@@ -94,7 +94,7 @@ footer{text-align:center;padding:30px 0 40px;color:var(--mut);font-size:.82rem;b
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
 .post{padding:0;overflow:hidden;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;transition:border-color .25s,transform .3s,box-shadow .3s}
 .post:hover{border-color:var(--p1);transform:translateY(-3px);box-shadow:0 14px 34px -22px var(--p1)88}
-.post .th{height:120px;display:grid;place-items:center;font-size:2.4rem;background-size:200% 200%;animation:gs 8s ease infinite}
+.post .th{height:120px;display:grid;place-items:center;font-size:2.4rem;background-size:200% 200%;animation:gs 8s ease infinite;overflow:hidden}.post .th img{width:100%;height:100%;object-fit:cover;display:block}
 .th[data-c="AI"]{background-image:linear-gradient(135deg,var(--p1),var(--p2))}
 .th[data-c="Vibe Coding"]{background-image:linear-gradient(135deg,var(--p2),var(--p1))}
 .th[data-c="Digital Marketing"]{background-image:linear-gradient(135deg,var(--eye),var(--p1))}
@@ -179,7 +179,7 @@ const waOf=n=>{const d=dg(n);return d.length===10?"91"+d:d.length>=11?d:""};
 run("blog",()=>{if(!blog.length)return;
 const old=new Map(posts.map(p=>[p[1],p])),fmt=d=>{const x=new Date(d);return isNaN(x)?"":x.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})};
 const rows=blog.map(r=>{const o=old.get(r.title),body=String(r.content||"").trim().replace(/\n\s*\n/g,"|").replace(/\n/g," ")||(o?o[5]:r.excerpt||"");
-return[r.category||"AI",r.title,r.excerpt||"",o?o[3]:fmt(r.created_at),o?o[4]:Math.max(1,Math.round(body.split(/\s+/).length/200))+" min read",body]});
+return[r.category||"AI",r.title,r.excerpt||"",o?o[3]:fmt(r.created_at),o?o[4]:Math.max(1,Math.round(body.split(/\s+/).length/200))+" min read",body,r.image_url||""]});
 posts.length=0;posts.push(...rows);
 $("#flt").innerHTML=["All",...new Set(posts.map(p=>p[0]))].map((c,i)=>`<button type="button" class="fl${i?"":" on"}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
 draw("All",false);

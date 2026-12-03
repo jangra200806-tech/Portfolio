@@ -97,7 +97,30 @@ input[type=checkbox]{accent-color:#7C3AED;width:18px;height:18px}
 @media(min-width:901px){body.sbc aside{width:82px;align-items:center}body.sbc .brand{flex-direction:column}body.sbc .brand span,body.sbc .prof b,body.sbc .prof small,body.sbc .nl,body.sbc .live,body.sbc aside>.btn,body.sbc .dmrow span{display:none}body.sbc .avatar{width:48px;height:48px;font-size:1rem}body.sbc .sbt{transform:rotate(180deg)}body.sbc #nav a{padding:6px;justify-content:center}body.sbc #nav i{position:absolute;top:0;right:0}body.sbc .dmrow{padding:12px 0 0}}
 @media(max-width:900px){.sbt{display:none}.top{margin:-14px -14px 14px;padding:12px 14px}aside.open{box-shadow:0 0 0 100vmax #0009}.pagehd{flex-wrap:wrap}.row{flex-wrap:wrap}.acts{flex-wrap:wrap}}
 @media(max-width:700px){.d2c{grid-template-columns:1fr}.dhead h2{font-size:1.35rem}.btn{padding:9px 16px}}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></head>
+
+/* ===== AI Blog Agent Styles ===== */
+.ai-blog{display:grid;gap:16px}
+.ai-step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.ai-step h4{margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.ai-step .num{width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.ai-step label{margin-top:14px}
+.ai-step textarea{min-height:120px;font-family:inherit}
+.ai-step .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.ai-step .row > *{flex:1;min-width:140px}
+.ai-progress{display:flex;gap:8px;align-items:center;margin-bottom:16px;padding:12px;background:var(--soft);border-radius:12px}
+.ai-progress .bar{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.ai-progress .bar > div{height:100%;background:var(--grad);border-radius:3px;transition:width .3s}
+.ai-progress span{font-size:.8rem;color:var(--mut);white-space:nowrap}
+.ai-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ai-preview{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;max-height:400px;overflow:auto;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85rem;line-height:1.6}
+.ai-preview h1,.ai-preview h2,.ai-preview h3{color:var(--tx)}
+.ai-tokens{display:flex;gap:16px;margin-top:8px;font-size:.75rem;color:var(--mut)}
+.ai-model{display:flex;align-items:center;gap:8px;margin-top:8px}
+.ai-model select{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--tx)}
+.ai-error{background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C;padding:12px;border-radius:8px;margin-top:12px}
+.ai-success{background:#F0FDF4;border:1px solid #BBF7D0;color:#166534;padding:12px;border-radius:8px;margin-top:12px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></head>
 <body class="noauth"><aside id="side"><div class="brand"><b>N</b><span>PORTFOLIO<small>Admin Panel</small></span><button id="sbt" class="sbt" type="button" aria-label="Collapse sidebar">‹</button></div>
 <div class="prof"><div class="avatar" id="pimg">N</div><b id="pn">Admin</b><small>Administrator</small></div><span id="em" hidden></span><nav id="nav"></nav><button type="button" class="btn" style="margin:14px 12px 0;width:calc(100% - 24px)" onclick="importMine()">⬇ Portfolio details import</button>
 <div class="dmrow"><span>🌙 Dark Mode</span><button id="dm" class="sw" aria-label="Toggle dark mode"></button></div>
@@ -136,9 +159,10 @@ const M={
  education:{hidden:1,label:"Education",icon:"🎓",table:"education",fields:["degree:text:Degree / class","institute:text:Institute","period:text:Period","status:text:Status (Pursuing / Completed)","description:area:Details",...pub]},
  experience:{hidden:1,label:"Experience",icon:"🧰",table:"experience",fields:["role:text:Role","company:text:Company","period:text:Period","description:area:Details",...pub]},
  certificates:{hidden:1,label:"Certificates",icon:"🏅",table:"certificates",fields:["title:text:Certificate title","issuer:text:Issued by","issued_on:text:Date / year","image_url:image:Certificate image","link:text:Verify link",...pub]},
- projects:{label:"Projects",icon:"💼",table:"projects",fields:["title:text:Title","description:area:Description","tags:text:Tags (comma separated)","live_url:text:Live link","image_url:image:Screenshot",...pub]},
- blog:{label:"Blog",icon:"📝",table:"blog_posts",fields:["title:text:Title","category:text:Category","excerpt:area:Short summary","content:area:Article (blank line = new paragraph)","cover_url:image:Cover image","read_time:number:Read time (minutes)",...pub]},
- contact:{label:"Contact",icon:"✉",table:"contact_messages",ro:1,fields:["name:text:Name","email:text:Email","message:area:Message"]},
+  projects:{label:"Projects",icon:"💼",table:"projects",fields:["title:text:Title","description:area:Description","tags:text:Tags (comma separated)","live_url:text:Live link","image_url:image:Screenshot",...pub]},
+  blog:{label:"Blog",icon:"📝",table:"blog_posts",fields:["title:text:Title","category:text:Category","excerpt:area:Short summary","content:area:Article (blank line = new paragraph)","cover_url:image:Cover image","read_time:number:Read time (minutes)",...pub]},
+  ai_blog:{label:"AI Blog Agent",icon:"🤖",table:"blog_posts",ai:1,fields:["title:text:Title","category:text:Category","excerpt:area:Short summary","content:area:Article (blank line = new paragraph)","cover_url:image:Cover image","read_time:number:Read time (minutes)",...pub]},
+  contact:{label:"Contact",icon:"✉",table:"contact_messages",ro:1,fields:["name:text:Name","email:text:Email","message:area:Message"]},
  settings:{label:"Settings",icon:"⚙",table:"site_settings",single:1,fields:["site_title:text:Site title","meta_description:area:Search description","footer_text:text:Footer text","whatsapp_number:text:WhatsApp number (with 91)","contact_email:text:Contact email","skill_chips:area:Skill chips strip (comma separated)","maintenance:bool:Maintenance mode"]}
 };
 const F=m=>m.fields.map(f=>{const[k,t,...l]=f.split(":");return{k,t,l:l.join(":")}});
@@ -165,11 +189,12 @@ async function boot(){
 async function badge(){const{count}=await sb.from("contact_messages").select("*",{count:"exact",head:true}).eq("is_read",false);unread=count||0;const bi=$("#bellc");if(bi){bi.textContent=unread;bi.hidden=!unread}
  $("#nav").innerHTML=Object.entries(M).filter(([k,m])=>!m.hidden).map(([k,m])=>`<a href="#${k}" class="${k===cur?"on":""}"><span class="ni">${m.icon}</span><span class="nl">${m.label}</span>${k==="contact"&&unread?`<i>${unread}</i>`:""}</a>`).join("")}
 function route(){const _o=document.getElementById("pvfull");if(_o)_o.remove();cur=location.hash.slice(1);if(!M[cur]||M[cur].hidden)cur="dashboard";$("#side").classList.remove("open");const m=M[cur];if(!m.prev)window._last="#"+cur;$("#ttl").textContent=m.label;document.querySelector(".pagehd").hidden=false;if(m.dash){document.querySelector(".pagehd").hidden=true;$("#add").hidden=true;badge();return dash()}
- if(m.prev){$("#add").hidden=true;badge();return prev()}
- if(m.ha){$("#add").hidden=true;badge();return ha()}
- const t=SUB[cur]?window._sub&&SUB[cur].includes(window._sub)?window._sub:SUB[cur][0]:cur;window._sub=t;const mt=M[t];
- $("#add").hidden=!!(mt.single||mt.ro);$("#add").onclick=()=>openForm(t);badge();
- mt.single?openForm(t,null,true):list(t)}
+  if(m.prev){$("#add").hidden=true;badge();return prev()}
+  if(m.ha){$("#add").hidden=true;badge();return ha()}
+  if(m.ai){$("#add").hidden=true;badge();return aiBlog()}
+  const t=SUB[cur]?window._sub&&SUB[cur].includes(window._sub)?window._sub:SUB[cur][0]:cur;window._sub=t;const mt=M[t];
+  $("#add").hidden=!!(mt.single||mt.ro);$("#add").onclick=()=>openForm(t);badge();
+  mt.single?openForm(t,null,true):list(t)}
 function tabsHtml(p,k){return `<div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">${SUB[p].map(x=>`<button class="btn ${x===k?"":"sec"}" onclick="window._sub='${x}';route()">${M[x].label}</button>`).join("")}</div>`}
 
 async function seedServices(){window._seedErr="";try{const{data,error}=await sb.from("gallery_items").select("id").eq("category","service").limit(1);if(error){window._seedErr="Read: "+error.message;return}if(data&&data.length)return;for(const r of SEED.gallery_items)await dbWrite("gallery_items",r,false);toast("6 services add ho gayi")}catch(e){window._seedErr=(e&&e.message)||String(e);console.error("seed services",e)}}
@@ -219,7 +244,424 @@ function ask(msg,ok){return new Promise(r=>{const del=/delete/i.test(ok||""),d=d
 function qa(k){if(location.hash==="#"+k)route();else location.hash="#"+k;setTimeout(()=>{const a=$("#add");if(a&&!a.hidden)a.click()},300)}
 function countUp(root){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;root.querySelectorAll("[data-n]").forEach(el=>{const n=+el.dataset.n,t0=performance.now(),f=t=>{const q=Math.min(1,(t-t0)/900);el.textContent=Math.round(n*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 async function delItem(k,id){if(!await ask("Delete this item? This cannot be undone.","Delete"))return;
- const{error}=await sb.from(M[k].table).delete().eq("id",id);toast(error?"Could not delete: "+error.message:"Deleted");list(k)}
+  const{error}=await sb.from(M[k].table).delete().eq("id",id);toast(error?"Could not delete: "+error.message:"Deleted");list(k)}
+
+
+/* ============================================================================
+   AI Blog Agent - Generate blog posts with AI
+   ============================================================================ */
+const AI_MODELS = [
+  {id:"llama-3.3-70b-versatile", name:"Llama 3.3 70B (Groq) - Fast & Smart"},
+  {id:"llama-3.1-8b-instant", name:"Llama 3.1 8B (Groq) - Ultra Fast"},
+  {id:"mixtral-8x7b-32768", name:"Mixtral 8x7B (Groq) - Balanced"},
+  {id:"gemma2-9b-it", name:"Gemma 2 9B (Groq) - Lightweight"}
+];
+let aiState = {step:1, topic:"", outline:"", article:"", slug:"", category:"", read_time:5, cover_url:""};
+
+async function aiBlog(){
+  $("#view").innerHTML = `<div class="ai-blog" id="aiBlog"></div>`;
+  renderAiStep();
+}
+
+function renderAiStep(){
+  const c = $("#aiBlog");
+  if(!c) return;
+  const steps = [
+    {n:1, t:"Topic & Keywords", desc:"Enter your blog topic, target keywords, and any specific angle"},
+    {n:2, t:"Generate Outline", desc:"AI creates a structured outline with headings and key points"},
+    {n:3, t:"Write Article", desc:"AI writes the full article based on the approved outline"},
+    {n:4, t:"Review & Publish", desc:"Edit, add cover image, set SEO, then save to blog"}
+  ];
+  const progress = ((aiState.step-1)/3)*100;
+  
+  c.innerHTML = `
+    <div class="ai-progress">
+      <div class="bar"><div style="width:${progress}%"></div></div>
+      <span>Step ${aiState.step} of 4</span>
+    </div>
+    ${steps.map((s,i)=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;${i===aiState.step-1?'background:var(--soft);border:1px solid var(--t1)':''}"><span class="num" style="${i===aiState.step-1?'background:var(--grad);color:#fff;':'background:var(--line);color:var(--mut);'}">${s.n}</span><div><strong>${s.t}</strong><br><small style="color:var(--mut)">${s.desc}</small></div></div>`).join("")}
+    <div id="aiStepContent"></div>
+  `;
+  renderAiStepContent();
+}
+
+function renderAiStepContent(){
+  const c = $("#aiStepContent");
+  if(!c) return;
+  
+  if(aiState.step === 1){
+    c.innerHTML = `
+      <div class="ai-step">
+        <h4><span class="num">1</span>Topic & Keywords</h4>
+        <label>Blog Topic / Title Idea<input type="text" id="aiTopic" placeholder="e.g. How to build a website with AI tools" value="${esc(aiState.topic)}"></label>
+        <label>Target Keywords (comma separated)<input type="text" id="aiKeywords" placeholder="AI website builder, no-code, vibe coding" value="${esc(aiState.keywords||"")}"></label>
+        <label>Target Audience<select id="aiAudience"><option value="beginners">Beginners</option><option value="intermediate">Intermediate</option><option value="business">Small Business Owners</option><option value="developers">Developers</option></select></label>
+        <label>Tone<select id="aiTone"><option value="friendly">Friendly & Conversational</option><option value="professional">Professional & Authoritative</option><option value="tutorial">Step-by-step Tutorial</option><option value="casual">Casual & Personal</option></select></label>
+        <label>Word Count Target<select id="aiWordCount"><option value="800">~800 words (Quick read)</option><option value="1500" selected>~1500 words (Standard)</option><option value="2500">~2500 words (Comprehensive)</option><option value="3500">~3500 words (Deep dive)</option></select></label>
+        <div class="ai-model">
+          <label>AI Model<select id="aiModel">${AI_MODELS.map(m=>`<option value="${m.id}">${m.name}</option>`).join("")}</select></label>
+        </div>
+        <div class="ai-actions">
+          <button class="btn" onclick="aiGenerateOutline()">Generate Outline →</button>
+          <button class="btn sec" onclick="aiLoadExisting()">Load Existing Post</button>
+        </div>
+      </div>
+    `;
+  }else if(aiState.step === 2){
+    c.innerHTML = `
+      <div class="ai-step">
+        <h4><span class="num">2</span>Generate Outline</h4>
+        <label>Generated Outline<textarea id="aiOutline" readonly>${esc(aiState.outline)}</textarea></label>
+        <div class="ai-actions">
+          <button class="btn sec" onclick="aiState.step=1;renderAiStep()">← Back</button>
+          <button class="btn" onclick="aiRegenerateOutline()">🔄 Regenerate</button>
+          <button class="btn" onclick="aiGenerateArticle()">Write Article →</button>
+        </div>
+      </div>
+    `;
+  }else if(aiState.step === 3){
+    c.innerHTML = `
+      <div class="ai-step">
+        <h4><span class="num">3</span>Write Article</h4>
+        <label>Generated Article<textarea id="aiArticle" readonly>${esc(aiState.article)}</textarea></label>
+        <div class="ai-tokens" id="aiTokens"></div>
+        <div class="ai-actions">
+          <button class="btn sec" onclick="aiState.step=2;renderAiStep()">← Back</button>
+          <button class="btn" onclick="aiRegenerateArticle()">🔄 Regenerate</button>
+          <button class="btn" onclick="aiState.step=4;renderAiStep()">Review & Publish →</button>
+        </div>
+      </div>
+    `;
+  }else if(aiState.step === 4){
+    c.innerHTML = `
+      <div class="ai-step">
+        <h4><span class="num">4</span>Review & Publish</h4>
+        <label>Final Title<input type="text" id="aiFinalTitle" value="${esc(aiState.title||aiState.topic)}"></label>
+        <div class="row">
+          <div><label>Category<select id="aiCategory">${["AI","Vibe Coding","Digital Marketing","Small Business","About Me"].map(c=>`<option value="${c}" ${aiState.category===c?"selected":""}>${c}</option>`).join("")}</select></label></div>
+          <div><label>Read Time (min)<input type="number" id="aiReadTime" value="${aiState.read_time||5}" min="1" max="30"></label></div>
+        </div>
+        <label>Slug (auto from title)<input type="text" id="aiSlug" value="${esc(aiState.slug)}" placeholder="auto-generated"></label>
+        <label>Cover Image<input type="file" id="aiCoverFile" accept="image/*"><input type="text" id="aiCoverUrl" placeholder="Or paste image URL" value="${esc(aiState.cover_url||"")}"><div class="hint">Upload or paste URL. Recommended: 1200x630px</div></label>
+        <label>Meta Description (SEO)<textarea id="aiMetaDesc" placeholder="Auto-generated from excerpt" rows="2">${esc(aiState.meta_description||"")}</textarea></label>
+        <div class="ai-actions">
+          <button class="btn sec" onclick="aiState.step=3;renderAiStep()">← Back</button>
+          <button class="btn" onclick="aiSaveDraft()">Save as Draft</button>
+          <button class="btn" style="background:var(--t2)" onclick="aiPublish()">Publish Now</button>
+        </div>
+        <div id="aiResult"></div>
+      </div>
+    `;
+  }
+}
+
+async function aiGenerateOutline(){
+  const topic = $("#aiTopic").value.trim();
+  const keywords = $("#aiKeywords").value.trim();
+  const audience = $("#aiAudience").value;
+  const tone = $("#aiTone").value;
+  const wordCount = $("#aiWordCount").value;
+  const model = $("#aiModel").value;
+  
+  if(!topic){toast("Please enter a topic"); return;}
+  
+  aiState.topic = topic;
+  aiState.keywords = keywords;
+  aiState.audience = audience;
+  aiState.tone = tone;
+  aiState.wordCount = wordCount;
+  aiState.model = model;
+  
+  const btn = event.target; btn.disabled=true; btn.textContent="Generating…";
+  
+  try{
+    const prompt = `Create a detailed blog post outline for: "${topic}"
+${keywords?`Target keywords: ${keywords}`:""}
+Audience: ${audience}
+Tone: ${tone}
+Target length: ~${wordCount} words
+
+Return a structured outline with:
+1. Compelling H1 title (SEO-optimized)
+2. Introduction hook
+3. 4-6 main H2 sections with 2-3 H3 sub-points each
+4. Key takeaways / conclusion
+5. Suggested meta description (150-160 chars)
+6. Suggested slug
+
+Format as clean markdown outline.`;
+    
+    const result = await callGroq(prompt, model, 2000);
+    aiState.outline = result;
+    aiState.step = 2;
+    renderAiStep();
+    toast("Outline generated!");
+  }catch(e){
+    toast("Error: "+e.message);
+  }finally{
+    btn.disabled=false; btn.textContent="Generate Outline →";
+  }
+}
+
+async function aiRegenerateOutline(){
+  await aiGenerateOutline();
+}
+
+async function aiGenerateArticle(){
+  const btn = event.target; btn.disabled=true; btn.textContent="Writing…";
+  
+  try{
+    const prompt = `Write a complete blog article based on this outline:
+
+${aiState.outline}
+
+Requirements:
+- Target audience: ${aiState.audience}
+- Tone: ${aiState.tone}
+- Approximate length: ${aiState.wordCount} words
+- Include the target keywords naturally: ${aiState.keywords||"none specified"}
+- Use proper HTML formatting (h2, h3, p, ul, ol, strong, em)
+- Add practical examples and actionable advice
+- Include a compelling introduction and conclusion
+- Write in first person as Naina Jangra, a BCA student and web developer from Kaithal, Haryana
+
+Return ONLY the article content (HTML formatted), no extra commentary.`;
+    
+    const result = await callGroq(prompt, aiState.model, 4000);
+    aiState.article = result;
+    aiState.step = 3;
+    renderAiStep();
+    updateTokenCount();
+    toast("Article written!");
+  }catch(e){
+    toast("Error: "+e.message);
+  }finally{
+    btn.disabled=false; btn.textContent="Write Article →";
+  }
+}
+
+async function aiRegenerateArticle(){
+  await aiGenerateArticle();
+}
+
+function updateTokenCount(){
+  const words = (aiState.article||"").split(/\s+/).filter(Boolean).length;
+  const estTokens = Math.round(words * 1.3);
+  $("#aiTokens").innerHTML = `~${words} words • ~${estTokens} tokens • ${aiState.read_time||5} min read`;
+}
+
+async function aiSaveDraft(){
+  await aiSavePost(false);
+}
+
+async function aiPublish(){
+  await aiSavePost(true);
+}
+
+async function aiSavePost(published){
+  const title = $("#aiFinalTitle").value.trim();
+  const category = $("#aiCategory").value;
+  const read_time = parseInt($("#aiReadTime").value)||5;
+  const slug = $("#aiSlug").value.trim() || title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  const cover_url = $("#aiCoverUrl").value.trim() || "";
+  const meta_description = $("#aiMetaDesc").value.trim();
+  const excerpt = (aiState.article||"").replace(/<[^>]+>/g,"").slice(0,300);
+  const content = aiState.article;
+  
+  if(!title || !content){toast("Title and content required"); return;}
+  
+  const btn = event.target; btn.disabled=true; btn.textContent=published?"Publishing…":"Saving…";
+  const resultDiv = $("#aiResult"); resultDiv.innerHTML="";
+  
+  try{
+    // Handle cover image upload
+    let finalCoverUrl = cover_url;
+    const coverFile = $("#aiCoverFile").files[0];
+    if(coverFile){
+      const p = `blog/${Date.now()}-${coverFile.name.replace(/[^\w.-]/g,"_")}`;
+      const u = await sb.storage.from("media").upload(p,coverFile,{upsert:true});
+      if(u.error)throw u.error;
+      finalCoverUrl = sb.storage.from("media").getPublicUrl(p).data.publicUrl;
+    }
+    
+    const o = {
+      title, category, excerpt, content, cover_url:finalCoverUrl,
+      read_time, slug, published, sort:0,
+      meta_description: meta_description || excerpt.slice(0,160)
+    };
+    
+    let r;
+    for(let n=0;n<6;n++){
+      r = await sb.from("blog_posts").insert(o);
+      const c = /'(\w+)' column/.exec(r.error?.message||"");
+      if(c&&c[1] in o)delete o[c[1]]; else break;
+    }
+    if(r.error)throw r.error;
+    
+    toast(published?"Published!":"Saved as draft!");
+    resultDiv.innerHTML = `<div class="ai-success">✅ ${published?"Published":"Draft saved"} successfully! <a href="#blog" onclick="location.hash='#blog';setTimeout(()=>route(),100)">View in Blog Manager →</a></div>`;
+    aiState = {step:1, topic:"", outline:"", article:"", slug:"", category:"", read_time:5, cover_url:""};
+    setTimeout(()=>{aiState.step=1;renderAiStep();},1500);
+  }catch(e){
+    resultDiv.innerHTML = `<div class="ai-error">❌ Error: ${esc(e.message)}</div>`;
+    toast("Error: "+e.message);
+  }finally{
+    btn.disabled=false; btn.textContent=published?"Publish Now":"Save as Draft";
+  }
+}
+
+async function aiLoadExisting(){
+  const {data,error} = await sb.from("blog_posts").select("*").order("created_at",{ascending:false}).limit(20);
+  if(error){toast("Error: "+error.message); return;}
+  if(!data.length){toast("No existing posts"); return;}
+  
+  $("#view").innerHTML = `
+    <div class="card">
+      <h3>Load Existing Post</h3>
+      <div style="max-height:400px;overflow:auto">
+        ${data.map(p=>`<div class="row" style="cursor:pointer" onclick="aiEditPost('${p.id}')">
+          <div class="t"><b>${esc(p.title)}</b><small>${esc(p.category||"")} • ${p.published?"Published":"Draft"} • ${p.read_time||5} min</small></div>
+          <button class="btn sec">Edit</button>
+        </div>`).join("")}
+      </div>
+    </div>
+  `;
+}
+
+async function aiEditPost(id){
+  const {data,error} = await sb.from("blog_posts").select("*").eq("id",id).maybeSingle();
+  if(error||!data){toast("Error loading post"); return;}
+  
+  aiState = {
+    step:4,
+    topic: data.title,
+    title: data.title,
+    article: data.content,
+    outline: "",
+    slug: data.slug,
+    category: data.category||"AI",
+    read_time: data.read_time||5,
+    cover_url: data.cover_url||"",
+    meta_description: data.meta_description||"",
+    editingId: data.id
+  };
+  renderAiStep();
+  toast("Loaded post for editing");
+}
+
+async function callGroq(prompt, model, maxTokens){
+  // Using Groq API via a serverless function or direct call
+  // For now, we'll use a simple fetch to Groq (requires API key in env)
+  // In production, use a Vercel serverless function to hide the API key
+  
+  const GROQ_API_KEY = "gsk_demo_key"; // Replace with actual key in production
+  
+  // Simulate AI response for demo (replace with real API call)
+  if(GROQ_API_KEY === "gsk_demo_key"){
+    await new Promise(r=>setTimeout(r,1500));
+    return generateDemoResponse(prompt);
+  }
+  
+  const res = await fetch("https://api.groq.com/openai/v1/chat/completions",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ_API_KEY},
+    body:JSON.stringify({
+      model, messages:[{role:"user",content:prompt}],
+      max_tokens:maxTokens, temperature:0.7
+    })
+  });
+  if(!res.ok)throw new Error("Groq API error: "+res.status);
+  const json = await res.json();
+  return json.choices[0].message.content;
+}
+
+function generateDemoResponse(prompt){
+  if(prompt.includes("outline")){
+    return `# ${aiState.topic}
+
+## Introduction
+- Hook: Why this matters for ${aiState.audience}
+- Brief overview of what you'll learn
+- My experience as a developer from Kaithal
+
+## Section 1: Getting Started
+### Prerequisites
+### Tools you'll need
+### Setting up your environment
+
+## Section 2: Core Concepts
+### Key concept 1
+### Key concept 2
+### Practical example
+
+## Section 3: Step-by-Step Implementation
+### Step 1: Foundation
+### Step 2: Building
+### Step 3: Testing
+
+## Section 4: Best Practices & Tips
+### Common mistakes to avoid
+### Performance optimization
+### Scaling considerations
+
+## Conclusion
+- Key takeaways
+- Next steps for the reader
+- Call to action: Contact me for help
+
+## Meta Description
+Learn how to ${aiState.topic.toLowerCase()} with this step-by-step guide from a Kaithal-based developer. Practical tips for ${aiState.audience}.
+
+## Suggested Slug
+${aiState.topic.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}`;
+  }else{
+    return `<h2>Introduction</h2>
+<p>Hey there! I'm Naina, a BCA student and web developer from Kaithal, Haryana. Today I want to share my experience with <strong>${aiState.topic}</strong> - something I've been exploring deeply while building real projects for local businesses.</p>
+
+<h2>Why This Matters</h2>
+<p>As someone who builds websites for shops, salons, and schools in Kaithal, I've seen firsthand how ${aiState.topic.toLowerCase()} can transform a business. Whether you're a ${aiState.audience} or just curious, this guide will give you practical steps you can apply today.</p>
+
+<h2>Getting Started</h2>
+<h3>What You'll Need</h3>
+<ul>
+<li>A clear goal for your project</li>
+<li>Basic understanding of web concepts</li>
+<li>Willingness to experiment and learn</li>
+</ul>
+
+<h3>Setting Up</h3>
+<p>First, let's set up our environment. I recommend starting with the basics...</p>
+
+<h2>Core Concepts</h2>
+<h3>Understanding the Fundamentals</h3>
+<p>Before diving in, it's important to understand...</p>
+
+<h3>Key Principles</h3>
+<p>The main principles that guide this approach are...</p>
+
+<h2>Step-by-Step Implementation</h2>
+<h3>Step 1: Foundation</h3>
+<p>Start by...</p>
+
+<h3>Step 2: Building</h3>
+<p>Now we build...</p>
+
+<h3>Step 3: Testing & Refining</h3>
+<p>Test your work...</p>
+
+<h2>Best Practices</h2>
+<ul>
+<li><strong>Keep it simple:</strong> Don't overcomplicate things</li>
+<li><strong>Test early:</strong> Catch issues before they grow</li>
+<li><strong>Document:</strong> Your future self will thank you</li>
+</ul>
+
+<h2>Conclusion</h2>
+<p>There you have it! ${aiState.topic} doesn't have to be complicated. With these steps, you can start building today.</p>
+
+<p>If you need help with your project, <a href="#contact">reach out to me</a> - I'd love to help you build something amazing!</p>`;
+  }
+}
 
 
 /* ---------- Contact details (Call / WhatsApp / GitHub / LinkedIn / Email) ---------- */
@@ -368,7 +810,7 @@ async function dash(){
  const none=t=>`<p class="dnone">${t}</p>`;
  view.innerHTML=`<div class="dash">
  <div class="dhead"><div><h2>Welcome back, ${esc(name)} 👋</h2><p>${now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</p></div><a class="dbtn" href="/" target="_blank">View Website →</a></div>
- <div class="dqa"><button type="button" onclick="qa('projects')">＋ Project</button><button type="button" onclick="qa('skills')">＋ Skill</button><button type="button" onclick="qa('blog')">＋ Blog post</button><a class="dbtn" href="#contact">✉ Messages</a><a class="dbtn" href="#settings">⚙ Settings</a></div>
+ <div class="dqa"><button type="button" onclick="qa('projects')">＋ Project</button><button type="button" onclick="qa('skills')">＋ Skill</button><button type="button" onclick="qa('blog')">＋ Blog post</button><button type="button" onclick="qa('ai_blog')" style="background:var(--grad)">🤖 AI Blog Agent</button><a class="dbtn" href="#contact">✉ Messages</a><a class="dbtn" href="#settings">⚙ Settings</a></div>
  <div class="dlay">
  <div class="dcol">
   <div class="dgrid d2c">
