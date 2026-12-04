@@ -2,10 +2,16 @@ import { createClient } from '@supabase/supabase-js';
 
 const BASE_URL = (process.env.BASE_URL || 'https://naina-jangra.vercel.app').replace(/\/$/, '');
 
-const sb = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_KEY
-);
+let _sb = null;
+function getSb() {
+  if (_sb) return _sb;
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_KEY;
+  if (!url) throw new Error('Missing env var: SUPABASE_URL');
+  if (!key) throw new Error('Missing env var: SUPABASE_KEY');
+  _sb = createClient(url, key);
+  return _sb;
+}
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -107,7 +113,11 @@ function notFoundPage(slug) {
   return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Post Not Found | Naina Jangra</title><meta name="robots" content="noindex"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet"><style>${STYLE}</style></head><body><main><section class="sec"><div class="wrap notfound"><h1>Post not found</h1><p>This post may have been moved or is not published yet.</p><a class="backlink" href="/blog/">← Back to Blog</a></div></section></main></body></html>`;
 }
 
-export default async function handler(req, res) {
+function errorPage() {
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page temporarily unavailable | Naina Jangra</title><meta name="robots" content="noindex"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet"><style>${STYLE}</style></head><body><main><section class="sec"><div class="wrap notfound"><h1>Page temporarily unavailable</h1><p>Something went wrong on our side. Please try again in a moment.</p><a class="backlink" href="/blog/">← Back to Blog</a></div></section></main></body></html>`;
+}
+
+async function run(req, res) {
   const slug = (req.query.slug || '').replace(/\.html$/, '').replace(/\/$/, '');
   if (!slug) {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
@@ -116,7 +126,7 @@ export default async function handler(req, res) {
 
   let p = null;
   try {
-    const { data, error } = await sb
+    const { data, error } = await getSb()
       .from('blog_posts')
       .select('*')
       .eq('slug', slug)
@@ -146,10 +156,21 @@ export default async function handler(req, res) {
   const author = p.author || 'Naina Jangra';
   const robots = p.hide_from_google ? 'noindex,follow' : 'index,follow,max-image-preview:large';
 
-  // Parse tags
+  // Parse tags (column is TEXT: comma-separated or JSON array string; may be NULL)
   let tags = [];
   if (p.tags) {
-    tags = typeof p.tags === 'string' ? p.tags.split(',').map(t => t.trim()).filter(Boolean) : p.tags;
+    if (Array.isArray(p.tags)) {
+      tags = p.tags.map(t => String(t).trim()).filter(Boolean);
+    } else if (typeof p.tags === 'string') {
+      const raw = p.tags.trim();
+      if (raw.charAt(0) === '[') {
+        try {
+          const arr = JSON.parse(raw);
+          tags = Array.isArray(arr) ? arr.map(t => String(t).trim()).filter(Boolean) : [];
+        } catch (e) { tags = []; }
+      }
+      if (!tags.length) tags = raw.split(',').map(t => t.trim()).filter(Boolean);
+    }
   }
 
   // Parse FAQ
@@ -298,4 +319,18 @@ ${faqSchema ? `<script type="application/ld+json">${JSON.stringify(faqSchema)}</
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
   return res.status(200).send(html);
+}
+
+export default async function handler(req, res) {
+  try {
+    return await run(req, res);
+  } catch (error) {
+    console.error('blog-post error:', error && error.message, error && error.stack);
+    try {
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      return res.status(500).send(errorPage());
+    } catch (e) {
+      return res.status(500).end();
+    }
+  }
 }
