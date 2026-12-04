@@ -27,7 +27,6 @@ export default async function handler(req, res) {
       .from('blog_posts')
       .select('slug, updated_at, created_at, hide_from_google')
       .eq('published', true)
-      .eq('status', 'published')
       .order('created_at', { ascending: false });
 
     if (error) throw error;

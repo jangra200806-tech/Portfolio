@@ -1378,6 +1378,27 @@ async function aiEditPost(id) {
 // CHECK MY BLOG (for manually written content)
 // ============================================================
 async function aiCheckMyBlog() {
-  // TODO: Implement in future - paste content, get checklist
-  toast("Feature coming soon: Paste your blog to check against all rules");
+  const content = prompt("Apna blog content paste karo (HTML ya plain text):");
+  if (!content || !content.trim()) { toast("Content paste karo"); return; }
+  const text = content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const words = text.split(' ').filter(Boolean).length;
+  const hasH1 = /<h1/i.test(content);
+  const hasH4 = /<h[4-6]/i.test(content);
+  const h2Count = (content.match(/<h2/gi) || []).length;
+  const imgs = content.match(/<img[^>]*>/gi) || [];
+  const imgsNoAlt = imgs.filter(i => !/alt=/i.test(i));
+  const checks = [
+    ['800–1500 words', words >= 800 && words <= 1500],
+    ['Sirf ek H1 (content mein H1 nahi)', !hasH1],
+    ['Headings H2/H3 only (no H4+)', !hasH4],
+    ['5–8 H2 headings', h2Count >= 5 && h2Count <= 8],
+    ['Sab images ka alt text', imgsNoAlt.length === 0],
+    ['Clickbait nahi (no "2 din mein pro")', !/2 din|in 2 days|become a pro|guaranteed/i.test(content)]
+  ];
+  const passed = checks.filter(c => c[1]).length;
+  $("#view").innerHTML = `<div class="card"><h3>Check My Blog — ${passed}/${checks.length} passed</h3><div class="checklist">${checks.map(c => `<div class="check-item ${c[1] ? 'pass' : 'fail'}"><span class="check-icon">${c[1] ? '✓' : '✗'}</span><span>${esc(c[0])}</span></div>`).join('')}</div></div>`;
+  toast("Check complete (content badla nahi gaya)");
 }
+
+// Export for admin/index.html wrapper
+window.AIBlogAgent = { init: aiBlog, check: aiCheckMyBlog };

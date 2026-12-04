@@ -5,7 +5,8 @@
     { "source": "/blog/:slug.html", "destination": "/blog/:slug", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/admin", "destination": "/admin/index.html" },
+    { "source": "/admin", "destination": "/api/admin-auth" },
+    { "source": "/admin/", "destination": "/api/admin-auth" },
     { "source": "/blog", "destination": "/api/blog" },
     { "source": "/blog/", "destination": "/api/blog" },
     { "source": "/blog/:slug", "destination": "/api/blog-post?slug=:slug" },

@@ -204,7 +204,7 @@ input[type=checkbox]{accent-color:#7C3AED;width:18px;height:18px}
 @media(max-width:600px){.media-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></head>
-<body class="noauth"><aside id="side"><div class="brand"><b>N</b><span>PORTFOLIO<small>Admin Panel</small></span><button id="sbt" class="sbt" type="button" aria-label="Collapse sidebar">‹</button></div>
+<body class="noauth"><script>fetch('/api/admin-auth?verify=1').then(function(r){return r.json()}).then(function(d){if(!d.authed)location.href='/admin'}).catch(function(){});</script><aside id="side"><div class="brand"><b>N</b><span>PORTFOLIO<small>Admin Panel</small></span><button id="sbt" class="sbt" type="button" aria-label="Collapse sidebar">‹</button></div>
 <div class="prof"><div class="avatar" id="pimg">N</div><b id="pn">Admin</b><small>Administrator</small></div><span id="em" hidden></span><nav id="nav"></nav><button type="button" class="btn" style="margin:14px 12px 0;width:calc(100% - 24px)" onclick="importMine()">⬇ Portfolio details import</button>
 <div class="dmrow"><span>🌙 Dark Mode</span><button id="dm" class="sw" aria-label="Toggle dark mode"></button></div>
 <div class="live"><b>Your Portfolio is Live!</b><a class="pill" href="#preview">View Website →</a></div></aside>
@@ -226,6 +226,7 @@ input[type=checkbox]{accent-color:#7C3AED;width:18px;height:18px}
   const sb=supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_KEY);
   </script>
   <script src="ai-blog-agent.js"></script>
+  <script src="image-upload.js"></script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2600)};
@@ -347,17 +348,6 @@ function qa(k){if(location.hash==="#"+k)route();else location.hash="#"+k;setTime
 function countUp(root){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;root.querySelectorAll("[data-n]").forEach(el=>{const n=+el.dataset.n,t0=performance.now(),f=t=>{const q=Math.min(1,(t-t0)/900);el.textContent=Math.round(n*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 async function delItem(k,id){if(!await ask("Delete this item? This cannot be undone.","Delete"))return;
   const{error}=await sb.from(M[k].table).delete().eq("id",id);toast(error?"Could not delete: "+error.message:"Deleted");list(k)}
-
-
-// AI Blog Agent wrapper - delegates to ai-blog-agent.js module
-async function aiBlog(){
-  if (window.AIBlogAgent) {
-    await window.AIBlogAgent.init();
-  } else {
-    $("#view").innerHTML = `<div class="card"><h3>AI Blog Agent</h3><p>Loading AI Blog Agent module...</p><button class="btn" onclick="location.reload()">Retry</button></div>`;
-  }
-}
-
 
 /* ============================================================================
    Blog Manager - Enhanced blog management with rich text, SEO, scheduling

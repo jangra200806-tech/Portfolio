@@ -113,15 +113,19 @@ h2.on:after{width:72px}
 .fl button{background:var(--card);border:1px solid var(--line);color:#ccc;font:600 .78rem Poppins,sans-serif;padding:8px 18px;border-radius:30px;cursor:pointer;transition:.25s}
 .fl button:hover{border-color:var(--or)}.fl button.on{background:var(--or);border-color:var(--or);color:#fff;box-shadow:0 8px 22px #ff5a2a44}
 .bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
-.bl{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;transition:.3s;animation:up .6s both}
-.bl:hover{border-color:var(--or);transform:translateY(-6px);box-shadow:0 16px 40px #ff5a2a22}
-.bl.hide{display:none}
-.bl .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.bl .cat{font-size:.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--or);background:#ff5a2a1a;padding:3px 12px;border-radius:20px}
-.bl .num{font-weight:800;font-size:1.6rem;color:#262626;transition:.3s}.bl:hover .num{color:var(--or)}
-.bl h3{font-size:1.02rem;line-height:1.4;flex:1}
-.bl .rd{margin-top:18px;font-size:.8rem;font-weight:600;color:#bbb;display:flex;gap:8px;align-items:center}
-.bl .rd i{font-style:normal;transition:.3s}.bl:hover .rd{color:var(--or)}.bl:hover .rd i{transform:translateX(6px)}
+.post{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;transition:border-color .25s,transform .3s,box-shadow .3s;animation:up .6s both}
+.post:hover{border-color:var(--or);transform:translateY(-3px);box-shadow:0 14px 34px -22px #ff5a2a88}
+.post .th{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;background:linear-gradient(135deg,var(--or),#ffb347)}
+.post .th img{width:100%;height:100%;object-fit:cover;display:block}
+.post .th .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:2rem;color:#fff}
+.post .th .cat-badge{position:absolute;bottom:10px;left:10px;padding:4px 12px;border-radius:20px;font-size:.66rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,var(--or),#ffb347)}
+.post .in{padding:16px;display:flex;flex-direction:column;flex:1;min-width:0}
+.post .meta-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;font-size:.72rem;color:var(--mut);flex-wrap:wrap}
+.post .meta-row .sep{color:var(--mut)}
+.post h3{font-size:1.05rem;margin:6px 0;line-height:1.35;overflow-wrap:anywhere}
+.post p{flex:1;color:var(--mut);font-size:.9rem;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.post .ft{display:flex;justify-content:space-between;gap:8px;border-top:1px dashed var(--line);margin-top:14px;padding-top:10px;font-size:.76rem;color:var(--mut)}
+.post .ft b{color:var(--or);font-weight:600}
 @media(max-width:900px){.bgrid{grid-template-columns:1fr 1fr}#glow{display:none}}
 @media(max-width:560px){.bgrid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
@@ -356,8 +360,9 @@ h2.on:after{width:72px}
 
 <section id="blog" style="background:#101010"><div class="wrap">
 <div class="eye">My blog</div><h2>Web development notes <em>from Kaithal</em></h2>
-<p class="lead" style="margin:0">Tips and stories about digital marketing, AI tools and building things with vibe coding.</p>
-<div class="fl" id="fl"></div><div class="bgrid" id="bg"></div>
+<p class="lead" style="margin:0">Websites, AI aur digital marketing ke simple tips, Kaithal se.</p>
+<div class="bgrid" id="bg"></div>
+<div style="text-align:center;margin-top:26px"><a class="cta" href="/blog">Saare blogs dekho →</a></div>
 </div></section>
 
 <section class="contact" id="contact" style="background:#0c0c0c"><div class="wrap">
@@ -387,6 +392,7 @@ h2.on:after{width:72px}
 </div></section>
 <footer><div class="fl2"><a href="#about">About</a><a href="#projects">Projects</a><a href="#blog">Blog</a><a href="#contact">Contact</a></div>© 2026 Naina Jangra. Made in Kaithal, Haryana.</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
 <script>
 var w=["HTML","CSS","JavaScript","React","Node.js","Git","GitHub","Prompt Engineering","Vibe Coding","AI Chatbots","Digital Marketing","SEO"],s="";
 for(var k=0;k<2;k++)w.forEach(function(x){s+="<span>"+x+" <b>✦</b></span>"});
@@ -399,12 +405,13 @@ document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});
 var POSTS=[["Digital Marketing","What Is SEO and How Does It Work: A Simple Guide","A simple first-person guide to understanding how search engines work and how you can improve your online visibility.","Nov 11, 2026","5 min read","SEO is how you help Google understand your website so the right people find it. Search engines read your page titles, headings and content, then rank pages that answer a question best.|To improve, use words your customers really search for, keep pages fast and mobile friendly, and add your business to Google Maps."],["Digital Marketing","What Is the YouTube Algorithm and How It Works","A simple guide to understanding how YouTube recommends videos and what you can do to improve your reach.","Nov 5, 2026","5 min read","YouTube recommends videos based on what viewers watch, how long they watch and whether they click and come back for more.|To reach more people, make a title and thumbnail that are honest and interesting, hook viewers in the first few seconds, and post regularly."],["Vibe Coding","How to Make Your Own Chatbot With AI","I will show you how to use AI tools to build a basic chatbot by simply describing what you want it to do.","Nov 2, 2026","6 min read","A basic chatbot is just an AI model with instructions and a place to chat. Decide what questions it should answer, write those details in its instructions, and connect it to a simple chat box.|Test it with real questions from your customers and keep adding answers it missed."],["Digital Marketing","What Is Digital Marketing? A Simple Guide for Beginners","A friendly explanation of digital marketing, its main channels, and how to start learning without feeling overwhelmed.","Oct 30, 2026","5 min read","Digital marketing is promoting a business online through channels like social media, search, email and video. You don't need all of them at once.|Pick one channel where your customers already spend time, post useful content regularly, and track what works before adding more."],["Small Business","Why Small Businesses in Kaithal Need a Website","Trust, 24x7 visibility, Google reach and direct enquiries: why every Kaithal shop, coaching centre, clinic and home business should have a website.","Oct 12, 2026","","A website builds trust, because people now check online before they visit a shop, clinic or coaching centre. It is open 24x7 and answers common questions while you are busy.|It also helps people in Kaithal find you on Google and contact you directly by call or WhatsApp."],["About Me","About Naina Jangra: Website Builder & Social Media Manager in Kaithal","Meet Naina Jangra from Kaithal (Haryana). My skills, my journey and the projects I built.","Oct 8, 2026","","I'm Naina Jangra, a BCA student at MDU and a website builder from Kaithal, Haryana. I build websites, chatbots and games for local businesses and schools.|I'm also trained in AI-powered digital marketing and love turning ideas into real products. You can contact me for a website or social media work."],["Vibe Coding","How I Built a School Website Using Vibe Coding","A Groq-powered chatbot, an AI robot tour and a working contact form: how a school website came together.","Mar 20, 2026","","For the school website I used vibe coding to describe each feature to AI and refine it step by step. The site includes a chatbot powered by Groq, an AI robot tour and a working contact form.|The biggest lesson was to build one feature at a time and test it before moving on."]];
 var slug=function(x){return x.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")},esc=function(x){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;")};
 var EM={"AI":"🧠","Vibe Coding":"💻","Digital Marketing":"📈","Small Business":"🏪","About Me":"👩‍💻"};
-var bg=document.getElementById("bg"),fl=document.getElementById("fl"),rd=document.getElementById("rd"),cur=0;
-function draw(c){bg.innerHTML=POSTS.map(function(p,i){if(c!=="All"&&p[0]!==c)return"";return '<a class="bl" data-i="'+i+'" href="/blog/'+slug(p[1])+'" style="animation-delay:'+(i%6*.06)+'s"><div class="top"><span class="cat">'+EM[p[0]]+" "+p[0]+'</span><span class="dt">'+p[3]+'</span></div><h3>'+esc(p[1])+'</h3><p>'+esc(p[2])+'</p><div class="rd"><span>Read more <i>→</i></span><small>'+p[4]+'</small></div></a>'}).join("")}
-var cats=["All"].concat(POSTS.map(function(p){return p[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
-fl.innerHTML=cats.map(function(c,i){return '<button'+(i?'':' class="on"')+' data-c="'+c+'">'+c+'</button>'}).join("");
-fl.onclick=function(e){var c=e.target.dataset.c;if(!c)return;fl.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b===e.target)});draw(c)};
-draw("All");
+var COVERS=[[/chatbot|chat bot|\bbot\b/i,"/assets/images/blog/chatbot-code.jpg"],[/youtube|algorithm|video app|phone/i,"/assets/images/blog/youtube-algorithm.jpg"],[/chatgpt|chat gpt|\bai\b|artificial intelligence|laptop/i,"/assets/images/blog/chatgpt-ai.jpg"],[/marketing|\bseo\b|social media|analytics|digital/i,"/assets/images/blog/digital-marketing.jpg"],[/kaithal|local shop|small business|\bshop\b|business/i,"/assets/images/blog/kaithal-shop.jpg"],[/about naina|naina jangra|portrait|about me/i,"/assets/images/blog/naina-portrait.webp"]];
+function coverMatch(t){for(var i=0;i<COVERS.length;i++){if(COVERS[i][0].test(t||""))return COVERS[i][1]}return ""}
+var bg=document.getElementById("bg");
+function card(p,i){var cat=p[0]||'Web Development',rt=p[4]||'',t=p[1],cu=(p[5]&&/^(https?:)?\//.test(p[5]))?p[5]:coverMatch(t),sl=p[7]||slug(t),cov=cu?'<img src="'+esc(cu)+'" alt="'+esc(p[6]||t)+'" loading="lazy" width="600" height="400">':'<div class="ph">'+(EM[cat]||'📝')+'</div>';return '<a class="post" href="/blog/'+esc(sl)+'" style="animation-delay:'+(i%6*.06)+'s"><div class="th">'+cov+'<span class="cat-badge">'+esc(cat)+'</span></div><div class="in"><div class="meta-row"><span>'+esc(p[3])+'</span>'+(rt?'<span class="sep">·</span><span>'+esc(rt)+'</span>':'')+'</div><h3>'+esc(t)+'</h3><p>'+esc(p[2])+'</p><div class="ft"><span>Read more</span><b>→</b></div></div></a>'}
+function renderHome(list){bg.innerHTML=list.slice(0,3).map(card).join("")}
+renderHome(POSTS);
+(function(){function done(){renderHome(POSTS)}if(!window.supabase){done();return}try{var sb=supabase.createClient("https://ffughegviaujhdatcmtt.supabase.co","sb_publishable_hWm_dQCe86QBuUFKOd1WUg_CHOA1oSm");sb.from("blog_posts").select("title,slug,excerpt,category,read_time,created_at,cover_url,cover_alt").eq("published",true).order("created_at",{ascending:false}).limit(3).then(function(r){if(r.error||!r.data||!r.data.length){done();return}renderHome(r.data.map(function(p){return [p.category||"Web Development",p.title,p.excerpt||"",p.created_at?new Date(p.created_at).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"",p.read_time?p.read_time+" min read":"",p.cover_url||"",p.cover_alt||"",p.slug||""]}))}).catch(function(){done()})}catch(e){done()}})();
 /* cards are plain links to /blog/<slug> — they open the full page, no modal */
 /* typewriter */
 (function(){var r=["Frontend Developer","AI Creator","Digital Marketer"],i=0,c=0,d=false,el=document.getElementById("ty");

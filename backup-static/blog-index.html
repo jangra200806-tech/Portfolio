@@ -243,7 +243,7 @@ function renderPosts(){
       <div class="th" data-c="${p.category}">${p.cover_url?`<img src="${p.cover_url}" alt="" loading="lazy">`:catBadge}<span class="cat-badge">${p.category}</span></div>
       <div class="in">
         <div class="meta-row"><span class="dot">${p.date}</span><span class="dot">${p.read_time||""}</span></div>
-        <h3><a href="/blog/${p.slug}.html">${p.title}</a></h3>
+        <h3><a href="/blog/${p.slug}">${p.title}</a></h3>
         <p>${p.excerpt}</p>
         <div class="ft"><span class="rm">Read more ${SKI.arrow}</span></div>
       </div>
