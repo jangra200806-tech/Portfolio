@@ -1,9 +1,17 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/blog/:slug.html", "destination": "/blog/:slug", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/admin", "destination": "/admin/index.html" },
-    { "source": "/blog/:slug", "destination": "/blog/post.html" }
+    { "source": "/blog", "destination": "/api/blog" },
+    { "source": "/blog/", "destination": "/api/blog" },
+    { "source": "/blog/:slug", "destination": "/api/blog-post" },
+    { "source": "/blog/:slug/", "destination": "/api/blog-post" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/robots.txt", "destination": "/api/robots" }
   ],
   "functions": {
     "api/**/*.js": {

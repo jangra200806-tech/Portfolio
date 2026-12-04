@@ -1,0 +1,72 @@
+import { createClient } from '@supabase/supabase-js';
+
+const sb = createClient(
+  process.env.SUPABASE_URL,
+  process.env.SUPABASE_SERVICE_KEY
+);
+
+const BASE_URL = process.env.BASE_URL || 'https://naina-jangra.vercel.app';
+
+const staticPages = [
+  { url: '/', lastmod: new Date().toISOString().split('T')[0], changefreq: 'weekly', priority: '1.0' },
+  { url: '/about/', lastmod: new Date().toISOString().split('T')[0], changefreq: 'monthly', priority: '0.8' },
+  { url: '/services/', lastmod: new Date().toISOString().split('T')[0], changefreq: 'monthly', priority: '0.8' },
+  { url: '/skills/', lastmod: new Date().toISOString().split('T')[0], changefreq: 'monthly', priority: '0.8' },
+  { url: '/journey/', lastmod: new Date().toISOString().split('T')[0], changefreq: 'monthly', priority: '0.8' },
+  { url: '/projects/', lastmod: new Date().toISOString().split('T')[0], changefreq: 'weekly', priority: '0.9' },
+  { url: '/blog/', lastmod: new Date().toISOString().split('T')[0], changefreq: 'daily', priority: '0.9' },
+  { url: '/contact/', lastmod: new Date().toISOString().split('T')[0], changefreq: 'monthly', priority: '0.8' },
+];
+
+export default async function handler(req, res) {
+  res.setHeader('Content-Type', 'application/xml');
+  res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+
+  try {
+    const { data: posts, error } = await sb
+      .from('blog_posts')
+      .select('slug, updated_at, created_at, hide_from_google')
+      .eq('published', true)
+      .eq('status', 'published')
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+
+    const blogUrls = (posts || [])
+      .filter(post => !post.hide_from_google)
+      .map(post => ({
+        url: `/blog/${post.slug}`,
+        lastmod: (post.updated_at || post.created_at).split('T')[0],
+        changefreq: 'weekly',
+        priority: '0.7'
+      }));
+
+    const allUrls = [...staticPages, ...blogUrls];
+
+    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${allUrls.map(page => `  <url>
+    <loc>${BASE_URL}${page.url}</loc>
+    <lastmod>${page.lastmod}</lastmod>
+    <changefreq>${page.changefreq}</changefreq>
+    <priority>${page.priority}</priority>
+  </url>`).join('\n')}
+</urlset>`;
+
+    return res.status(200).send(sitemap);
+  } catch (error) {
+    console.error('Sitemap generation error:', error);
+    // Return minimal sitemap on error
+    const minimal = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${staticPages.map(page => `  <url>
+    <loc>${BASE_URL}${page.url}</loc>
+    <lastmod>${page.lastmod}</lastmod>
+    <changefreq>${page.changefreq}</changefreq>
+    <priority>${page.priority}</priority>
+  </url>`).join('\n')}
+</urlset>`;
+    return res.status(200).send(minimal);
+  }
+}
