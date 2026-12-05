@@ -99,7 +99,7 @@ input[type=checkbox]{accent-color:#7C3AED;width:18px;height:18px}
 @media(max-width:700px){.d2c{grid-template-columns:1fr}.dhead h2{font-size:1.35rem}.btn{padding:9px 16px}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></head>
 <body class="noauth"><aside id="side"><div class="brand"><b>N</b><span>PORTFOLIO<small>Admin Panel</small></span><button id="sbt" class="sbt" type="button" aria-label="Collapse sidebar">‹</button></div>
-<div class="prof"><div class="avatar" id="pimg">N</div><b id="pn">Admin</b><small>Administrator</small></div><span id="em" hidden></span><nav id="nav"></nav><button type="button" class="btn" style="margin:14px 12px 0;width:calc(100% - 24px)" onclick="importMine()">⬇ Portfolio details import</button>
+<div class="prof"><div class="avatar" id="pimg">N</div><b id="pn">Admin</b><small>Administrator</small></div><span id="em" hidden></span><nav id="nav"></nav><button type="button" class="btn" hidden style="margin:14px 12px 0;width:calc(100% - 24px)" onclick="importMine()">⬇ Portfolio details import</button>
 <div class="dmrow"><span>🌙 Dark Mode</span><button id="dm" class="sw" aria-label="Toggle dark mode"></button></div>
 <div class="live"><b>Your Portfolio is Live!</b><a class="pill" href="#preview">View Website →</a></div></aside>
 <main><header class="top"><button id="mb" aria-label="Menu">☰</button><div class="search">🔍<input id="q" placeholder="Search anything… (e.g. projects)"></div><span class="sp"></span><button class="bell" id="bell" aria-label="Messages">🔔<i id="bellc" hidden></i></button><button id="out" class="btn">Logout</button></header>
@@ -126,13 +126,13 @@ const pub=["sort:number:Display order","published:bool:Show on website"];
 const gal=(c,label,icon)=>({label,icon,table:"gallery_items",cat:c,fields:["title:text:Title","description:area:Description","image_url:image:Image",...pub]});
 const M={
  dashboard:{label:"Dashboard",icon:"📊",dash:1},
- preview:{label:"Website Preview",icon:"🌐",prev:1},
+ preview:{hidden:1,label:"Website Preview",icon:"🌐",prev:1},
  home:{ha:1,label:"Home & About",icon:"🏠",table:"profile",single:1,fields:["name:text:Full name","title:text:Role / title","intro:area:Hero intro","photo_url:image:Photo"]},
  about:{hidden:1,label:"About",icon:"👤",table:"profile",single:1,fields:["about_eyebrow:text:Small label (e.g. Who I am)","about_heading:text:About heading","about_badge:text:Photo badge text","about:area:About text","email:text:Email","phone:text:Phone","whatsapp:text:WhatsApp number (with 91)","location:text:Location","linkedin:text:LinkedIn URL","github:text:GitHub URL"]},
- whatido:{label:"What I do",icon:"🎨",table:"gallery_items",cat:"service",fields:["title:text:Service name","description:area:Description  |  tags (e.g.  Responsive sites for shops | HTML, CSS, React )",...pub]},
- goals:{label:"My Goals",icon:"🎯",table:"gallery_items",cat:"goal",fields:["title:text:Heading (e.g. Tech & AI Skills)","description:area:Short line  |  Expanded text (optional, after the | sign)",...pub]},
+ whatido:{hidden:1,label:"What I do",icon:"🎨",table:"gallery_items",cat:"service",fields:["title:text:Service name","description:area:Description  |  tags (e.g.  Responsive sites for shops | HTML, CSS, React )",...pub]},
+ goals:{hidden:1,label:"My Goals",icon:"🎯",table:"gallery_items",cat:"goal",fields:["title:text:Heading (e.g. Tech & AI Skills)","description:area:Short line  |  Expanded text (optional, after the | sign)",...pub]},
  skills:{label:"Skills",icon:"📚",table:"skills",fields:["name:text:Skill name","description:area:Short description","tag:text:Badge (e.g. Daily use)","level:number:Level (0-100)","category:text:Category",...pub]},
- journey:{label:"Journey",icon:"🧭",sub:1},
+ journey:{hidden:1,label:"Journey",icon:"🧭",sub:1},
  education:{hidden:1,label:"Education",icon:"🎓",table:"education",fields:["degree:text:Degree / class","institute:text:Institute","period:text:Period","status:text:Status (Pursuing / Completed)","description:area:Details",...pub]},
  experience:{hidden:1,label:"Experience",icon:"🧰",table:"experience",fields:["role:text:Role","company:text:Company","period:text:Period","description:area:Details",...pub]},
  certificates:{hidden:1,label:"Certificates",icon:"🏅",table:"certificates",fields:["title:text:Certificate title","issuer:text:Issued by","issued_on:text:Date / year","image_url:image:Certificate image","link:text:Verify link",...pub]},
@@ -207,10 +207,10 @@ async function save(k,row,inline){
   if(f.t==="bool")o[f.k]=el.checked;
   else if(f.t==="number")o[f.k]=+el.value||0;
   else if(f.t==="image"||f.t==="file"){const file=mf.elements[f.k+"_file"].files[0];o[f.k]=el.value||null;
-   if(file){const p=`${k}/${Date.now()}-${file.name.replace(/[^\w.-]/g,"_")}`;const u=await sb.storage.from("media").upload(p,file,{upsert:true});if(u.error)throw u.error;o[f.k]=sb.storage.from("media").getPublicUrl(p).data.publicUrl}}
+    if(file){const bucket=(m.table==="blog_posts")?"blog-images":"media";const p=`${k}/${Date.now()}-${file.name.replace(/[^\w.-]/g,"_")}`;const u=await sb.storage.from(bucket).upload(p,file,{upsert:true});if(u.error)throw u.error;o[f.k]=sb.storage.from(bucket).getPublicUrl(p).data.publicUrl}}
   else o[f.k]=el.value.trim()}
  if(m.cat)o.category=m.cat;
- if(m.table==="blog_posts")o.slug=(o.title||"post").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  if(m.table==="blog_posts"){o.slug=(o.title||"post").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");o.status=(o.published===true)?"published":"draft";}
  let r;for(let n=0;n<6;n++){r=m.single?await sb.from(m.table).upsert({id:1,...o}):row.id?await sb.from(m.table).update(o).eq("id",row.id):await sb.from(m.table).insert(o);
   const c=/'(\w+)' column/.exec(r.error?.message||"");if(c&&c[1] in o)delete o[c[1]];else break}
  if(r.error)throw r.error;toast("Saved");$("#modal").hidden=true;inline?openForm(k,null,true):list(k)}
