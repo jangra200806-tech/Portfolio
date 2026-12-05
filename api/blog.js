@@ -109,6 +109,47 @@ footer{text-align:center;padding:30px 0 40px;color:var(--mut);font-size:.82rem;b
 @media(max-width:900px){.nav-links{display:none}.latest{grid-template-columns:1fr}.latest .lth{min-height:200px}}
 @media(max-width:520px){.bgrid{grid-template-columns:1fr}}
 :focus-visible{outline:2px solid var(--p1);outline-offset:3px;border-radius:6px}
+/* ===== Cream editorial blog theme ===== */
+:root{--bg:#f6efe3;--bg2:#f1e7d6;--card:#fffdf8;--line:#e3d7c3;--tx:#1a1613;--mut:#6b6155;--p1:#1a1613;--p2:#1a1613;--eye:#b08968}
+body{background:radial-gradient(1100px 520px at 12% -12%,rgba(255,183,150,.40),transparent 60%),radial-gradient(900px 460px at 100% 0%,rgba(255,205,170,.32),transparent 55%),var(--bg);color:var(--tx)}
+body::before,body::after{content:"";position:fixed;border:1px solid rgba(176,137,104,.28);border-radius:50%;pointer-events:none;z-index:0}
+body::before{width:420px;height:420px;top:-130px;right:-120px}
+body::after{width:300px;height:300px;bottom:-110px;left:-90px}
+nav,main,footer{position:relative;z-index:1}
+nav{background:rgba(246,239,227,.82);border-color:var(--line)}
+.brand-name,.nav-links a{color:var(--tx)}
+.nav-links a.on{color:var(--p1)}
+.logo-box{background:#1a1613;color:#fff}
+#theme{color:var(--tx)}
+.hero{text-align:center;padding:56px 0 8px;max-width:840px;margin:0 auto}
+.hero .eye{color:#b08968;font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:.85rem}
+.hero h1{font-family:'Archivo Black','Poppins',sans-serif;font-weight:800;font-size:clamp(4rem,16vw,11rem);line-height:.9;letter-spacing:-.02em;margin:6px 0 16px;text-transform:uppercase;color:#1a1613}
+.hero h1 .grad{background:none;color:#1a1613;-webkit-text-fill-color:#1a1613}
+.hero .lead{color:var(--mut);font-size:1.05rem;max-width:560px;margin:0 auto}
+.stats{max-width:520px;margin:22px auto 0;gap:14px}
+.stat{background:var(--card);border-color:var(--line);box-shadow:0 8px 24px rgba(120,90,60,.08)}
+.stat b{color:#1a1613}
+.filters a.fl{background:var(--card);border-color:var(--line);color:var(--tx)}
+.filters a.fl.on{background:#1a1613;color:#fff;border-color:#1a1613}
+#blogSearch{background:var(--card)!important;border-color:var(--line)!important;color:var(--tx)!important}
+.bgrid{gap:26px;max-width:1080px;margin:30px auto 0}
+.post{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(120,90,60,.10);transition:transform .25s ease,box-shadow .25s ease}
+.post:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(120,90,60,.18)}
+.post .th{position:relative}
+.post .th img,.post .th .ph{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .cat-badge{position:absolute;top:12px;left:12px;background:#1a1613;color:#fff;border:0}
+.post .in{padding:20px;display:flex;flex-direction:column}
+.post .meta-row{color:var(--mut);font-size:.74rem;margin-bottom:8px}
+.post h3{font-family:'Oswald','Poppins',sans-serif;text-transform:uppercase;font-weight:700;font-size:1.35rem;line-height:1.15;letter-spacing:.01em;color:#1a1613}
+.post h3 a{color:#1a1613}
+.post:hover h3 a{color:#1a1613}
+.post p{color:var(--mut);font-size:.92rem;line-height:1.6}
+.post .ft{border-top:0;margin-top:16px;padding-top:0}
+.post .ft span{display:inline-block;background:#111;color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;font-size:.85rem}
+.post .ft b{display:none}
+footer{color:var(--mut);border-color:var(--line)}
+.page-btn{background:var(--card);border-color:var(--line);color:var(--tx)}
+.page-btn.on{background:#1a1613;color:#fff;border-color:#1a1613}
 `;
 
 const page = (title, body, extraHead) => `<!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -117,7 +158,7 @@ const page = (title, body, extraHead) => `<!doctype html><html lang="en"><head><
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5a2a'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EN%3C/text%3E%3C/svg%3E">
 <script>try{var t=localStorage.theme||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Archivo+Black&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
 <style>${STYLE}</style></head><body>
 <nav><div class="brand"><div class="logo-box">N</div><div class="brand-name">Naina<span>Jangra</span></div></div>
 <div class="nav-links"><a href="/">Home</a><a href="/about/">About</a><a href="/services/">What I Do</a><a href="/skills/">Skills</a><a href="/journey/">Journey</a><a href="/projects/">Projects</a><a href="/blog" class="on">Blog</a><a href="/contact/">Contact</a></div>
@@ -185,7 +226,7 @@ module.exports = async function handler(req, res) {
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Blog | Naina Jangra"><meta name="twitter:description" content="Read Naina Jangra's blog posts about web development, AI tools, digital marketing, SEO, and vibe coding."><meta name="twitter:image" content="${BASE_URL}/og-image.svg">
 <script type="application/ld+json">${schema}</script>`;
 
-    const body = `<header class="hero"><div class="eye">My Blog</div><h1>Web development notes <span class="grad">from Kaithal</span></h1><p class="lead">Tips and stories about digital marketing, AI tools and building things with vibe coding.</p></header>
+    const body = `<header class="hero"><div class="eye">From My Journey</div><h1>BLOG</h1><p class="lead">Tips and stories about digital marketing, AI tools and building things with vibe coding.</p></header>
 <div class="stats"><div class="stat"><b>${total}</b><span>Published articles</span></div><div class="stat"><b>${catCount}</b><span>Categories</span></div></div>
 <div class="filters">${filterLinks}</div>
 <div style="margin:18px 0"><input id="blogSearch" type="search" placeholder="Search blogs by title…" style="width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:500 .95rem Poppins,sans-serif"></div>

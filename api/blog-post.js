@@ -130,6 +130,33 @@ p{margin-bottom:1rem;color:var(--mut);font-size:1rem;line-height:1.8}
 footer{text-align:center;padding:30px 0 40px;color:var(--mut);font-size:.82rem;border-top:1px solid var(--line);margin-top:20px}
 @media(max-width:820px){.nav-links{display:none}}
 :focus-visible{outline:2px solid var(--p1);outline-offset:3px;border-radius:6px}
+/* ===== Cream editorial article theme ===== */
+:root{--bg:#f6efe3;--bg2:#f1e7d6;--card:#fffdf8;--line:#e3d7c3;--tx:#1a1613;--mut:#6b6155;--p1:#1a1613;--p2:#1a1613;--eye:#b08968}
+body{background:radial-gradient(1100px 520px at 12% -12%,rgba(255,183,150,.40),transparent 60%),radial-gradient(900px 460px at 100% 0%,rgba(255,205,170,.32),transparent 55%),var(--bg);color:var(--tx)}
+body::before{background:radial-gradient(600px 400px at 0 0,rgba(255,183,150,.30),transparent),radial-gradient(600px 500px at 100% 20%,rgba(255,205,170,.26),transparent)}
+body::after{content:"";position:fixed;width:420px;height:420px;top:-130px;right:-120px;border:1px solid rgba(176,137,104,.28);border-radius:50%;pointer-events:none;z-index:0}
+nav{background:rgba(246,239,227,.9);border-color:var(--line);box-shadow:0 24px 48px -18px rgba(120,90,60,.20)}
+.brand-name{color:#1a1613}.brand-name span{color:#b08968}
+.logo-box{background:#1a1613;color:#fff}
+.nav-links a{color:var(--mut)}.nav-links a:hover{background:rgba(176,137,104,.14);color:#1a1613}
+.nav-links a.on{background:#1a1613;color:#fff}
+#theme{color:var(--tx)}
+.cat{background:#1a1613;color:#fff}
+.post-cover{border-radius:20px;box-shadow:0 12px 34px rgba(120,90,60,.14)}
+.post-header h1{font-family:'Archivo Black','Poppins',sans-serif;font-weight:800;text-transform:uppercase;line-height:1.05;letter-spacing:-.01em;font-size:clamp(2rem,6vw,3.4rem)}
+.post-content strong{color:#1a1613}.post-content a{color:#1a1613}
+.post-content blockquote{border-left-color:#b08968}
+.toc,.author-box,.faq-item,.related-card,.pager a{background:var(--card);border-color:var(--line);box-shadow:0 8px 24px rgba(120,90,60,.08)}
+.author-avatar{background:#1a1613;color:#fff}
+.share-btn:hover,.toc a:hover,.author-links a{color:#1a1613;border-color:#1a1613}
+.related-card:hover{border-color:#1a1613}
+.related-card .rc-cat{color:#b08968}
+.cta-box{background:linear-gradient(135deg,rgba(255,183,150,.25),var(--card));border-color:var(--line)}
+.cta-box a{background:#1a1613;color:#fff}
+.backlink{border-color:#1a1613;color:#1a1613}
+.backlink:hover{background:#1a1613;color:#fff}
+.pager b{color:#1a1613}
+footer{color:var(--mut);border-color:var(--line)}
 `;
 
   const page = (title, body, extraHead) => `<!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -138,7 +165,7 @@ footer{text-align:center;padding:30px 0 40px;color:var(--mut);font-size:.82rem;b
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5a2a'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EN%3C/text%3E%3C/svg%3E">
 <script>try{var t=localStorage.theme||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Archivo+Black&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
 <style>${STYLE}</style></head><body>
 <nav><div class="brand"><div class="logo-box">N</div><div class="brand-name">Naina<span>Jangra</span></div></div>
 <div class="nav-links"><a href="/">Home</a><a href="/about/">About</a><a href="/services/">What I Do</a><a href="/skills/">Skills</a><a href="/journey/">Journey</a><a href="/projects/">Projects</a><a href="/blog" class="on">Blog</a><a href="/contact/">Contact</a></div>
