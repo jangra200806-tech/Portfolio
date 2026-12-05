@@ -116,11 +116,17 @@ body::before,body::after{content:"";position:fixed;border:1px solid rgba(176,137
 body::before{width:420px;height:420px;top:-130px;right:-120px}
 body::after{width:300px;height:300px;bottom:-110px;left:-90px}
 nav,main,footer{position:relative;z-index:1}
-nav{background:rgba(246,239,227,.82);border-color:var(--line)}
-.brand-name,.nav-links a{color:var(--tx)}
-.nav-links a.on{color:var(--p1)}
-.logo-box{background:#1a1613;color:#fff}
-#theme{color:var(--tx)}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:#0c0c0ccc;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:1100px}
+.logo{font-weight:800;font-size:1.5rem;letter-spacing:1px;color:#fff}.logo i{color:#ff5a2a;font-style:normal}
+.links{display:flex;gap:30px;font-size:.78rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase}
+.links a{color:#cfcfcf}.links a:hover{color:#ff5a2a}
+.cta{background:#ff5a2a;color:#fff;font-weight:600;font-size:.8rem;padding:10px 20px;border-radius:4px;display:inline-block;transition:.2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px #ff5a2a55}
+#mb{display:none;background:none;border:1px solid var(--line);color:#fff;width:40px;height:40px;border-radius:6px;font-size:1.2rem}
+.fl2{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.fl2 a{color:var(--mut)}.fl2 a:hover{color:#ff5a2a}
+@media(max-width:820px){.links{display:none;position:absolute;top:68px;left:0;right:0;background:#0c0c0cf5;flex-direction:column;padding:20px 22px;gap:16px;border-bottom:1px solid var(--line)}.links.open{display:flex}#mb{display:block}nav .cta{display:none}}
 .hero{text-align:center;padding:56px 0 8px;max-width:840px;margin:0 auto}
 .hero .eye{color:#b08968;font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:.85rem}
 .hero h1{font-family:'Archivo Black','Poppins',sans-serif;font-weight:800;font-size:clamp(4rem,16vw,11rem);line-height:.9;letter-spacing:-.02em;margin:6px 0 16px;text-transform:uppercase;color:#1a1613}
@@ -160,12 +166,12 @@ const page = (title, body, extraHead) => `<!doctype html><html lang="en"><head><
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Archivo+Black&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
 <style>${STYLE}</style></head><body>
-<nav><div class="brand"><div class="logo-box">N</div><div class="brand-name">Naina<span>Jangra</span></div></div>
-<div class="nav-links"><a href="/">Home</a><a href="/about/">About</a><a href="/services/">What I Do</a><a href="/skills/">Skills</a><a href="/journey/">Journey</a><a href="/projects/">Projects</a><a href="/blog" class="on">Blog</a><a href="/contact/">Contact</a></div>
-<button type="button" id="theme" aria-label="Switch theme">☾</button></nav>
+<nav><div class="wrap"><a href="/#home" class="logo">NAINA<i>.</i></a>
+<div class="links" id="lk"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#goals">Goals</a><a href="/#services">What I do</a><a href="/#skills">Skills</a><a href="/#journey">Journey</a><a href="/#projects">Projects</a><a href="/#blog">Blog</a><a href="/#contact">Contact</a></div>
+<a class="cta" href="https://wa.me/917082014381" target="_blank" rel="noopener">Let’s talk</a><button id="mb" aria-label="Menu">☰</button></div></nav>
 <main id="main"><section class="sec"><div class="wrap">${body}</div></section></main>
-<footer>© 2026 Naina Jangra. Made in Kaithal, Haryana.</footer>
-<script>(function(){var th=document.getElementById('theme');function setT(x){document.documentElement.dataset.theme=x;th.textContent=x==='light'?'☀':'☾';try{localStorage.theme=x}catch(e){}}th.textContent=document.documentElement.dataset.theme==='light'?'☀':'☾';th.onclick=function(){setT(document.documentElement.dataset.theme==='light'?'dark':'light')};})();</script>
+<footer><div class="fl2"><a href="/#about">About</a><a href="/#projects">Projects</a><a href="/#blog">Blog</a><a href="/#contact">Contact</a></div>© 2026 Naina Jangra. Made in Kaithal, Haryana.</footer>
+<script>(function(){var mb=document.getElementById('mb'),lk=document.getElementById('lk');if(mb&&lk){mb.onclick=function(){lk.classList.toggle('open')};lk.querySelectorAll('a').forEach(function(a){a.onclick=function(){lk.classList.remove('open')}})}})();</script>
 </body></html>`;
 
 const errorPage = () => page('Temporarily unavailable', '<div style="text-align:center;padding:80px 0"><h1 style="margin-bottom:12px">Page temporarily unavailable</h1><p class="lead" style="margin:0 auto 20px">Please try again in a minute.</p><a class="fl" href="/">← Back to Home</a></div>', '<meta name="robots" content="noindex">');
