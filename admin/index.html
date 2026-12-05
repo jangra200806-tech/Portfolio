@@ -97,11 +97,65 @@ input[type=checkbox]{accent-color:#7C3AED;width:18px;height:18px}
 @media(min-width:901px){body.sbc aside{width:82px;align-items:center}body.sbc .brand{flex-direction:column}body.sbc .brand span,body.sbc .prof b,body.sbc .prof small,body.sbc .nl,body.sbc .live,body.sbc aside>.btn,body.sbc .dmrow span{display:none}body.sbc .avatar{width:48px;height:48px;font-size:1rem}body.sbc .sbt{transform:rotate(180deg)}body.sbc #nav a{padding:6px;justify-content:center}body.sbc #nav i{position:absolute;top:0;right:0}body.sbc .dmrow{padding:12px 0 0}}
 @media(max-width:900px){.sbt{display:none}.top{margin:-14px -14px 14px;padding:12px 14px}aside.open{box-shadow:0 0 0 100vmax #0009}.pagehd{flex-wrap:wrap}.row{flex-wrap:wrap}.acts{flex-wrap:wrap}}
 @media(max-width:700px){.d2c{grid-template-columns:1fr}.dhead h2{font-size:1.35rem}.btn{padding:9px 16px}}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></head>
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style id="bw-theme">
+:root{--bg:#FFFFFF;--card:#F7F7F7;--tx:#111111;--mut:#666666;--t1:#000000;--t2:#000000;--soft:#F0F0F0;--line:#E5E5E5;--bad:#DC2626;--sh:none;--grad:none}
+[data-theme=dark]{--bg:#0A0A0A;--card:#161616;--tx:#FFFFFF;--mut:#AAAAAA;--t1:#FFFFFF;--t2:#FFFFFF;--soft:#222222;--line:#2A2A2A;--sh:none;--grad:none}
+body{background:var(--bg)!important;color:var(--tx)!important}
+aside{background:var(--card)!important;color:var(--tx)!important;border-right:1px solid var(--line)!important}
+.brand b{background:#000!important;color:#fff!important;box-shadow:none!important}
+[data-theme=dark] .brand b{background:#fff!important;color:#000!important}
+.sbt{background:var(--soft)!important;color:var(--tx)!important;border-color:var(--line)!important}
+#nav a.on{background:#000!important;color:#fff!important;border-color:#000!important}
+#nav a.on .ni{background:#000!important;color:#fff!important;box-shadow:none!important}
+#nav a.on::before{background:#000!important}
+[data-theme=dark] #nav a.on{background:#fff!important;color:#000!important;border-color:#fff!important}
+[data-theme=dark] #nav a.on .ni{background:#fff!important;color:#000!important}
+[data-theme=dark] #nav a.on::before{background:#fff!important}
+.ni{background:var(--soft)!important}
+.btn{background:#000!important;color:#fff!important;box-shadow:none!important}
+.btn:hover{background:#333!important;box-shadow:none!important;transform:translateY(-1px)!important}
+[data-theme=dark] .btn{background:#fff!important;color:#000!important}
+[data-theme=dark] .btn:hover{background:#ddd!important}
+.btn.sec{background:var(--soft)!important;color:var(--tx)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+.btn.del{background:#DC2626!important;color:#fff!important;box-shadow:none!important}
+.pagehd h1,.dhead h2{background:none!important;color:var(--tx)!important;-webkit-text-fill-color:var(--tx)!important}
+.banner{background:var(--card)!important;color:var(--tx)!important}
+.banner p{opacity:1!important}
+.dash{background:var(--card)!important;color:var(--tx)!important;box-shadow:none!important}
+.dgrad,.dg1,.dg2{background:var(--soft)!important;color:var(--tx)!important}
+.dmsg .av,.dst i{background:var(--soft)!important;color:var(--tx)!important}
+.dsk u s{background:#000!important}
+[data-theme=dark] .dsk u s{background:#fff!important}
+.dsk div{color:var(--mut)!important}
+.dst{background:var(--card)!important;border-color:var(--line)!important}
+.dst span,.dmsg small{color:var(--mut)!important}
+#toast{background:#000!important;color:#fff!important;box-shadow:none!important}
+[data-theme=dark] #toast{background:#fff!important;color:#000!important}
+#login{background:var(--bg)!important}
+.lbox{background:var(--card)!important;color:var(--tx)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+.lbox label{color:var(--mut)!important}
+.lbox input{background:var(--bg)!important;color:var(--tx)!important;border-color:var(--line)!important}
+.live{background:var(--soft)!important;border-color:var(--line)!important}
+.pill:hover{background:var(--line)!important}
+.search{background:var(--card)!important;border:1px solid var(--line)!important}
+.search:focus-within{border-color:#000!important;box-shadow:0 0 0 3px #00000022!important}
+input:not([type=checkbox]),textarea,select{background:var(--bg)!important;color:var(--tx)!important;border-color:var(--line)!important}
+input:not([type=checkbox]):focus,textarea:focus,select:focus{border-color:#000!important;box-shadow:0 0 0 3px #00000022!important}
+.modal{background:#0008!important}
+.mbox{background:var(--card)!important}
+.card,.stat{background:var(--card)!important}
+.row:hover{background:var(--soft)!important}
+.sw{background:#ccc!important}.sw::after{background:#fff!important}
+[data-theme=dark] .sw{background:#444!important}
+.dqa .dbtn,.dqa button{border-color:var(--line)!important;background:var(--soft)!important;color:var(--tx)!important}
+.dqa .dbtn:hover,.dqa button:hover{background:#000!important;color:#fff!important;border-color:#000!important}
+[data-theme=dark] .dqa .dbtn:hover,[data-theme=dark] .dqa button:hover{background:#fff!important;color:#000!important;border-color:#fff!important}
+.ok{background:#DCFCE7!important;color:#15803D!important}
+</style></head>
 <body class="noauth"><aside id="side"><div class="brand"><b>N</b><span>PORTFOLIO<small>Admin Panel</small></span><button id="sbt" class="sbt" type="button" aria-label="Collapse sidebar">‹</button></div>
 <div class="prof"><div class="avatar" id="pimg">N</div><b id="pn">Admin</b><small>Administrator</small></div><span id="em" hidden></span><nav id="nav"></nav><button type="button" class="btn" hidden style="margin:14px 12px 0;width:calc(100% - 24px)" onclick="importMine()">⬇ Portfolio details import</button>
 <div class="dmrow"><span>🌙 Dark Mode</span><button id="dm" class="sw" aria-label="Toggle dark mode"></button></div>
-<div class="live"><b>Your Portfolio is Live!</b><a class="pill" href="#preview">View Website →</a></div></aside>
+<div class="live"><a class="pill" href="/" target="_blank" rel="noopener">View Website →</a></div></aside>
 <main><header class="top"><button id="mb" aria-label="Menu">☰</button><div class="search">🔍<input id="q" placeholder="Search anything… (e.g. projects)"></div><span class="sp"></span><button class="bell" id="bell" aria-label="Messages">🔔<i id="bellc" hidden></i></button><button id="out" class="btn">Logout</button></header>
 <div class="pagehd" hidden><h1 id="ttl"></h1><button id="add" class="btn" hidden>Add new</button></div><section id="view"><p class="empty">Loading…</p></section></main>
 <div id="login" class="login" hidden><form id="lf" class="lbox"><div class="brand"><b>N</b><span>Portfolio Admin</span></div><h1>Sign in <small style="font-size:.6rem;opacity:.5">v4</small></h1>
@@ -155,7 +209,7 @@ async function boot(){
  $("#q").onkeydown=e=>{if(e.key==="Enter"){const v=e.target.value.trim().toLowerCase();const k=Object.keys(M).filter(k=>!M[k].hidden).find(k=>k.includes(v)||M[k].label.toLowerCase().includes(v));if(k)location.hash="#"+k;else toast("No section found")}};
  $("#out").onclick=async()=>{await sb.auth.signOut();location.reload()};
  $("#dm").onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==="dark"?"light":"dark";localStorage.at=d.dataset.theme};
- document.documentElement.dataset.theme=localStorage.at||"dark";
+ document.documentElement.dataset.theme=localStorage.at||"light";
  try{document.body.classList.toggle("sbc",localStorage.sbc==="1")}catch(e){}
  $("#sbt").onclick=()=>{const c=document.body.classList.toggle("sbc");try{localStorage.sbc=c?"1":"0"}catch(e){}};
  $("main").onclick=e=>{if(e.target===e.currentTarget)$("#side").classList.remove("open")};
