@@ -1190,20 +1190,19 @@ async function uploadToStorage(file, folder) {
 // AI API CALL (Groq via Vercel function)
 // ============================================================
 async function callGroq(prompt, model, maxTokens, responseFormat) {
-  try {
-    const res = await fetch("/api/groq", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ prompt, model, maxTokens, temperature: 0.7, responseFormat })
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "API error");
-    return data.content;
-  } catch (e) {
-    console.warn("API call failed, using demo mode:", e);
-    await new Promise(r => setTimeout(r, 1500));
-    return generateDemoResponse(prompt, responseFormat);
-  }
+  const { data: { session } } = await sb.auth.getSession();
+  const res = await fetch("/api/groq", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + ((session && session.access_token) || "")
+    },
+    body: JSON.stringify({ prompt, model, maxTokens, temperature: 0.7, responseFormat })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || "AI API error (" + res.status + ")");
+  if (data.content == null) throw new Error("AI API returned empty response");
+  return data.content;
 }
 
 function generateDemoResponse(prompt, responseFormat) {

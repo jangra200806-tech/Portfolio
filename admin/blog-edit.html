@@ -188,7 +188,7 @@ textarea{min-height:90px;resize:vertical}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
 <script>
-fetch('/api/admin-auth?verify=1').then(function(r){return r.json()}).then(function(d){if(!d.authed)location.href='/admin'}).catch(function(){});
+
 window.CONFIG={SUPABASE_URL:"https://ffughegviaujhdatcmtt.supabase.co",SUPABASE_KEY:"sb_publishable_hWm_dQCe86QBuUFKOd1WUg_CHOA1oSm"};
 const sb=supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_KEY);
 </script>

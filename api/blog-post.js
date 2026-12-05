@@ -1,6 +1,8 @@
 module.exports = async function handler(req, res) {
-  const URL_ = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
-  const KEY = process.env.SUPABASE_KEY || process.env.SUPABASE_ANON_KEY || '';
+  const PUB_URL = 'https://ffughegviaujhdatcmtt.supabase.co';
+  const PUB_KEY = 'sb_publishable_hWm_dQCe86QBuUFKOd1WUg_CHOA1oSm';
+  const URL_ = (process.env.SUPABASE_URL || PUB_URL).replace(/\/+$/, '');
+  const KEY = process.env.SUPABASE_KEY || process.env.SUPABASE_ANON_KEY || PUB_KEY;
   const BASE = (process.env.BASE_URL || 'https://naina-jangra.vercel.app').replace(/\/+$/, '');
   const WA = 'https://wa.me/917082014381';
   const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="100%" height="100%" fill="#161616"/><text x="50%" y="55%" font-size="140" font-family="Arial" font-weight="700" text-anchor="middle" fill="#ff5a2a">N</text></svg>');
@@ -11,12 +13,17 @@ module.exports = async function handler(req, res) {
   const attr = s => esc(s).replace(/'/g, '&#39;');
   const fmtDate = d => { if (!d) return ''; const x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); };
   const COVERS = [
-    [/chatbot|chat bot|\bbot\b/i, '/assets/images/blog/chatbot-code.jpg'],
-    [/youtube|algorithm|video app|phone/i, '/assets/images/blog/youtube-algorithm.jpg'],
-    [/chatgpt|chat gpt|\bai\b|artificial intelligence|laptop/i, '/assets/images/blog/chatgpt-ai.jpg'],
-    [/marketing|\bseo\b|social media|analytics|digital/i, '/assets/images/blog/digital-marketing.jpg'],
-    [/kaithal|local shop|small business|\bshop\b|business/i, '/assets/images/blog/kaithal-shop.jpg'],
     [/about naina|naina jangra|portrait|about me/i, '/assets/images/blog/naina-portrait.webp'],
+    [/kaithal|local shop|small business|\bshop\b|business/i, '/assets/images/blog/kaithal-shop.jpg'],
+    [/vibe coding/i, '/assets/images/blog/vibe-coding.jpg'],
+    [/prompt/i, '/assets/images/blog/prompt-engineering.jpg'],
+    [/chatbot|chat bot|\bbot\b/i, '/assets/images/blog/chatbot-code.jpg'],
+    [/youtube|algorithm|video app/i, '/assets/images/blog/youtube-algorithm.jpg'],
+    [/chatgpt|chat gpt|artificial intelligence|\bai\b/i, '/assets/images/blog/chatgpt-ai.jpg'],
+    [/\bseo\b|search engine/i, '/assets/images/blog/seo.jpg'],
+    [/without coding|no-code|no code/i, '/assets/images/blog/no-code-website.jpg'],
+    [/marketing|social media|analytics|digital/i, '/assets/images/blog/digital-marketing.jpg'],
+    [/website|web development|laptop|code/i, '/assets/images/blog/no-code-website.jpg'],
   ];
   const coverFor = p => p.cover_url || p.cover_image || (COVERS.find(([re]) => re.test(p.title || '')) || [])[1] || '';
 
@@ -174,7 +181,7 @@ footer{text-align:center;padding:30px 0 40px;color:var(--mut);font-size:.82rem;b
 
     // related + prev/next from published list
     let list = [];
-    try { list = await rest(`select=id,title,slug,category,cover_url,cover_alt,excerpt,read_time,created_at&published=eq.true&order=created_at.desc`); }
+    try { list = await rest(`select=id,title,slug,category,cover_url,cover_alt,excerpt,read_time,created_at&published=eq.true&status=eq.published&order=created_at.desc`); }
     catch (e) { console.error('blog-post related query error:', e && e.message); }
     const others = (list || []).filter(x => x.id !== p.id);
     const related = others.filter(x => (x.category || '') === (p.category || '')).slice(0, 3);

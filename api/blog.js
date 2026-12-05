@@ -16,12 +16,17 @@ const PER_PAGE = 9;
 const CATEGORIES = ['AI', 'Vibe Coding', 'Digital Marketing', 'Small Business', 'About Me'];
 const E = { 'AI': '🧠', 'Vibe Coding': '💻', 'Digital Marketing': '📈', 'Small Business': '🏪', 'About Me': '👩‍💻' };
 const COVERS = [
-  [/chatbot|chat bot|\bbot\b/i, '/assets/images/blog/chatbot-code.jpg'],
-  [/youtube|algorithm|video app|phone/i, '/assets/images/blog/youtube-algorithm.jpg'],
-  [/chatgpt|chat gpt|\bai\b|artificial intelligence|laptop/i, '/assets/images/blog/chatgpt-ai.jpg'],
-  [/marketing|\bseo\b|social media|analytics|digital/i, '/assets/images/blog/digital-marketing.jpg'],
-  [/kaithal|local shop|small business|\bshop\b|business/i, '/assets/images/blog/kaithal-shop.jpg'],
   [/about naina|naina jangra|portrait|about me/i, '/assets/images/blog/naina-portrait.webp'],
+  [/kaithal|local shop|small business|\bshop\b|business/i, '/assets/images/blog/kaithal-shop.jpg'],
+  [/vibe coding/i, '/assets/images/blog/vibe-coding.jpg'],
+  [/prompt/i, '/assets/images/blog/prompt-engineering.jpg'],
+  [/chatbot|chat bot|\bbot\b/i, '/assets/images/blog/chatbot-code.jpg'],
+  [/youtube|algorithm|video app/i, '/assets/images/blog/youtube-algorithm.jpg'],
+  [/chatgpt|chat gpt|artificial intelligence|\bai\b/i, '/assets/images/blog/chatgpt-ai.jpg'],
+  [/\bseo\b|search engine/i, '/assets/images/blog/seo.jpg'],
+  [/without coding|no-code|no code/i, '/assets/images/blog/no-code-website.jpg'],
+  [/marketing|social media|analytics|digital/i, '/assets/images/blog/digital-marketing.jpg'],
+  [/website|web development|laptop|code/i, '/assets/images/blog/no-code-website.jpg'],
 ];
 const coverFor = p => p.cover_url || (COVERS.find(([re]) => re.test(p.title || '')) || [])[1] || '';
 
@@ -135,7 +140,7 @@ async function rest(query) {
 module.exports = async function handler(req, res) {
   try {
     let rows = [];
-    try { rows = await rest(`select=id,title,slug,excerpt,category,cover_url,cover_alt,read_time,created_at,sort&published=eq.true&order=created_at.desc`); }
+    try { rows = await rest(`select=id,title,slug,excerpt,category,cover_url,cover_alt,read_time,created_at,sort&published=eq.true&status=eq.published&order=created_at.desc`); }
     catch (e) { console.error('blog list query error:', e && e.message); }
 
     const total = rows.length;
@@ -144,8 +149,6 @@ module.exports = async function handler(req, res) {
     const latest = rows[0] || null;
 
     const category = String(req.query.category || 'All');
-    let pageNum = parseInt(String(req.query.page || '1'), 10);
-    if (!Number.isFinite(pageNum) || pageNum < 1) pageNum = 1;
 
     let gridBase = category === 'All' ? rows.slice() : rows.filter(p => (p.category || '') === category);
     gridBase.sort((a, b) => {
@@ -153,21 +156,12 @@ module.exports = async function handler(req, res) {
       if (sa !== sb) return sa - sb;
       return new Date(b.created_at) - new Date(a.created_at);
     });
-    if (pageNum === 1 && category === 'All' && latest) gridBase = gridBase.filter(p => p.id !== latest.id);
 
-    const gridCount = gridBase.length;
-    const totalPages = Math.max(1, Math.ceil(gridCount / PER_PAGE));
-    if (pageNum > totalPages) pageNum = totalPages;
-    const start = (pageNum - 1) * PER_PAGE;
-    const pagePosts = gridBase.slice(start, start + PER_PAGE);
-
-    const qs = (p, cat) => { const a = []; if (cat && cat !== 'All') a.push('category=' + encodeURIComponent(cat)); if (p && p > 1) a.push('page=' + p); return a.length ? '?' + a.join('&') : ''; };
-
-    const cards = pagePosts.map(p => {
+    const cards = gridBase.map(p => {
       const cat = p.category || 'Web Development';
       const rt = p.read_time ? `${p.read_time} min read` : '';
       const cover = coverFor(p)
-        ? `<img src="${attr(coverFor(p))}" alt="${attr(p.cover_alt || p.title)}" loading="lazy" width="600" height="400">`
+        ? `<img src="${attr(coverFor(p))}" alt="${attr(p.cover_alt || p.title)}" loading="lazy" width="600" height="400" onerror="this.onerror=null;this.style.display='none'">`
         : `<div class="ph">${E[cat] || '📝'}</div>`;
       return `<a class="post" href="/blog/${esc(p.slug)}">
         <div class="th">${cover}<span class="cat-badge">${esc(cat)}</span></div>
@@ -182,21 +176,7 @@ module.exports = async function handler(req, res) {
 
     const emptyMsg = `<p class="empty">Jaldi aa raha hai — naye blogs jald hi yahan dikhenge.</p>`;
 
-    const latestCard = (pageNum === 1 && category === 'All' && latest) ? `<a class="latest" href="/blog/${esc(latest.slug)}"><div class="lth">${coverFor(latest) ? `<img src="${attr(coverFor(latest))}" alt="${attr(latest.cover_alt || latest.title)}" loading="eager" width="1200" height="630">` : (E[latest.category] || '📝')}</div>
-      <div class="lin"><span class="cat-badge lbadge">${esc(latest.category || 'Web Development')}</span><h2>${esc(latest.title)}</h2><p>${esc(trunc(latest.excerpt || '', 200))}</p>
-      <div class="lmeta"><span class="dot">${esc(fmtDate(latest.created_at))}</span>${latest.read_time ? `<span class="dot">${esc(latest.read_time)} min read</span>` : ''}</div><span class="read">Read more →</span></div></a>` : '';
-
-    const filterLinks = ['All', ...CATEGORIES].map(c => `<a class="fl${category === c ? ' on' : ''}" href="/blog${qs(1, c)}">${esc(c)}</a>`).join('');
-
-    let pag = '';
-    if (totalPages > 1) {
-      let h = '<nav class="pagination" aria-label="Pagination">';
-      h += pageNum > 1 ? `<a class="page-btn" href="/blog${qs(pageNum - 1, category)}">← Prev</a>` : `<span class="page-btn disabled">← Prev</span>`;
-      for (let i = 1; i <= totalPages; i++) h += i === pageNum ? `<span class="page-btn on">${i}</span>` : `<a class="page-btn" href="/blog${qs(i, category)}">${i}</a>`;
-      h += pageNum < totalPages ? `<a class="page-btn" href="/blog${qs(pageNum + 1, category)}">Next →</a>` : `<span class="page-btn disabled">Next →</span>`;
-      h += '</nav>';
-      pag = h;
-    }
+    const filterLinks = ['All', ...CATEGORIES].map(c => `<a class="fl${category === c ? ' on' : ''}" href="/blog${category === c || c === 'All' ? '' : '?category=' + encodeURIComponent(c)}">${esc(c)}</a>`).join('');
 
     const schema = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Blog', name: 'Naina Jangra Blog', url: `${BASE_URL}/blog`, description: "Naina Jangra's blog posts about web development, AI tools, digital marketing, SEO, and vibe coding.", author: { '@type': 'Person', name: 'Naina Jangra', url: `${BASE_URL}/` } });
     const head = `<meta name="description" content="Read Naina Jangra's blog posts about web development, AI tools, digital marketing, SEO, and building websites with vibe coding. Practical guides from Kaithal, Haryana."><meta name="robots" content="index,follow,max-image-preview:large">
@@ -207,10 +187,10 @@ module.exports = async function handler(req, res) {
 
     const body = `<header class="hero"><div class="eye">My Blog</div><h1>Web development notes <span class="grad">from Kaithal</span></h1><p class="lead">Tips and stories about digital marketing, AI tools and building things with vibe coding.</p></header>
 <div class="stats"><div class="stat"><b>${total}</b><span>Published articles</span></div><div class="stat"><b>${catCount}</b><span>Categories</span></div></div>
-${latestCard}
 <div class="filters">${filterLinks}</div>
-<div class="bgrid">${cards || emptyMsg}</div>
-${pag}`;
+<div style="margin:18px 0"><input id="blogSearch" type="search" placeholder="Search blogs by title…" style="width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:500 .95rem Poppins,sans-serif"></div>
+<div class="bgrid">${cards || emptyMsg}<p class="empty" id="blogEmpty" style="display:none">No blogs match your search.</p></div>
+<script>(function(){var s=document.getElementById('blogSearch'),g=document.querySelector('.bgrid'),e=document.getElementById('blogEmpty');if(!s||!g)return;s.addEventListener('input',function(){var q=s.value.trim().toLowerCase(),any=false;g.querySelectorAll('.post').forEach(function(c){var h=c.querySelector('h3'),t=(h&&h.textContent||'').toLowerCase(),m=!q||t.indexOf(q)>-1;c.style.display=m?'':'none';if(m)any=true});if(e)e.style.display=(q&&!any)?'':'none';});})();</script>`;
 
     res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate=300');
