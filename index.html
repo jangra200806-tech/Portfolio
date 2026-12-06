@@ -469,9 +469,33 @@ p.rv.on{opacity:1;transform:none}
 .about img:hover{transform:scale(1.04)}
 body{animation:bodyIn .8s ease both}
 @keyframes bodyIn{from{opacity:0}to{opacity:1}}
+#loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;align-content:center;gap:14px;background:linear-gradient(135deg,#E9DFFF,#FADCE5 45%,#DCEEFF);transition:opacity .6s ease,visibility .6s}
+#loader.hide{opacity:0;visibility:hidden}
+.ld-logo{font-size:2.6rem;font-weight:800;letter-spacing:2px;color:#201D25;animation:ldPulse 1.4s ease-in-out infinite}
+.ld-logo span{color:#8b5cf6}
+.ld-txt{color:#6b6675;font-weight:600;letter-spacing:1px;animation:ldFade 1.6s ease infinite}
+.ld-bar{width:180px;height:6px;border-radius:99px;background:rgba(255,255,255,.6);overflow:hidden}
+.ld-bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#f0abfc,#60a5fa);animation:ldLoad 1.2s ease-in-out infinite}
+@keyframes ldLoad{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+@keyframes ldPulse{50%{transform:scale(1.06)}}
+@keyframes ldFade{50%{opacity:.5}}
+.bg-orbs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(6px);opacity:.45;animation:orbFloat 16s ease-in-out infinite}
+.o1{width:340px;height:340px;background:radial-gradient(circle,#c4b5fd,transparent 70%);top:-80px;left:-80px}
+.o2{width:280px;height:280px;background:radial-gradient(circle,#f9c6d9,transparent 70%);bottom:-60px;right:-40px;animation-delay:4s}
+.o3{width:220px;height:220px;background:radial-gradient(circle,#bfe3c9,transparent 70%);top:40%;left:55%;animation-delay:8s}
+@keyframes orbFloat{50%{transform:translateY(-30px)}}
+#ftop{position:fixed;right:22px;bottom:22px;z-index:70;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.65);backdrop-filter:blur(10px);color:#201D25;font-size:1.2rem;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s,transform .25s,box-shadow .25s}
+#ftop.show{opacity:1;visibility:visible}
+#ftop:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(139,92,246,.3)}
+.links a.act{color:#8b5cf6!important}
+.links a.act:after{width:100%}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head><body>
+<div id="loader"><div class="ld-logo">NAINA<span>.</span></div><div class="ld-txt">Creating Digital Experiences</div><div class="ld-bar"><i></i></div></div>
+<div class="bg-orbs"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+<button type="button" id="ftop" aria-label="Back to top">↑</button>
 <div id="prog"></div><div id="glow"></div>
 <nav><div class="wrap"><a href="#home" class="logo">NAINA<i>.</i></a>
 <div class="links" id="lk"><a href="#home">Home</a><a href="#about">About</a><a href="#goals">Goals</a><a href="#services">What I do</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#blog">Blog</a><a href="#contact">Contact</a></div>
@@ -776,5 +800,8 @@ window.open("https://wa.me/917082014381?text="+t,"_blank","noopener")}})();
 <script>(function(){var b=document.getElementById('totop');if(b)b.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};})();
 (function(){var ro=document.getElementById('rot');if(ro){var w=["Web Developer","AI Enthusiast","Digital Creator","Digital Marketing Learner"],i=0,c=0,d=false;(function t(){var s=w[i];ro.textContent=s.slice(0,c);if(!d&&c===s.length){d=true;return setTimeout(t,1400)}if(d&&c===0){d=false;i=(i+1)%w.length}c+=d?-1:1;setTimeout(t,d?45:90)})()}})();
 (function(){var io2=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io2.unobserve(x.target)}})},{threshold:.15});document.querySelectorAll('h2, section p').forEach(function(el){if(!el.classList.contains('rv')){el.classList.add('rv');io2.observe(el)}})})();
+(function(){var l=document.getElementById('loader');function hide(){if(l){l.classList.add('hide');setTimeout(function(){if(l)l.style.display='none'},700)}}try{if(sessionStorage.getItem('nainaLoaded')){hide()}else{sessionStorage.setItem('nainaLoaded','1');window.addEventListener('load',function(){setTimeout(hide,500)})}}catch(e){window.addEventListener('load',function(){setTimeout(hide,500)})}})();
+(function(){var f=document.getElementById('ftop');if(!f)return;f.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};window.addEventListener('scroll',function(){f.classList.toggle('show',window.scrollY>500)})})();
+(function(){var links=[].slice.call(document.querySelectorAll('#lk a')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});function spy(){var y=window.scrollY+120,idx=-1;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i});links.forEach(function(a,i){a.classList.toggle('act',i===idx)})}window.addEventListener('scroll',spy);spy()})();
 </script>
 </body></html>
