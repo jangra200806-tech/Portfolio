@@ -263,9 +263,7 @@ module.exports = async function handler(req, res) {
 <div class="filters">${filterLinks}</div>
 <div style="margin:18px 0"><input id="blogSearch" type="search" placeholder="Search blogs by title…" style="width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:500 .95rem Poppins,sans-serif"></div>
 <div class="bgrid">${cards || emptyMsg}<p class="empty" id="blogEmpty" style="display:none">No blogs match your search.</p></div>
-<script>(function(){var s=document.getElementById('blogSearch'),g=document.querySelector('.bgrid'),e=document.getElementById('blogEmpty');if(!s||!g)return;s.addEventListener('input',function(){var q=s.value.trim().toLowerCase(),any=false;g.querySelectorAll('.post').forEach(function(c){var h=c.querySelector('h3'),t=(h&&h.textContent||'').toLowerCase(),m=!q||t.indexOf(q)>-1;c.style.display=m?'':'none';if(m)any=true});if(e)e.style.display=(q&&!any)?'':'none';});})();</script>
-<a href="/admin#blog" class="ai-fab" title="AI Blog Agent">🤖 AI Blog Agent</a>
-<style>.ai-fab{position:fixed;right:18px;bottom:18px;z-index:99;padding:12px 16px;border-radius:14px;background:linear-gradient(90deg,#D94F80,#E88EAD);color:#fff;font:700 .9rem Poppins,sans-serif;text-decoration:none;box-shadow:0 8px 24px #D94F8055}</style>`;
+<script>(function(){var s=document.getElementById('blogSearch'),g=document.querySelector('.bgrid'),e=document.getElementById('blogEmpty');if(!s||!g)return;s.addEventListener('input',function(){var q=s.value.trim().toLowerCase(),any=false;g.querySelectorAll('.post').forEach(function(c){var h=c.querySelector('h3'),t=(h&&h.textContent||'').toLowerCase(),m=!q||t.indexOf(q)>-1;c.style.display=m?'':'none';if(m)any=true});if(e)e.style.display=(q&&!any)?'':'none';});})();</script>`;
 
     res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate=300');
