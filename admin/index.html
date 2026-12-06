@@ -162,7 +162,7 @@ input:not([type=checkbox]):focus,textarea:focus,select:focus{border-color:#000!i
 .card,.stat{box-shadow:var(--sh)!important}
 </style></head>
 <body class="noauth"><aside id="side"><div class="brand"><b>N</b><span>PORTFOLIO<small>Admin Panel</small></span><button id="sbt" class="sbt" type="button" aria-label="Collapse sidebar">‹</button></div>
-<div class="prof"><div class="avatar" id="pimg">N</div><b id="pn">Admin</b><small>Administrator</small></div><span id="em" hidden></span><nav id="nav"></nav><button type="button" class="btn" hidden style="margin:14px 12px 0;width:calc(100% - 24px)" onclick="importMine()">⬇ Portfolio details import</button>
+<div class="prof"><div class="avatar" id="pimg">N</div><b id="pn">Admin</b><small>Administrator</small></div><span id="em" hidden></span><nav id="nav"></nav><button type="button" class="btn sec" id="sbm" style="margin:10px 12px 0;width:calc(100% - 24px)">🗂 Manage Sidebar</button><button type="button" class="btn" hidden style="margin:14px 12px 0;width:calc(100% - 24px)" onclick="importMine()">⬇ Portfolio details import</button>
 <div class="dmrow"><span>🌙 Dark Mode</span><button id="dm" class="sw" aria-label="Toggle dark mode"></button></div>
 <div class="live"><a class="pill" href="/" target="_blank" rel="noopener">View Website →</a></div></aside>
 <main><header class="top"><button id="mb" aria-label="Menu">☰</button><div class="search">🔍<input id="q" placeholder="Search anything… (e.g. projects)"></div><span class="sp"></span><button class="bell" id="bell" aria-label="Messages">🔔<i id="bellc" hidden></i></button><button id="out" class="btn">Logout</button></header>
@@ -226,7 +226,7 @@ async function boot(){
  $("#mb").onclick=()=>$("#side").classList.toggle("open");
  addEventListener("hashchange",route);await badge();route()}
 async function badge(){const{count}=await sb.from("contact_messages").select("*",{count:"exact",head:true}).eq("is_read",false);unread=count||0;const bi=$("#bellc");if(bi){bi.textContent=unread;bi.hidden=!unread}
- $("#nav").innerHTML=Object.entries(M).filter(([k,m])=>!m.hidden).map(([k,m])=>`<a href="#${k}" class="${k===cur?"on":""}"><span class="ni">${m.icon}</span><span class="nl">${m.label}</span>${k==="contact"&&unread?`<i>${unread}</i>`:""}</a>`).join("")}
+ $("#nav").innerHTML=Object.entries(M).filter(([k,m])=>!m.hidden).map(([k,m])=>`<a href="#${k}" class="${k===cur?"on":""}"><span class="ni">${m.icon}</span><span class="nl">${m.label}</span>${k==="contact"&&unread?`<i>${unread}</i>`:""}</a>`).join("");window.renderCustom()}
 function route(){const _o=document.getElementById("pvfull");if(_o)_o.remove();cur=location.hash.slice(1);if(!M[cur]||M[cur].hidden)cur="dashboard";$("#side").classList.remove("open");const m=M[cur];if(!m.prev)window._last="#"+cur;$("#ttl").textContent=m.label;document.querySelector(".pagehd").hidden=false;if(m.dash){document.querySelector(".pagehd").hidden=true;$("#add").hidden=true;badge();return dash()}
  if(m.prev){$("#add").hidden=true;badge();return prev()}
  if(m.ha){$("#add").hidden=true;badge();return ha()}
@@ -811,4 +811,72 @@ function showLogin(msg){document.body.classList.add("noauth");$("#login").hidden
 boot().catch(e=>{document.body.classList.remove("noauth");$("#view").innerHTML='<p class="empty">Something went wrong: '+esc(e.message)+'</p>'});
 </script>
 <script defer src="admin-ai-agent.js"></script>
+<div id="sbModal" class="card" style="position:fixed;inset:0;z-index:90;background:#0006;display:none;place-items:center;padding:20px"><div class="card" style="background:var(--card);border-radius:20px;padding:22px;width:min(560px,96vw);max-height:88vh;overflow:auto;box-shadow:var(--sh)">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="margin:0;color:var(--tx)">Manage Sidebar</h3><button class="btn sec" onclick="sbClose()">✕</button></div>
+<div id="sbList" style="display:grid;gap:8px;margin-bottom:16px"></div>
+<div class="card" style="background:var(--soft);border-radius:16px;padding:14px;display:grid;gap:10px">
+<div class="f"><label for="sbName">Section name</label><input id="sbName" placeholder="e.g. Testimonials"></div>
+<div class="f"><label for="sbIcon">Icon (emoji)</label><input id="sbIcon" placeholder="e.g. ⭐" maxlength="4"></div>
+<div class="f"><label for="sbUrl">Internal page URL</label><input id="sbUrl" placeholder="e.g. /testimonials"></div>
+<div style="display:flex;gap:8px"><button class="btn" id="sbAdd">＋ Add section</button><button class="btn sec" id="sbSaveEdit" style="display:none">Save changes</button></div>
+</div>
+</div></div>
+<script>
+(function(){
+ var KEY="naina_sidebar_sections";
+ function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}}
+ function save(a){localStorage.setItem(KEY,JSON.stringify(a))}
+ var editId=null;
+ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+ window.renderCustom=function(){
+  var a=load(),nav=document.getElementById("nav");if(!nav)return;
+  nav.querySelectorAll("[data-custom]").forEach(function(n){n.remove()});
+  a.forEach(function(s){
+   if(s.hidden)return;
+   var el=document.createElement("a");el.href=s.url;el.dataset.custom="1";el.className="";
+   el.innerHTML='<span class="ni">'+esc(s.icon||"•")+'</span><span class="nl">'+esc(s.label)+'</span>';
+   nav.appendChild(el);
+  });
+ }
+ function list(){
+  var a=load(),box=document.getElementById("sbList");if(!box)return;
+  box.innerHTML=a.map(function(s,i){
+   return '<div class="card" style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px">'+
+   '<span style="font-size:1.2rem">'+(s.icon||"•")+'</span>'+
+   '<div style="flex:1;min-width:0"><b style="color:var(--tx)">'+esc(s.label)+'</b><div style="font-size:.78rem;color:var(--mut)">'+esc(s.url)+(s.hidden?" · hidden":"")+'</div></div>'+
+   '<button class="btn sec" data-act="up" data-i="'+i+'" title="Move up">↑</button>'+
+   '<button class="btn sec" data-act="down" data-i="'+i+'" title="Move down">↓</button>'+
+   '<button class="btn sec" data-act="hide" data-i="'+i+'">'+(s.hidden?"Show":"Hide")+'</button>'+
+   '<button class="btn sec" data-act="edit" data-i="'+i+'">Edit</button>'+
+   '<button class="btn del" data-act="del" data-i="'+i+'">Delete</button>'+
+   '</div>';
+  }).join("")||'<p style="color:var(--mut);font-size:.9rem">No custom sections yet.</p>';
+  box.querySelectorAll("button[data-act]").forEach(function(b){b.onclick=function(){
+   var i=+b.dataset.i,act=b.dataset.act,a=load();
+   if(act==="del"){if(confirm("Delete section '"+a[i].label+"' from sidebar? (Database content is NOT deleted)")){a.splice(i,1);save(a)}}
+   else if(act==="hide"){a[i].hidden=!a[i].hidden;save(a)}
+   else if(act==="up"&&i>0){var t=a[i];a[i]=a[i-1];a[i-1]=t;save(a)}
+   else if(act==="down"&&i<a.length-1){var t2=a[i];a[i]=a[i+1];a[i+1]=t2;save(a)}
+   else if(act==="edit"){editId=i;document.getElementById("sbName").value=a[i].label;document.getElementById("sbIcon").value=a[i].icon||"";document.getElementById("sbUrl").value=a[i].url;document.getElementById("sbSaveEdit").style.display="";document.getElementById("sbAdd").style.display="none";return}
+   list();renderCustom();
+  }});
+ }
+ window.sbClose=function(){document.getElementById("sbModal").style.display="none"};
+ window.sbOpen=function(){list();document.getElementById("sbModal").style.display="grid"};
+ document.getElementById("sbm").onclick=window.sbOpen;
+ document.getElementById("sbAdd").onclick=function(){
+  var n=document.getElementById("sbName").value.trim(),ic=document.getElementById("sbIcon").value.trim()||"•",u=document.getElementById("sbUrl").value.trim();
+  if(!n||!u){alert("Name aur URL dono chahiye.");return}
+  var a=load();a.push({label:n,icon:ic,url:u,hidden:false});save(a);
+  document.getElementById("sbName").value="";document.getElementById("sbIcon").value="";document.getElementById("sbUrl").value="";
+  list();renderCustom();
+ };
+ document.getElementById("sbSaveEdit").onclick=function(){
+  var a=load();if(editId==null)return;a[editId].label=document.getElementById("sbName").value.trim();a[editId].icon=document.getElementById("sbIcon").value.trim()||"•";a[editId].url=document.getElementById("sbUrl").value.trim();save(a);
+  editId=null;document.getElementById("sbSaveEdit").style.display="none";document.getElementById("sbAdd").style.display="";document.getElementById("sbName").value="";document.getElementById("sbIcon").value="";document.getElementById("sbUrl").value="";list();renderCustom();
+ };
+ document.getElementById("sbModal").onclick=function(e){if(e.target===this)window.sbClose()};
+ window.renderCustom();
+})();
+</script>
 </body></html>
