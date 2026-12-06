@@ -895,4 +895,20 @@ boot().catch(e=>{document.body.classList.remove("noauth");$("#view").innerHTML='
  window.renderCustom();
 })();
 </script>
+<script>
+(function(){
+ function inject(){
+  var fab=document.getElementById('aiAgentFab');
+  if(location.hash==='#blog'&&fab){
+   var hd=document.querySelector('.pagehd');if(!hd)return;
+   if(!document.getElementById('blogAiBtn')){
+    var b=document.createElement('button');b.id='blogAiBtn';b.type='button';b.className='btn sec';b.textContent='🤖 AI Blog Agent';b.style.marginLeft='8px';
+    b.onclick=function(){fab.click()};
+    hd.appendChild(b);
+   }
+  }else{var x=document.getElementById('blogAiBtn');if(x)x.remove()}
+ }
+ addEventListener('hashchange',inject);document.addEventListener('DOMContentLoaded',inject);setTimeout(inject,1200);setInterval(inject,1500);
+})();
+</script>
 </body></html>

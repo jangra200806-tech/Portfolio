@@ -1408,7 +1408,7 @@ window.AIBlogAgent = { init: aiBlog, check: aiCheckMyBlog };
     var b=document.createElement('button');
     b.id='aiAgentFab';b.type='button';
     b.textContent='\u{1F916} AI Blog Agent';
-    b.style.cssText='position:fixed;right:18px;bottom:18px;z-index:9999;padding:12px 16px;border:none;border-radius:14px;background:linear-gradient(90deg,#ff5a2a,#ffb347);color:#fff;font:700 .9rem Poppins,sans-serif;cursor:pointer;box-shadow:0 8px 24px #ff5a2a55';
+    b.style.cssText='position:fixed;right:18px;bottom:18px;z-index:9999;padding:12px 16px;border:none;border-radius:14px;background:linear-gradient(90deg,#D94F80,#E88EAD);color:#fff;font:700 .9rem Poppins,sans-serif;cursor:pointer;box-shadow:0 8px 24px #D94F8055';
     b.onclick=function(){
       if(window.AIBlogAgent&&window.AIBlogAgent.init){window.AIBlogAgent.init();}
       else{alert('AI Blog Agent module not loaded');}
