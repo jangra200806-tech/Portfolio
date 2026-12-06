@@ -160,6 +160,22 @@ input:not([type=checkbox]):focus,textarea:focus,select:focus{border-color:#000!i
 .dst span,.dst b{color:var(--tx)!important}
 .dp{background:var(--card)!important;border-color:var(--line)!important}
 .card,.stat{box-shadow:var(--sh)!important}
+/* ===== readability fixes ===== */
+:root{--tx:#25213B;--mut:#45415B;--line:#E2DCF0}
+.pagehd h1,.dhead h2,.card h3,.stat b,.dst b,.dp h3,.ha h2,.card h2{color:#25213B!important;-webkit-text-fill-color:#25213B!important;opacity:1!important}
+.card p,.card label,.dst span,.dp p,.ha p,.sub,.muted,#sbList div,.nl{color:#45415B!important;opacity:1!important}
+.small,.hint,.date,.legend,.axis,.recent,.activity,.top-skills,.sk-pct,.sk-label,.card small,.stat small,.dst small{color:#77738D!important;opacity:1!important}
+.card,.stat,.dp,.dst{background:#FFFFFF!important}
+.card,.stat,.dp,.dst,.ha .card{border-color:#E2DCF0!important}
+.btn,.btn.sec,.btn.del{opacity:1!important}
+.btn.sec{color:#25213B!important}
+#nav a{color:#25213B!important;opacity:1!important}
+#nav a.on{color:#7C3AED!important;background:#F1EBFF!important}
+#nav a.on .nl{color:#7C3AED!important}
+#pn,.prof b{color:#25213B!important;opacity:1!important}
+.prof small{color:#77738D!important;opacity:1!important}
+.search input{color:#25213B!important;opacity:1!important}
+.search input::placeholder{color:#77738D!important;opacity:1!important}
 </style></head>
 <body class="noauth"><aside id="side"><div class="brand"><b>N</b><span>PORTFOLIO<small>Admin Panel</small></span><button id="sbt" class="sbt" type="button" aria-label="Collapse sidebar">‹</button></div>
 <div class="prof"><div class="avatar" id="pimg">N</div><b id="pn">Admin</b><small>Administrator</small></div><span id="em" hidden></span><nav id="nav"></nav><button type="button" class="btn sec" id="sbm" style="margin:10px 12px 0;width:calc(100% - 24px)">🗂 Manage Sidebar</button><button type="button" class="btn" hidden style="margin:14px 12px 0;width:calc(100% - 24px)" onclick="importMine()">⬇ Portfolio details import</button>
