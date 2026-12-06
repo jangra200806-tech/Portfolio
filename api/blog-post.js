@@ -131,10 +131,10 @@ footer{text-align:center;padding:30px 0 40px;color:var(--mut);font-size:.82rem;b
 @media(max-width:820px){.nav-links{display:none}}
 :focus-visible{outline:2px solid var(--p1);outline-offset:3px;border-radius:6px}
 /* ===== Cream editorial article theme ===== */
-:root{--bg:#f6efe3;--bg2:#f1e7d6;--card:#fffdf8;--line:#e3d7c3;--tx:#1a1613;--mut:#6b6155;--p1:#1a1613;--p2:#1a1613;--eye:#b08968}
-body{background:radial-gradient(1100px 520px at 12% -12%,rgba(255,183,150,.40),transparent 60%),radial-gradient(900px 460px at 100% 0%,rgba(255,205,170,.32),transparent 55%),var(--bg);color:var(--tx)}
-body::before{background:radial-gradient(600px 400px at 0 0,rgba(255,183,150,.30),transparent),radial-gradient(600px 500px at 100% 20%,rgba(255,205,170,.26),transparent)}
-body::after{content:"";position:fixed;width:420px;height:420px;top:-130px;right:-120px;border:1px solid rgba(176,137,104,.28);border-radius:50%;pointer-events:none;z-index:0}
+:root{--bg:#0c0c0c;--bg2:#101010;--card:#161616;--line:#e3d7c3;--tx:#1a1613;--mut:#6b6155;--p1:#1a1613;--p2:#1a1613;--eye:#ff7a4a}
+body{background:radial-gradient(1100px 520px at 12% -12%,rgba(255,90,42,.40),transparent 60%),radial-gradient(900px 460px at 100% 0%,rgba(255,179,71,.32),transparent 55%),var(--bg);color:var(--tx)}
+body::before{background:radial-gradient(600px 400px at 0 0,rgba(255,90,42,.30),transparent),radial-gradient(600px 500px at 100% 20%,rgba(255,179,71,.26),transparent)}
+body::after{content:"";position:fixed;width:420px;height:420px;top:-130px;right:-120px;border:1px solid rgba(255,90,42,.28);border-radius:50%;pointer-events:none;z-index:0}
 nav{position:fixed;top:0;left:0;right:0;z-index:60;background:#0c0c0ccc;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:none}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:1100px}
 .logo{font-weight:800;font-size:1.5rem;letter-spacing:1px;color:#fff}.logo i{color:#ff5a2a;font-style:normal}
@@ -150,18 +150,30 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .post-cover{border-radius:20px;box-shadow:0 12px 34px rgba(120,90,60,.14)}
 .post-header h1{font-family:'Archivo Black','Poppins',sans-serif;font-weight:800;text-transform:uppercase;line-height:1.05;letter-spacing:-.01em;font-size:clamp(2rem,6vw,3.4rem)}
 .post-content strong{color:#1a1613}.post-content a{color:#1a1613}
-.post-content blockquote{border-left-color:#b08968}
+.post-content blockquote{border-left-color:#ff7a4a}
 .toc,.author-box,.faq-item,.related-card,.pager a{background:var(--card);border-color:var(--line);box-shadow:0 8px 24px rgba(120,90,60,.08)}
 .author-avatar{background:#1a1613;color:#fff}
 .share-btn:hover,.toc a:hover,.author-links a{color:#1a1613;border-color:#1a1613}
 .related-card:hover{border-color:#1a1613}
-.related-card .rc-cat{color:#b08968}
-.cta-box{background:linear-gradient(135deg,rgba(255,183,150,.25),var(--card));border-color:var(--line)}
+.related-card .rc-cat{color:#ff7a4a}
+.cta-box{background:linear-gradient(135deg,rgba(255,90,42,.25),var(--card));border-color:var(--line)}
 .cta-box a{background:#1a1613;color:#fff}
 .backlink{border-color:#1a1613;color:#1a1613}
 .backlink:hover{background:#1a1613;color:#fff}
 .pager b{color:#1a1613}
 footer{color:var(--mut);border-color:var(--line)}
+/* ===== restore original dark/orange palette ===== */
+:root{--bg:#0c0c0c;--bg2:#101010;--card:#161616;--line:#2a2a2a;--tx:#fff;--mut:#8d8d8d;--p1:#ff5a2a;--p2:#ffb347;--eye:#ff7a4a}
+body{background:radial-gradient(600px 400px at 0 0,rgba(255,90,42,.55),transparent),radial-gradient(600px 500px at 100% 20%,rgba(255,179,71,.40),transparent),var(--bg)}
+body::before{background:radial-gradient(600px 400px at 0 0,rgba(255,90,42,.55),transparent),radial-gradient(600px 500px at 100% 20%,rgba(255,179,71,.40),transparent)}
+body::after{border-color:rgba(255,90,42,.20)}
+.post-header h1,.post-content strong{color:#fff}
+.cat,.author-avatar,.cta-box a,.backlink:hover{background:#ff5a2a;color:#fff;border-color:#ff5a2a}
+.post-content a,.share-btn:hover,.toc a:hover,.author-links a,.related-card:hover,.backlink{color:#ff5a2a}
+.related-card .rc-cat{color:#ff7a4a}
+.cta-box{background:linear-gradient(135deg,rgba(255,90,42,.18),var(--card))}
+.backlink{border-color:#ff5a2a;color:#fff}
+.pager b{color:#fff}
 `;
 
   const page = (title, body, extraHead) => `<!doctype html><html lang="en"><head><meta charset="utf-8">
