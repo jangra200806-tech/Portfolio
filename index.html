@@ -315,7 +315,76 @@ h2.on:after{width:72px}
 .bc-eye{color:#ff7a4a}
 .bc-lead{color:#8d8d8d}
 .blog-cream::before,.blog-cream::after,.edu-cream::before,.edu-cream::after{border-color:rgba(255,90,42,.22)}
-</style></head><body>
+</style>
+<style id="pastel-theme">
+:root{--bg:#E9DFFF;--card:rgba(255,255,255,.55);--line:rgba(32,29,37,.12);--tx:#201D25;--mut:#6b6675;--or:#8b5cf6;--p1:#8b5cf6;--p2:#f0abfc}
+*{scroll-behavior:smooth}
+body{background:linear-gradient(135deg,#E9DFFF 0%,#FADCE5 35%,#E3F4E8 68%,#DCEEFF 100%) fixed;color:#201D25}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(600px 400px at 12% 8%,rgba(250,220,229,.7),transparent 60%),radial-gradient(700px 460px at 88% 22%,rgba(220,238,255,.7),transparent 60%),radial-gradient(600px 420px at 50% 92%,rgba(227,244,232,.7),transparent 60%)}
+nav{background:rgba(255,255,255,.55)!important;backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.6)!important;box-shadow:0 6px 30px rgba(139,92,246,.08)}
+nav .logo{color:#201D25}nav .logo i{color:#8b5cf6}
+.links a{color:#4b4655!important}.links a:hover,.links a.act{color:#8b5cf6!important}
+.links a:after{background:#8b5cf6!important}
+.cta{background:#201D25!important;color:#fff!important;border-radius:999px!important;box-shadow:0 10px 26px rgba(139,92,246,.28)}
+.cta:hover{box-shadow:0 16px 36px rgba(139,92,246,.4)}
+.ghost{border:1px solid rgba(32,29,37,.25)!important;color:#201D25!important;border-radius:999px}
+.ghost:hover{border-color:#8b5cf6!important;color:#8b5cf6!important}
+#mb{color:#201D25!important;border-color:rgba(32,29,37,.2)!important}
+.hero{background:linear-gradient(135deg,rgba(233,223,255,.9),rgba(250,220,229,.85) 45%,rgba(220,238,255,.9))!important;min-height:auto;padding-top:120px!important;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:520px;height:520px;right:-140px;top:-120px;border:1px solid rgba(139,92,246,.35)}
+.hero::after{width:340px;height:340px;left:-100px;bottom:40px;border:1px solid rgba(240,171,252,.5)}
+.tag{color:#6b6675!important}.tag:before{background:#8b5cf6!important}
+h1{color:#201D25!important}h1 span{color:#8b5cf6!important}
+.lead{color:#6b6675!important}
+.pic{aspect-ratio:4/5!important;width:min(420px,84vw)!important}
+.pic .ring{background:linear-gradient(135deg,#E9DFFF,#FADCE5 50%,#DCEEFF)!important;box-shadow:0 30px 80px rgba(139,92,246,.25)!important}
+.pic img{border-radius:48% 48% 46% 46% / 42% 42% 58% 58%!important;border:6px solid rgba(255,255,255,.85)!important;object-position:50% 18%}
+.chip{background:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.7)!important;color:#201D25!important;backdrop-filter:blur(10px)}
+.chip b{color:#8b5cf6!important}
+.badge{background:linear-gradient(135deg,#8b5cf6,#f0abfc)!important;color:#fff!important;box-shadow:0 10px 30px rgba(139,92,246,.35)!important}
+.bigname{color:#201D25!important;text-shadow:none!important}
+.bigname span,h2 em{background:linear-gradient(90deg,#8b5cf6,#f0abfc,#60a5fa,#8b5cf6)!important;background-size:200% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.mq{background:rgba(255,255,255,.4)!important;border-block:1px solid rgba(255,255,255,.6)!important}
+.mq div{color:#6b6675!important}.mq b{color:#8b5cf6!important}
+section{background:transparent!important}
+section[style],.contact,.blog-cream,.edu-cream,.sk-cream{background:transparent!important}
+h2{color:#201D25!important}h2:after{background:linear-gradient(90deg,#8b5cf6,#f0abfc)!important}
+.eye{color:#8b5cf6!important}.eye:before{background:#8b5cf6!important}
+.about p,.card p,.pj p,.edu-note,.edu-inst,.sk-desc,.post p,.post .meta-row,.bc-lead{color:#6b6675!important}
+.about img{border-radius:20px!important;border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 20px 50px rgba(139,92,246,.15)}
+.stats div,.card,.tl div,.cgrid a,.edu-card,.sk-card,.post,.author-box,.toc,.faq-item,.related-card,.pager a{background:rgba(255,255,255,.55)!important;border:1px solid rgba(255,255,255,.7)!important;backdrop-filter:blur(14px)!important;box-shadow:0 18px 44px rgba(139,92,246,.12)!important;border-radius:20px!important}
+.card:hover,.cgrid a:hover,.edu-card:hover,.sk-card:hover,.post:hover,.sk-card.rv.on:hover{transform:translateY(-6px)!important;box-shadow:0 24px 54px rgba(139,92,246,.22)!important;border-color:rgba(139,92,246,.5)!important}
+.card .n,.pj .no,.stats b,.sk .lv,.tl small,.cgrid small,.edu-year,.related-card .rc-cat{color:#8b5cf6!important}
+.card h3,.pj h3,.tl h3,.edu-q,.post h3,.post h3 a,.bc-title,.sk-name,.author-info h4{color:#201D25!important}
+.tags span{border-color:rgba(32,29,37,.15)!important;color:#6b6675!important}
+.tl{border-left-color:rgba(139,92,246,.4)!important}
+.tl div:before{background:#8b5cf6!important;box-shadow:0 0 0 5px #E9DFFF!important}
+.pimg{border-radius:20px!important;border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 18px 44px rgba(139,92,246,.12)}
+.contact{border-top:1px solid rgba(255,255,255,.6)!important}
+footer{color:#6b6675!important;border-top:1px solid rgba(255,255,255,.6)!important}
+.edu-tl::before{background:linear-gradient(180deg,#8b5cf6,#f0abfc)!important}
+.edu-item::after{background:#8b5cf6!important;border-color:#E9DFFF!important;box-shadow:0 0 0 2px #8b5cf6!important}
+.edu-badge{background:#201D25!important;color:#fff!important;border-color:#201D25!important}
+.edu-badge.now{background:#8b5cf6!important;border-color:#8b5cf6!important}
+.edu-item.left,.edu-item.right{transform:none}
+.edu-item.rv{opacity:0;transition:opacity .7s ease}
+.edu-item.rv.on{opacity:1}
+.sk-ico{background:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.7)!important}
+.sk-cat-h{color:#8b5cf6!important;border-color:#8b5cf6!important}
+.blog-cream::before,.blog-cream::after,.edu-cream::before,.edu-cream::after{border-color:rgba(139,92,246,.28)!important}
+.post .cat-badge{background:#8b5cf6!important;color:#fff!important}
+.post .ft span{background:#201D25!important;color:#fff!important}
+.filters a.fl{background:rgba(255,255,255,.55)!important;border-color:rgba(255,255,255,.7)!important;color:#201D25!important}
+.filters a.fl.on{background:#201D25!important;color:#fff!important}
+.page-btn{background:rgba(255,255,255,.55)!important;border-color:rgba(255,255,255,.7)!important;color:#201D25!important}
+.page-btn.on{background:#201D25!important;color:#fff!important}
+#prog{background:linear-gradient(90deg,#8b5cf6,#f0abfc,#60a5fa,#8b5cf6)!important;background-size:200% 100%!important}
+#glow{background:radial-gradient(circle,rgba(139,92,246,.18),transparent 65%)!important}
+@media(max-width:900px){.links{background:rgba(255,255,255,.85)!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head><body>
 <div id="prog"></div><div id="glow"></div>
 <nav><div class="wrap"><a href="#home" class="logo">NAINA<i>.</i></a>
 <div class="links" id="lk"><a href="#home">Home</a><a href="#about">About</a><a href="#goals">Goals</a><a href="#services">What I do</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#blog">Blog</a><a href="#contact">Contact</a></div>

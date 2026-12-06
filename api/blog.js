@@ -165,6 +165,23 @@ body::before,body::after{border-color:rgba(255,90,42,.20)}
 .post .cat-badge{background:#ff5a2a;color:#fff}
 .post .ft span{background:#ff5a2a;color:#fff}
 .filters a.fl.on,.page-btn.on{background:#ff5a2a;border-color:#ff5a2a;color:#fff}
+/* ===== pastel theme ===== */
+:root{--bg:#E9DFFF;--card:rgba(255,255,255,.55);--line:rgba(32,29,37,.12);--tx:#201D25;--mut:#6b6675;--p1:#8b5cf6;--p2:#f0abfc}
+body{background:linear-gradient(135deg,#E9DFFF,#FADCE5 35%,#E3F4E8 68%,#DCEEFF)}
+nav{background:rgba(255,255,255,.55)!important;border-bottom:1px solid rgba(255,255,255,.6)!important}
+nav .logo{color:#201D25}nav .logo i{color:#8b5cf6}
+.links a{color:#4b4655}.links a:hover{color:#8b5cf6}
+.cta{background:#201D25!important;color:#fff!important;border-radius:999px}
+.hero h1,.post h3,.post h3 a,.stat b{color:#201D25}
+.hero h1 .grad{background:none;-webkit-text-fill-color:#201D25;color:#201D25}
+.hero .lead,.post p,.post .meta-row{color:#6b6675}
+.post,.stat,.page-btn{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.7);backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(139,92,246,.12)}
+.post:hover{box-shadow:0 24px 54px rgba(139,92,246,.22)}
+.post .cat-badge,.post .ft span{background:#8b5cf6;color:#fff}
+.filters a.fl{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.7);color:#201D25}
+.filters a.fl.on{background:#201D25;color:#fff}
+.page-btn.on{background:#201D25;color:#fff;border-color:#201D25}
+footer{color:#6b6675;border-color:rgba(255,255,255,.6)}
 `;
 
 const page = (title, body, extraHead) => `<!doctype html><html lang="en"><head><meta charset="utf-8">
