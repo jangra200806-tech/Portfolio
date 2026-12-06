@@ -152,7 +152,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .post-content strong{color:#1a1613}.post-content a{color:#1a1613}
 .post-content blockquote{border-left-color:#ff7a4a}
 .toc,.author-box,.faq-item,.related-card,.pager a{background:var(--card);border-color:var(--line);box-shadow:0 8px 24px rgba(120,90,60,.08)}
-.author-avatar{background:#1a1613;color:#fff}
+.author-avatar{background:#1a1613;color:#fff;object-fit:cover;object-position:50% 18%}
 .share-btn:hover,.toc a:hover,.author-links a{color:#1a1613;border-color:#1a1613}
 .related-card:hover{border-color:#1a1613}
 .related-card .rc-cat{color:#ff7a4a}
@@ -249,7 +249,7 @@ footer{color:#6b6675;border-color:rgba(255,255,255,.6)}
 
     const raw0 = p.content || '';
     const raw = raw0.replace(/<h1[^>]*>[\s\S]*?<\/h1>/gi, '').replace(/<h[4-6][^>]*>[\s\S]*?<\/h[4-6]>/gi, '');
-    const contentHtml = /<(p|h2|h3|ul|ol|div)[\s>]/i.test(raw) ? raw : raw.split(/\n{2,}/).map(t => '<p>' + esc(t) + '</p>').join('');
+    const contentHtml = (/about-naina|naina-jangra|about-me/i.test(slug) ? `<img src="/assets/images/blog/naina-portrait.webp" alt="Naina Jangra" loading="lazy" style="width:100%;border-radius:16px;margin-bottom:20px">` : '') + (/<(p|h2|h3|ul|ol|div)[\s>]/i.test(raw) ? raw : raw.split(/\n{2,}/).map(t => '<p>' + esc(t) + '</p>').join(''));
     const words = raw.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
     const title = p.title || 'Untitled';
     const baseMeta = (p.meta_title && String(p.meta_title).trim()) ? String(p.meta_title).trim() : (title + ' | Naina Jangra');
@@ -321,7 +321,7 @@ ${tagsHtml}
   <a class="share-btn" id="shareCopy" href="#" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></a>
 </div>
 ${faqHtml}
-<div class="author-box"><div class="author-avatar">N</div><div class="author-info"><h4>${esc(author)}</h4><p>BCA student &amp; web developer from Kaithal, Haryana. Building websites, AI chatbots &amp; games for local businesses.</p><div class="author-links"><a href="https://www.linkedin.com/in/nainajangra/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/jangra200806-tech" target="_blank" rel="noopener">GitHub</a></div></div></div>
+<div class="author-box"><img class="author-avatar" src="/assets/images/blog/naina-portrait.webp" alt="Naina Jangra" loading="lazy"><div class="author-info"><h4>${esc(author)}</h4><p>BCA student at MDU University &amp; web developer from Kaithal, Haryana. I build responsive websites, AI chatbots &amp; games for local shops, salons and schools.</p><div class="author-links"><a href="/">Portfolio</a><a href="/#projects">Projects</a><a href="https://www.linkedin.com/in/nainajangra/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/jangra200806-tech" target="_blank" rel="noopener">GitHub</a></div></div></div>
 ${relatedHtml}
 ${pagerHtml}
 <div class="cta-box"><b>Website chahiye?</b><a href="${WA}" target="_blank" rel="noopener">WhatsApp pe baat karo</a></div>
