@@ -490,6 +490,37 @@ body{animation:bodyIn .8s ease both}
 #ftop:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(139,92,246,.3)}
 .links a.act{color:#8b5cf6!important}
 .links a.act:after{width:100%}
+.sk-cream{background:linear-gradient(135deg,#fff7f0,#f3ecff 45%,#ffeef3)!important;position:relative;overflow:hidden}
+.sk-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sk-cream .wrap{position:relative;z-index:1}
+.skb-star{position:absolute;color:#c4b5fd;animation:skbFloat 9s ease-in-out infinite}
+.skb-star.b2{top:12%;left:8%;animation-delay:1.5s}
+.skb-star.b3{top:55%;right:10%;color:#f0abfc;animation-delay:3s}
+.skb-ring{position:absolute;border-radius:50%;border:1px solid rgba(196,181,253,.5);animation:skbSpin 30s linear infinite}
+.skb-ring.r1{width:300px;height:300px;top:-60px;right:-60px}
+.skb-ring.r2{width:200px;height:200px;bottom:-40px;left:5%;animation-direction:reverse}
+.skb-ring.r3{width:140px;height:140px;top:40%;left:45%}
+.skb-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:#f0abfc;box-shadow:0 0 12px #f0abfc;animation:skbFloat 7s ease-in-out infinite}
+.skb-dot.d1{top:20%;left:10%}
+.skb-dot.d2{top:60%;right:15%;animation-delay:2s}
+.skb-dot.d3{bottom:20%;left:40%;animation-delay:4s}
+.skb-blob{position:absolute;border-radius:50%;filter:blur(10px);opacity:.5;animation:skbBlob 14s ease-in-out infinite}
+.skb-blob.bl1{width:260px;height:260px;background:radial-gradient(circle,#fed7aa,transparent 70%);top:10%;left:-60px}
+.skb-blob.bl2{width:220px;height:220px;background:radial-gradient(circle,#ddd6fe,transparent 70%);bottom:0;right:-40px;animation-delay:5s}
+@keyframes skbFloat{50%{transform:translateY(-26px)}}
+@keyframes skbSpin{to{transform:rotate(360deg)}}
+@keyframes skbBlob{50%{transform:translate(20px,-20px) scale(1.1)}}
+.sk-img-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:1080px;margin:0 auto}
+.sk-icard{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(14px);border-radius:24px;overflow:hidden;box-shadow:0 18px 44px rgba(139,92,246,.12);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.sk-icard:hover{transform:perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-6px);box-shadow:0 0 0 1px rgba(139,92,246,.5),0 26px 56px rgba(139,92,246,.25)}
+.sk-iw{height:220px;overflow:hidden}
+.sk-iw img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.sk-icard:hover .sk-iw img{transform:scale(1.08)}
+.sk-io{padding:20px}
+.sk-io h3{color:#201D25;margin:0 0 8px}
+.sk-io p{color:#6b6675;font-size:.9rem;margin:0}
+@media(max-width:900px){.sk-img-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.sk-img-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head><body>
@@ -550,40 +581,19 @@ body{animation:bodyIn .8s ease both}
 <div class="card svc svc5 rv"><span class="svc-ico">✺</span><h3>Creative Design</h3><p>Creating attractive digital graphics, layouts and visual concepts.</p></div>
 </div></div></section>
 
-<section id="skills" class="sk-cream"><div class="wrap">
+<section id="skills" class="sk-cream"><div class="sk-bg"><span class="skb-star">✦</span><span class="skb-star b2">✧</span><span class="skb-star b3">✦</span><span class="skb-ring r1"></span><span class="skb-ring r2"></span><span class="skb-ring r3"></span><span class="skb-dot d1"></span><span class="skb-dot d2"></span><span class="skb-dot d3"></span><span class="skb-blob bl1"></span><span class="skb-blob bl2"></span></div>
+<div class="wrap">
 <div class="sk-head"><div class="bc-eye">MY SKILLS</div><h2 class="bc-title">SKILLS</h2><p class="bc-lead">Tools &amp; Technologies I Work With</p></div>
-<div class="sk-cats">
-<div class="sk-cat"><h3 class="sk-cat-h">Web Development</h3><div class="sk-grid">
-<div class="sk-chip rv"><img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/html5.svg" alt="">HTML5</div>
-<div class="sk-chip rv"><img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/css3.svg" alt="">CSS3</div>
-<div class="sk-chip rv"><img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/javascript.svg" alt="">JavaScript</div>
-<div class="sk-chip rv"><span class="sk-dot">◆</span>Responsive Web Design</div>
-</div></div>
-<div class="sk-cat"><h3 class="sk-cat-h">AI &amp; Generative AI</h3><div class="sk-grid">
-<div class="sk-chip rv"><img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/openai.svg" alt="">Artificial Intelligence</div>
-<div class="sk-chip rv"><span class="sk-dot">✦</span>Generative AI</div>
-<div class="sk-chip rv"><span class="sk-dot">✧</span>Prompt Engineering</div>
-<div class="sk-chip rv"><span class="sk-dot">▲</span>AI Image Generation</div>
-<div class="sk-chip rv"><span class="sk-dot">✺</span>AI Video Generation</div>
-</div></div>
-<div class="sk-cat"><h3 class="sk-cat-h">Digital Marketing</h3><div class="sk-grid">
-<div class="sk-chip rv"><img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/googleads.svg" alt="">Digital Marketing</div>
-<div class="sk-chip rv"><img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/googlesearchconsole.svg" alt="">SEO Fundamentals</div>
-<div class="sk-chip rv"><span class="sk-dot">◆</span>Social Media Marketing</div>
-<div class="sk-chip rv"><span class="sk-dot">✧</span>Content Strategy</div>
-</div></div>
-<div class="sk-cat"><h3 class="sk-cat-h">Creative Tools</h3><div class="sk-grid">
-<div class="sk-chip rv"><img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/canva.svg" alt="">Canva</div>
-<div class="sk-chip rv"><span class="sk-dot">✦</span>AI Creative Tools</div>
-<div class="sk-chip rv"><span class="sk-dot">▲</span>Video Editing</div>
-<div class="sk-chip rv"><span class="sk-dot">✺</span>Graphic Design</div>
-</div></div>
-<div class="sk-cat"><h3 class="sk-cat-h">Programming &amp; Development</h3><div class="sk-grid">
-<div class="sk-chip rv"><img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/c.svg" alt="">C Programming</div>
-<div class="sk-chip rv"><img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/github.svg" alt="">Git &amp; GitHub</div>
-<div class="sk-chip rv"><img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/visualstudiocode.svg" alt="">VS Code</div>
-<div class="sk-chip rv"><img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/vercel.svg" alt="">Vercel</div>
-</div></div>
+<div class="sk-img-grid">
+<div class="sk-icard rv"><div class="sk-iw"><img src="/assets/images/blog/digital-marketing.jpg" alt="Social Media Management" loading="lazy"></div><div class="sk-io"><h3>Social Media Management</h3><p>Planning and managing content across social platforms.</p></div></div>
+<div class="sk-icard rv"><div class="sk-iw"><img src="/assets/images/blog/digital-marketing.jpg" alt="Digital Marketing" loading="lazy"></div><div class="sk-io"><h3>Digital Marketing</h3><p>AI-powered marketing and online brand growth.</p></div></div>
+<div class="sk-icard rv"><div class="sk-iw"><img src="/assets/images/blog/no-code-website.jpg" alt="Web Development" loading="lazy"></div><div class="sk-io"><h3>Web Development</h3><p>Responsive sites with HTML, CSS and JavaScript.</p></div></div>
+<div class="sk-icard rv"><div class="sk-iw"><img src="/assets/images/blog/chatgpt-ai.jpg" alt="Artificial Intelligence" loading="lazy"></div><div class="sk-io"><h3>Artificial Intelligence</h3><p>Exploring AI tools and AI-powered applications.</p></div></div>
+<div class="sk-icard rv"><div class="sk-iw"><img src="/assets/images/blog/prompt-engineering.jpg" alt="Prompt Engineering" loading="lazy"></div><div class="sk-io"><h3>Prompt Engineering</h3><p>Clear prompts for ChatGPT, Gemini and Claude.</p></div></div>
+<div class="sk-icard rv"><div class="sk-iw"><img src="/assets/images/blog/youtube-algorithm.jpg" alt="AI Video Creation" loading="lazy"></div><div class="sk-io"><h3>AI Video Creation</h3><p>Creating short videos and promos with AI tools.</p></div></div>
+<div class="sk-icard rv"><div class="sk-iw"><img src="/assets/images/blog/vibe-coding.jpg" alt="Graphic Designing" loading="lazy"></div><div class="sk-io"><h3>Graphic Designing</h3><p>Attractive digital graphics and visual concepts.</p></div></div>
+<div class="sk-icard rv"><div class="sk-iw"><img src="/assets/images/blog/seo.jpg" alt="SEO &amp; Branding" loading="lazy"></div><div class="sk-io"><h3>SEO &amp; Branding</h3><p>Ranking pages and building a brand online.</p></div></div>
+<div class="sk-icard rv"><div class="sk-iw"><img src="/assets/images/blog/no-code-website.jpg" alt="Website Development" loading="lazy"></div><div class="sk-io"><h3>Website Development</h3><p>Building complete websites for local businesses.</p></div></div>
 </div>
 </div></section>
 
