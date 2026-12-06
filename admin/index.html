@@ -98,24 +98,26 @@ input[type=checkbox]{accent-color:#7C3AED;width:18px;height:18px}
 @media(max-width:900px){.sbt{display:none}.top{margin:-14px -14px 14px;padding:12px 14px}aside.open{box-shadow:0 0 0 100vmax #0009}.pagehd{flex-wrap:wrap}.row{flex-wrap:wrap}.acts{flex-wrap:wrap}}
 @media(max-width:700px){.d2c{grid-template-columns:1fr}.dhead h2{font-size:1.35rem}.btn{padding:9px 16px}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style id="bw-theme">
-:root{--bg:#FFFFFF;--card:#F7F7F7;--tx:#111111;--mut:#666666;--t1:#000000;--t2:#000000;--soft:#F0F0F0;--line:#E5E5E5;--bad:#DC2626;--sh:none;--grad:none}
-[data-theme=dark]{--bg:#0A0A0A;--card:#161616;--tx:#FFFFFF;--mut:#AAAAAA;--t1:#FFFFFF;--t2:#FFFFFF;--soft:#222222;--line:#2A2A2A;--sh:none;--grad:none}
+:root{--bg:#F8F7FF;--card:#FFFFFF;--tx:#25213B;--mut:#77738D;--t1:#7C3AED;--t2:#A78BFA;--soft:#F1EBFF;--line:#EAE5F5;--bad:#DC2626;--sh:0 8px 28px #7C3AED14;--grad:none}
+[data-theme=dark]{--bg:#0A0A0A;--card:#161616;--tx:#FFFFFF;--mut:#AAAAAA;--t1:#A78BFA;--t2:#C4B5FD;--soft:#222222;--line:#2A2A2A;--sh:none;--grad:none}
 body{background:var(--bg)!important;color:var(--tx)!important}
-aside{background:var(--card)!important;color:var(--tx)!important;border-right:1px solid var(--line)!important}
-.brand b{background:#000!important;color:#fff!important;box-shadow:none!important}
+aside{background:#FFFFFF!important;color:var(--tx)!important;border-right:1px solid var(--line)!important}
+.brand b{background:var(--soft)!important;color:var(--t1)!important;box-shadow:none!important}
 [data-theme=dark] .brand b{background:#fff!important;color:#000!important}
 .sbt{background:var(--soft)!important;color:var(--tx)!important;border-color:var(--line)!important}
-#nav a.on{background:#000!important;color:#fff!important;border-color:#000!important}
-#nav a.on .ni{background:#000!important;color:#fff!important;box-shadow:none!important}
-#nav a.on::before{background:#000!important}
-[data-theme=dark] #nav a.on{background:#fff!important;color:#000!important;border-color:#fff!important}
-[data-theme=dark] #nav a.on .ni{background:#fff!important;color:#000!important}
-[data-theme=dark] #nav a.on::before{background:#fff!important}
-.ni{background:var(--soft)!important}
-.btn{background:#000!important;color:#fff!important;box-shadow:none!important}
-.btn:hover{background:#333!important;box-shadow:none!important;transform:translateY(-1px)!important}
-[data-theme=dark] .btn{background:#fff!important;color:#000!important}
-[data-theme=dark] .btn:hover{background:#ddd!important}
+#nav a{color:var(--tx)!important}
+#nav a:hover{background:var(--soft)!important}
+#nav a.on{background:var(--soft)!important;color:var(--t1)!important;border-color:var(--line)!important}
+#nav a.on .ni{background:var(--t1)!important;color:#fff!important;box-shadow:none!important}
+#nav a.on::before{background:var(--t1)!important}
+[data-theme=dark] #nav a.on{background:#222!important;color:#C4B5FD!important;border-color:#333!important}
+[data-theme=dark] #nav a.on .ni{background:#A78BFA!important;color:#000!important}
+[data-theme=dark] #nav a.on::before{background:#A78BFA!important}
+.ni{background:var(--soft)!important;color:var(--t1)!important}
+.btn{background:var(--t1)!important;color:#fff!important;box-shadow:none!important}
+.btn:hover{background:var(--t2)!important;box-shadow:none!important;transform:translateY(-1px)!important}
+[data-theme=dark] .btn{background:#A78BFA!important;color:#000!important}
+[data-theme=dark] .btn:hover{background:#C4B5FD!important}
 .btn.sec{background:var(--soft)!important;color:var(--tx)!important;border:1px solid var(--line)!important;box-shadow:none!important}
 .btn.del{background:#DC2626!important;color:#fff!important;box-shadow:none!important}
 .pagehd h1,.dhead h2{background:none!important;color:var(--tx)!important;-webkit-text-fill-color:var(--tx)!important}
@@ -151,6 +153,13 @@ input:not([type=checkbox]):focus,textarea:focus,select:focus{border-color:#000!i
 .dqa .dbtn:hover,.dqa button:hover{background:#000!important;color:#fff!important;border-color:#000!important}
 [data-theme=dark] .dqa .dbtn:hover,[data-theme=dark] .dqa button:hover{background:#fff!important;color:#000!important;border-color:#fff!important}
 .ok{background:#DCFCE7!important;color:#15803D!important}
+.dash{background:var(--bg)!important;background-image:radial-gradient(1100px 480px at 85% -10%,#A78BFA22,transparent),radial-gradient(900px 420px at 100% 0%,#FCE7F355,transparent)!important}
+.top{background:var(--card)!important;border-bottom:1px solid var(--line)!important}
+.search{background:var(--soft)!important}
+.dst{background:var(--card)!important;border-color:var(--line)!important;box-shadow:var(--sh)!important}
+.dst span,.dst b{color:var(--tx)!important}
+.dp{background:var(--card)!important;border-color:var(--line)!important}
+.card,.stat{box-shadow:var(--sh)!important}
 </style></head>
 <body class="noauth"><aside id="side"><div class="brand"><b>N</b><span>PORTFOLIO<small>Admin Panel</small></span><button id="sbt" class="sbt" type="button" aria-label="Collapse sidebar">‹</button></div>
 <div class="prof"><div class="avatar" id="pimg">N</div><b id="pn">Admin</b><small>Administrator</small></div><span id="em" hidden></span><nav id="nav"></nav><button type="button" class="btn" hidden style="margin:14px 12px 0;width:calc(100% - 24px)" onclick="importMine()">⬇ Portfolio details import</button>
