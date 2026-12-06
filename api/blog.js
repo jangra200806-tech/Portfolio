@@ -237,9 +237,9 @@ module.exports = async function handler(req, res) {
         ? `<img src="${attr(coverFor(p))}" alt="${attr(p.cover_alt || p.title)}" loading="lazy" width="600" height="400" onerror="this.onerror=null;this.style.display='none'">`
         : `<div class="ph">${E[cat] || '📝'}</div>`;
       return `<a class="post" href="/blog/${esc(p.slug)}">
-        <div class="th">${cover}<span class="cat-badge">${esc(cat)}</span></div>
+        <div class="th">${cover}</div>
         <div class="in">
-          <div class="meta-row"><span>${esc(fmtDate(p.created_at))}</span>${rt ? `<span class="sep">·</span><span>${esc(rt)}</span>` : ''}</div>
+          <div class="meta-row"><span>${esc(cat)}</span><span class="sep">·</span><span>${esc(fmtDate(p.created_at))}</span>${rt ? `<span class="sep">·</span><span>${esc(rt)}</span>` : ''}</div>
           <h3>${esc(p.title)}</h3>
           <p>${esc(trunc(p.excerpt || '', 200))}</p>
           <div class="ft"><span>Read more</span><b>→</b></div>

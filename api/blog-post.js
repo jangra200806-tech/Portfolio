@@ -203,10 +203,7 @@ footer{color:#6b6675;border-color:rgba(255,255,255,.6)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Archivo+Black&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
 <style>${STYLE}</style></head><body>
-<nav><div class="wrap"><a href="/#home" class="logo">NAINA<i>.</i></a>
-<div class="links" id="lk"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#goals">Goals</a><a href="/#services">What I do</a><a href="/#skills">Skills</a><a href="/#journey">Journey</a><a href="/#projects">Projects</a><a href="/#blog">Blog</a><a href="/#contact">Contact</a></div>
-<a class="cta" href="https://wa.me/917082014381" target="_blank" rel="noopener">Let’s talk</a><button id="mb" aria-label="Menu">☰</button></div></nav>
-<main id="main"><section class="sec"><div class="wrap">${body}</div></section></main>
+<main id="main"><section class="sec" style="padding-top:40px"><div class="wrap">${body}</div></section></main>
 <footer><div class="fl2"><a href="/#about">About</a><a href="/#projects">Projects</a><a href="/#blog">Blog</a><a href="/#contact">Contact</a></div>© 2026 Naina Jangra. Made in Kaithal, Haryana.</footer>
 <script>
 (function(){
