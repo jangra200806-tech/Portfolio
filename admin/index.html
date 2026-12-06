@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head>
-<meta name="robots" content="noindex,nofollow"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portfolio Admin</title><style>
-:root{--bg:#F1F8F8;--card:#fff;--tx:#0B2E33;--mut:#5C8085;--t1:#0E6B75;--t2:#0A4A55;--soft:#D5EDEE;--line:#D3E6E7;--bad:#D6453A;--sh:0 6px 24px #0E6B7518}
+<meta name="robots" content="noindex,nofollow"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Private portfolio admin panel for Naina Jangra to manage blog posts, media and site content."><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://ffughegviaujhdatcmtt.supabase.co"><title>Portfolio Admin</title><style>
+:root{--bg:#F1F8F8;--card:#fff;--tx:#0B2E33;--mut:#3E5F63;--t1:#0E6B75;--t2:#0A4A55;--soft:#D5EDEE;--line:#D3E6E7;--bad:#D6453A;--sh:0 6px 24px #0E6B7518}
 [data-theme=dark]{--bg:#071E22;--card:#0D2E34;--tx:#E6F5F5;--mut:#8FB5B8;--soft:#123D44;--line:#1C5560;--sh:none}
 *{box-sizing:border-box;margin:0}[hidden]{display:none!important}
 body{font-family:"Segoe UI",system-ui,Roboto,sans-serif;background:var(--bg);color:var(--tx);display:flex;min-height:100vh}
@@ -801,5 +801,5 @@ function showLogin(msg){document.body.classList.add("noauth");$("#login").hidden
  ["#le","#lp"].forEach(i=>$(i).onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go()}})}
 boot().catch(e=>{document.body.classList.remove("noauth");$("#view").innerHTML='<p class="empty">Something went wrong: '+esc(e.message)+'</p>'});
 </script>
-<script src="admin-ai-agent.js"></script>
+<script defer src="admin-ai-agent.js"></script>
 </body></html>
