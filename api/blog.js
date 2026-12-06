@@ -256,7 +256,7 @@ module.exports = async function handler(req, res) {
 <link rel="canonical" href="${BASE_URL}/blog">
 <meta property="og:type" content="website"><meta property="og:title" content="Blog | Naina Jangra - Digital Marketer &amp; Web Developer"><meta property="og:description" content="Read Naina Jangra's blog posts about web development, AI tools, digital marketing, SEO, and vibe coding."><meta property="og:url" content="${BASE_URL}/blog"><meta property="og:site_name" content="Naina Jangra Portfolio"><meta property="og:image" content="${BASE_URL}/og-image.svg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Blog | Naina Jangra"><meta name="twitter:description" content="Read Naina Jangra's blog posts about web development, AI tools, digital marketing, SEO, and vibe coding."><meta name="twitter:image" content="${BASE_URL}/og-image.svg">
-<script type="application/ld+json">${schema}</script>`;
+<script type="application/ld+json">${schema}</script><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL + '/' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: BASE_URL + '/blog' }] })}</script>`;
 
     const body = `<header class="hero"><div class="eye">From My Journey</div><h1>BLOG</h1><p class="lead">Tips and stories about digital marketing, AI tools and building things with vibe coding.</p></header>
 <div class="stats"><div class="stat"><b>${total}</b><span>Published articles</span></div><div class="stat"><b>${catCount}</b><span>Categories</span></div></div>

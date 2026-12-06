@@ -9,13 +9,13 @@ const BASE_URL = process.env.BASE_URL || 'https://naina-jangra.vercel.app';
 
 const staticPages = [
   { url: '/', lastmod: new Date().toISOString().split('T')[0], changefreq: 'weekly', priority: '1.0' },
-  { url: '/about/', lastmod: new Date().toISOString().split('T')[0], changefreq: 'monthly', priority: '0.8' },
-  { url: '/services/', lastmod: new Date().toISOString().split('T')[0], changefreq: 'monthly', priority: '0.8' },
-  { url: '/skills/', lastmod: new Date().toISOString().split('T')[0], changefreq: 'monthly', priority: '0.8' },
-  { url: '/journey/', lastmod: new Date().toISOString().split('T')[0], changefreq: 'monthly', priority: '0.8' },
-  { url: '/projects/', lastmod: new Date().toISOString().split('T')[0], changefreq: 'weekly', priority: '0.9' },
-  { url: '/blog/', lastmod: new Date().toISOString().split('T')[0], changefreq: 'daily', priority: '0.9' },
-  { url: '/contact/', lastmod: new Date().toISOString().split('T')[0], changefreq: 'monthly', priority: '0.8' },
+  { url: '/about', lastmod: new Date().toISOString().split('T')[0], changefreq: 'monthly', priority: '0.8' },
+  { url: '/services', lastmod: new Date().toISOString().split('T')[0], changefreq: 'monthly', priority: '0.8' },
+  { url: '/skills', lastmod: new Date().toISOString().split('T')[0], changefreq: 'monthly', priority: '0.8' },
+  { url: '/journey', lastmod: new Date().toISOString().split('T')[0], changefreq: 'monthly', priority: '0.8' },
+  { url: '/projects', lastmod: new Date().toISOString().split('T')[0], changefreq: 'weekly', priority: '0.9' },
+  { url: '/blog', lastmod: new Date().toISOString().split('T')[0], changefreq: 'daily', priority: '0.9' },
+  { url: '/contact', lastmod: new Date().toISOString().split('T')[0], changefreq: 'monthly', priority: '0.8' },
 ];
 
 export default async function handler(req, res) {
