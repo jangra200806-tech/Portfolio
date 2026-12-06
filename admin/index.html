@@ -396,8 +396,8 @@ const dpath=pts=>{if(pts.length<2)return"";let d=`M${pts[0][0]},${pts[0][1]}`;
 function lineSvg(vals,labels,c1,c2,id,unit){
  const W=640,H=230,L=34,R=14,T=22,B=28,mx=Math.max(4,...vals),step=Math.ceil(mx/4),top=step*4;
  const x=i=>L+(vals.length<2?0:i*(W-L-R)/(vals.length-1)),y=v=>T+(H-T-B)*(1-v/top),pts=vals.map((v,i)=>[x(i),y(v)]),mi=vals.indexOf(Math.max(...vals)),has=vals[mi]>0;
- let g="";for(let i=0;i<=4;i++){const yy=y(step*i);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#ffffff14"/><text x="${L-8}" y="${yy+4}" text-anchor="end" fill="#8E9AC2" font-size="11">${step*i}</text>`}
- const ev=Math.ceil(labels.length/7),lab=labels.map((l,i)=>i%ev===0?`<text x="${x(i)}" y="${H-8}" text-anchor="middle" fill="#8E9AC2" font-size="11">${esc(l)}</text>`:"").join("");
+ let g="";for(let i=0;i<=4;i++){const yy=y(step*i);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#ffffff14"/><text x="${L-8}" y="${yy+4}" text-anchor="end" fill="#45415B" font-size="11">${step*i}</text>`}
+ const ev=Math.ceil(labels.length/7),lab=labels.map((l,i)=>i%ev===0?`<text x="${x(i)}" y="${H-8}" text-anchor="middle" fill="#45415B" font-size="11">${esc(l)}</text>`:"").join("");
  const line=dpath(pts),area=`${line} L${x(vals.length-1)},${y(0)} L${x(0)},${y(0)} Z`;
  const dots=pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i===mi&&has?5:3}" fill="${i===mi&&has?"#fff":c2}" stroke="${c2}" stroke-width="2"><title>${esc(labels[i])}: ${vals[i]} ${unit}</title></circle>`).join("");
  const tip=has?`<g transform="translate(${Math.min(Math.max(pts[mi][0],44),W-48)},${pts[mi][1]-10})"><rect x="-32" y="-20" width="64" height="20" rx="7" fill="#B45CFF"/><text y="-6" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">${vals[mi]} ${unit}</text></g>`:"";
@@ -406,8 +406,8 @@ function multiSvg(S,labels,id,unit,fill){
  const W=640,H=fill?190:230,L=fill?10:34,R=14,T=22,B=26,mx=Math.max(4,...S.flatMap(q=>q.v)),step=Math.ceil(mx/4),top=step*4;
  const x=i=>L+(labels.length<2?0:i*(W-L-R)/(labels.length-1)),y=v=>T+(H-T-B)*(1-v/top);
  let g="",defs="",body="",tip="";
- if(!fill)for(let i=0;i<=4;i++){const yy=y(step*i);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#ffffff14"/><text x="${L-8}" y="${yy+4}" text-anchor="end" fill="#8E9AC2" font-size="11">${step*i}</text>`}
- const ev=Math.ceil(labels.length/7),lab=labels.map((l,i)=>i%ev===0?`<text x="${x(i)}" y="${H-8}" text-anchor="middle" fill="#8E9AC2" font-size="11">${esc(l)}</text>`:"").join("");
+ if(!fill)for(let i=0;i<=4;i++){const yy=y(step*i);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#ffffff14"/><text x="${L-8}" y="${yy+4}" text-anchor="end" fill="#45415B" font-size="11">${step*i}</text>`}
+ const ev=Math.ceil(labels.length/7),lab=labels.map((l,i)=>i%ev===0?`<text x="${x(i)}" y="${H-8}" text-anchor="middle" fill="#45415B" font-size="11">${esc(l)}</text>`:"").join("");
  S.forEach((q,n)=>{const pts=q.v.map((v,i)=>[x(i),y(v)]),line=dpath(pts),gid=id+n;
   defs+=`<linearGradient id="${gid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${q.c1}" stop-opacity="${fill?.6:.28}"/><stop offset="1" stop-color="${q.c1}" stop-opacity="0"/></linearGradient><linearGradient id="${gid}s" x1="0" x2="1"><stop offset="0" stop-color="${q.c1}"/><stop offset="1" stop-color="${q.c2}"/></linearGradient>`;
   body+=`<path d="${line} L${x(q.v.length-1)},${y(0)} L${x(0)},${y(0)} Z" fill="url(#${gid})"/><path d="${line}" fill="none" stroke="url(#${gid}s)" stroke-width="2" stroke-linecap="round"/>`;
@@ -416,11 +416,11 @@ function multiSvg(S,labels,id,unit,fill){
  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto"><defs>${defs}</defs>${g}${body}${tip}${lab}</svg>`}
 function donutSvg(items,ctr,sub){const tot=items.reduce((a,i)=>a+i.v,0),r=62,C=2*Math.PI*r;let off=0;
  const segs=tot?items.filter(i=>i.v>0).map(i=>{const len=C*i.v/tot,dl=Math.max(len-3,.5);const el=`<circle r="${r}" cx="90" cy="90" fill="none" stroke="${i.c}" stroke-width="20" stroke-dasharray="${dl} ${C-dl}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"><title>${esc(i.l)}: ${i.v}</title></circle>`;off+=len;return el}).join(""):`<circle r="${r}" cx="90" cy="90" fill="none" stroke="#ffffff14" stroke-width="20"/>`;
- return `<svg viewBox="0 0 180 180" style="width:150px;flex:none">${segs}<text x="90" y="95" text-anchor="middle" fill="#fff" font-size="28" font-weight="700">${ctr}</text><text x="90" y="113" text-anchor="middle" fill="#8E9AC2" font-size="11">${esc(sub)}</text></svg>`}
+ return `<svg viewBox="0 0 180 180" style="width:150px;flex:none">${segs}<text x="90" y="95" text-anchor="middle" fill="#fff" font-size="28" font-weight="700">${ctr}</text><text x="90" y="113" text-anchor="middle" fill="#45415B" font-size="11">${esc(sub)}</text></svg>`}
 const dleg=items=>`<div class="dleg">${items.map(i=>`<div><i style="background:${i.c}"></i>${esc(i.l)}<b>${i.v}</b></div>`).join("")}</div>`;
 function barSvg(vals,labels){const W=420,H=210,L=28,B=26,T=14,mx=Math.max(4,...vals),step=Math.ceil(mx/4),top=step*4,bw=(W-L-6)/vals.length,mi=vals.indexOf(Math.max(...vals));
- let g="";for(let i=0;i<=4;i++){const yy=T+(H-T-B)*(1-i/4);g+=`<line x1="${L}" x2="${W}" y1="${yy}" y2="${yy}" stroke="#ffffff14"/><text x="${L-6}" y="${yy+4}" text-anchor="end" fill="#8E9AC2" font-size="10">${step*i}</text>`}
- const bars=vals.map((v,i)=>{const h=(H-T-B)*v/top,x=L+i*bw+bw*.2,w=bw*.6;return `<rect x="${x}" y="${H-B-h}" width="${w}" height="${h}" rx="5" fill="url(#${i===mi&&v>0?"bgh":"bg"})"><title>${labels[i]}: ${v}</title></rect><text x="${x+w/2}" y="${H-8}" text-anchor="middle" fill="#8E9AC2" font-size="11">${labels[i]}</text>`}).join("");
+ let g="";for(let i=0;i<=4;i++){const yy=T+(H-T-B)*(1-i/4);g+=`<line x1="${L}" x2="${W}" y1="${yy}" y2="${yy}" stroke="#ffffff14"/><text x="${L-6}" y="${yy+4}" text-anchor="end" fill="#45415B" font-size="10">${step*i}</text>`}
+ const bars=vals.map((v,i)=>{const h=(H-T-B)*v/top,x=L+i*bw+bw*.2,w=bw*.6;return `<rect x="${x}" y="${H-B-h}" width="${w}" height="${h}" rx="5" fill="url(#${i===mi&&v>0?"bgh":"bg"})"><title>${labels[i]}: ${v}</title></rect><text x="${x+w/2}" y="${H-8}" text-anchor="middle" fill="#45415B" font-size="11">${labels[i]}</text>`}).join("");
  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto"><defs><linearGradient id="bg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#6366F1"/></linearGradient><linearGradient id="bgh" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FF5FD2"/><stop offset="1" stop-color="#B45CFF"/></linearGradient></defs>${g}${bars}</svg>`}
 const ago=d=>{const s=(Date.now()-new Date(d))/1000;if(!(s>=0))return"";if(s<3600)return Math.max(1,Math.round(s/60))+"m ago";if(s<86400)return Math.round(s/3600)+"h ago";return Math.round(s/86400)+"d ago"};
 async function dash(){
