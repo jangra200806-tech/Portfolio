@@ -4,12 +4,10 @@
 
 // Blog categories from your guide
 const BLOG_CATEGORIES = [
-  "Artificial Intelligence",
   "Web Development",
-  "Digital Marketing",
-  "Social Media",
-  "Personal Branding",
-  "Content Creation"
+  "AI",
+  "Video Editing",
+  "Digital Marketing"
 ];
 
 // Languages
@@ -26,6 +24,68 @@ const AI_MODELS = [
   { id: "mixtral-8x7b-32768", name: "Mixtral 8x7B (Groq) - Balanced" },
   { id: "gemma2-9b-it", name: "Gemma 2 9B (Groq) - Lightweight" }
 ];
+
+// Scoped styles for the AI Blog Agent dashboard.
+(function injectAiStyles(){
+  if(document.getElementById('aiBlogStyles'))return;
+  const st=document.createElement('style');
+  st.id='aiBlogStyles';
+  st.textContent=`
+  .ai-blog{display:grid;gap:16px;padding-bottom:28px}
+  .ai-blog .ai-progress{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+  .ai-blog .ai-progress .bar{flex:1;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+  .ai-blog .ai-progress .bar>div{height:100%;background:var(--grad);border-radius:99px;transition:width .3s}
+  .ai-blog .ai-progress span{font-size:.78rem;color:var(--mut);font-weight:600;white-space:nowrap}
+  .ai-blog .ai-step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(120,90,60,.08)}
+  .ai-blog .ai-step h4{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:1.05rem;color:var(--tx)}
+  .ai-blog .ai-step h4 .num,.ai-blog .ai-progress .num{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:800;background:var(--grad);color:#fff;flex:none}
+  .ai-blog .ai-step label{display:block;margin:12px 0 6px;font-size:.82rem;font-weight:600;color:var(--mut)}
+  .ai-blog .ai-step input[type=text],.ai-blog .ai-step input[type=url],.ai-blog .ai-step input[type=datetime-local],.ai-blog .ai-step select,.ai-blog .ai-step textarea{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:500 .92rem Poppins,sans-serif}
+  .ai-blog .ai-step textarea{min-height:92px;resize:vertical;line-height:1.6}
+  .ai-blog .ai-step input:focus,.ai-blog .ai-step select:focus,.ai-blog .ai-step textarea:focus{outline:none;border-color:var(--t1);box-shadow:0 0 0 3px #D94F8018}
+  .ai-blog .ai-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .ai-blog .ai-card{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px}
+  .ai-blog .ai-card h5{margin:0 0 8px;font-size:.86rem;color:var(--tx)}
+  .ai-blog .ai-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .ai-blog .ai-actions .btn{flex:0 1 auto}
+  .ai-blog .hint{font-size:.74rem;color:var(--mut);font-weight:400;margin-top:4px}
+  .ai-blog .req{color:var(--bad)}
+  .ai-blog .char-count{float:right;font-size:.72rem;color:var(--mut);font-weight:600}
+  .ai-blog .ai-tokens{font-size:.76rem;color:var(--mut);margin-top:8px}
+  .ai-blog .ai-fact{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:start;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .ai-blog .ai-fact:last-child{border-bottom:0}
+  .ai-blog .ai-fact input[type=text]{padding:7px 9px;font-size:.84rem}
+  .ai-blog .ai-fact .btn.del{padding:6px 10px;font-size:.74rem;border-radius:10px}
+  .ai-blog .seo-checklist{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .ai-blog .seo-checklist h5{margin:0 0 12px;font-size:1rem}
+  .ai-blog .checklist{display:grid;gap:6px}
+  .ai-blog .check-item{display:flex;gap:8px;align-items:flex-start;font-size:.82rem;padding:4px 0;border:0;background:none;text-align:left;width:100%;cursor:pointer;font:inherit;color:inherit}
+  .ai-blog .check-item:hover{background:var(--soft);border-radius:8px}
+  .ai-blog .check-icon{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;flex:none;font-weight:800}
+  .ai-blog .check-item.pass .check-icon{background:#D8F5E3;color:#15803D}
+  .ai-blog .check-item.fail .check-icon{background:#FEE2E2;color:#B91C1C}
+  .ai-blog .tag-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .ai-blog .tag-suggestion{padding:4px 10px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--mut);font-size:.72rem;cursor:pointer}
+  .ai-blog .publish-summary{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  .ai-blog .publish-summary p{margin:4px 0;font-size:.86rem}
+  .ai-blog .ai-success,.ai-blog .ai-error{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.86rem}
+  .ai-blog .ai-success{background:#D8F5E3;color:#15803D}
+  .ai-blog .ai-error{background:#FEE2E2;color:#B91C1C}
+  .ai-blog .ai-loading{display:inline-block;width:14px;height:14px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:aiSpin .7s linear infinite;vertical-align:-2px;margin-right:6px}
+  .ai-blog .ai-drop{border:1px dashed var(--line);border-radius:14px;padding:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--bg);transition:border-color .2s,background .2s}
+  .ai-blog .ai-drop.drag{border-color:var(--t1);background:var(--soft)}
+  .ai-blog .ai-progress-line{margin-top:8px}
+  .ai-blog .ai-progress-bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+  .ai-blog .ai-progress-bar>div{height:100%;background:var(--grad);border-radius:99px;transition:width .25s}
+  .ai-blog .ai-preview{margin-top:10px;display:grid;gap:8px}
+  .ai-blog .ai-preview img{max-width:100%;max-height:300px;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+  .ai-blog .ai-placeholder{padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--mut);font-size:.82rem;text-align:center;background:var(--bg)}
+  .ai-blog .ai-error:empty{display:none}
+  @keyframes aiSpin{to{transform:rotate(360deg)}}
+  @media(max-width:640px){.ai-blog .ai-step{padding:16px}.ai-blog .ai-grid{grid-template-columns:1fr}.ai-blog .ai-actions .btn{width:100%}.ai-blog .ai-fact{grid-template-columns:24px 1fr}.ai-blog .ai-fact .btn.del{grid-column:2}.ai-blog .ai-drop{flex-direction:column;align-items:stretch}}
+  `;
+  document.head.appendChild(st);
+})();
 
 // 8-step workflow
 const AI_STEPS = [
@@ -75,6 +135,7 @@ let aiState = {
   // Step 2-3: Outline
   outline: "",
   refinedOutline: "",
+  headings_json: "",
   
   // Step 4: Article
   article: "",
@@ -104,13 +165,17 @@ let aiState = {
   // Step 7: Review
   facts_to_check: [],
   facts_checked: [],
+  facts_checked_ok: false,
   seo_score: 0,
+  slug_unique: null,
+  slug_checked_slug: "",
   read_time: 5,
   category: "Web Development",
   
   // Step 8: Publish
   status: "draft",
   publish_at: "",
+  published_at: "",
   hide_from_google: false,
   canonical_url: "",
   author: "Naina Jangra",
@@ -120,6 +185,7 @@ let aiState = {
 };
 
 async function aiBlog() {
+  window.__sb = sb;
   $("#view").innerHTML = `<div class="ai-blog" id="aiBlog"></div>`;
   renderAiStep();
 }
@@ -203,6 +269,16 @@ function renderStep1_UserInputs(c) {
           </label>
         </div>
         <div>
+          <label>Category <span class="req">*</span>
+            <select id="aiCategoryStep1" required>
+              ${BLOG_CATEGORIES.map(c => `<option value="${c}" ${aiState.category === c ? 'selected' : ''}>${c}</option>`).join("")}
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
           <label>Tone
             <select id="aiTone">
               <option value="friendly" ${aiState.tone === "friendly" ? "selected" : ""}>Friendly & Conversational</option>
@@ -212,9 +288,6 @@ function renderStep1_UserInputs(c) {
             </select>
           </label>
         </div>
-      </div>
-      
-      <div class="row">
         <div>
           <label>Target Audience
             <select id="aiAudience">
@@ -225,6 +298,9 @@ function renderStep1_UserInputs(c) {
             </select>
           </label>
         </div>
+      </div>
+
+      <div class="row">
         <div>
           <label>Word Count Target
             <select id="aiWordCount">
@@ -235,9 +311,6 @@ function renderStep1_UserInputs(c) {
             </select>
           </label>
         </div>
-      </div>
-      
-      <div class="row">
         <div>
           <label>AI Model
             <select id="aiModel">
@@ -246,9 +319,10 @@ function renderStep1_UserInputs(c) {
           </label>
         </div>
       </div>
-      
+
       <div class="ai-actions">
         <button class="btn" onclick="aiValidateStep1()">Generate Outline →</button>
+        <button class="btn sec" onclick="aiCheckMyBlog()">✅ Check My Blog</button>
         <button class="btn sec" onclick="aiLoadExisting()">Load Existing Post</button>
       </div>
     </div>
@@ -287,6 +361,7 @@ async function aiValidateStep1() {
   aiState.experience_notes = experience_notes;
   aiState.target_reader = target_reader;
   aiState.language = $("#aiLanguage").value;
+  aiState.category = $("#aiCategoryStep1").value;
   aiState.tone = $("#aiTone").value;
   aiState.audience = $("#aiAudience").value;
   aiState.wordCount = $("#aiWordCount").value;
@@ -360,13 +435,23 @@ RETURN JSON ONLY with this exact schema:
     aiState.slug = parsed.slug || "";
     aiState.outline = parsed.outline_md || "";
     aiState.refinedOutline = parsed.outline_md || "";
+    aiState.headings_json = "";
     aiState.tags = (parsed.suggested_tags || []).join(", ");
     aiState.faq = JSON.stringify(parsed.suggested_faqs || []);
     aiState.facts_to_check = parsed.facts_to_check || [];
     aiState.facts_checked = parsed.facts_to_check?.map(() => false) || [];
-    
+    aiState.facts_checked_ok = false;
+
+    const h2Count = (aiState.outline.match(/^## /gm) || []).length;
+    const keywordInH2 = new RegExp(`^## .*${aiState.focus_keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}.*$`, 'im').test(aiState.outline);
+    const warnings = [];
+    if (h2Count < 5 || h2Count > 9) warnings.push(`H2 count is ${h2Count}; aim for 5-8 main sections plus the title.`);
+    if (!keywordInH2) warnings.push("Focus keyword is not in any H2 heading.");
+    if (!aiState.title_options || aiState.title_options.length < 3) warnings.push("AI returned fewer than 3 title options.");
+
     renderAiStep();
-    toast("Outline generated! Review and approve.");
+    toast(warnings.length ? "Outline generated. Review warnings: " + warnings[0] : "Outline generated! Review and approve.");
+    if (warnings.length) setTimeout(() => toast(warnings.join(" ")), 1200);
   } catch (e) {
     toast("Error: " + e.message);
   } finally {
@@ -401,8 +486,39 @@ function renderStep4_WriteArticle(c) {
   c.innerHTML = `
     <div class="ai-step">
       <h4><span class="num">4</span>Write Article</h4>
-      <label>Generated Article (HTML)<textarea id="aiArticle" readonly>${esc(aiState.article)}</textarea></label>
+      <label>Generated Article (HTML — editable)<textarea id="aiArticle" oninput="aiState.article=this.value; updateTokenCount()">${esc(aiState.article)}</textarea></label>
       <div class="ai-tokens" id="aiTokens"></div>
+      ${aiArticleWarnings().length ? `<div class="ai-error"><b>Checks to review:</b> ${esc(aiArticleWarnings().join(" "))}</div>` : ""}
+
+      <div class="ai-card" style="margin-top:14px">
+        <h5>Blog Content Images <span class="hint">Upload or link images, then insert between paragraphs. Alt text is required.</span></h5>
+        <div class="ai-drop" id="contentDrop" ondragover="aiDragOver(event)" ondragleave="aiDragLeave(event)" ondrop="aiDropContent(event)">
+          <input type="file" id="aiContentFile" accept="image/jpeg,image/png,image/webp" style="display:none" onchange="aiUploadContentImage(this)">
+          <button type="button" class="btn sec" onclick="document.getElementById('aiContentFile').click()">📤 Upload Content Image</button>
+          <span class="hint">JPG, PNG, WEBP · under 300KB · or drag & drop</span>
+        </div>
+        <div class="ai-grid">
+          <div class="ai-card">
+            <label>Image URL
+              <input type="url" id="aiContentUrl" placeholder="https://..." oninput="aiPreviewContentImage()">
+            </label>
+            <label>Alt Text <span class="req">*</span>
+              <input type="text" id="aiContentAlt" placeholder="Describe the image in 5–15 words">
+            </label>
+            <label>Caption (optional)
+              <input type="text" id="aiContentCaption" placeholder="Short caption">
+            </label>
+            <div class="ai-actions">
+              <button type="button" class="btn sec" onclick="aiInsertContentImageFromUrl()">➕ Insert Image</button>
+            </div>
+          </div>
+          <div class="ai-card">
+            <div class="ai-preview" id="aiContentPreview"></div>
+            <div class="ai-progress-line" id="aiContentProgress"></div>
+          </div>
+        </div>
+      </div>
+
       <div class="ai-actions">
         <button class="btn sec" onclick="aiState.step=3;renderAiStep()">← Back</button>
         <button class="btn" onclick="aiRegenerateArticle()">🔄 Regenerate Article</button>
@@ -411,6 +527,7 @@ function renderStep4_WriteArticle(c) {
     </div>
   `;
   updateTokenCount();
+  aiPreviewContentImage();
 }
 
 async function aiGenerateArticle() {
@@ -450,7 +567,9 @@ Return ONLY the HTML content.`;
     aiState.step = 5;
     renderAiStep();
     updateTokenCount();
-    toast("Article written!");
+    const warnings = aiArticleWarnings();
+    toast(warnings.length ? "Article written with warnings: " + warnings[0] : "Article written!");
+    if (warnings.length) setTimeout(() => toast(warnings.join(" ")), 1200);
   } catch (e) {
     toast("Error: " + e.message);
   } finally {
@@ -465,9 +584,35 @@ async function aiRegenerateArticle() {
 function updateTokenCount() {
   const words = (aiState.article || "").replace(/<[^>]+>/g, "").split(/\s+/).filter(Boolean).length;
   const estTokens = Math.round(words * 1.3);
-  aiState.read_time = Math.max(1, Math.round(words / 200));
+  aiState.read_time = Math.max(1, Math.ceil(words / 200));
   const el = $("#aiTokens");
   if (el) el.innerHTML = `~${words} words • ~${estTokens} tokens • ${aiState.read_time} min read`;
+}
+
+function aiArticleWarnings() {
+  const html = aiState.article || "";
+  const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  const words = text.split(/\s+/).filter(Boolean).length;
+  const h2 = (html.match(/<h2[\s>]/gi) || []).length;
+  const h3 = (html.match(/<h3[\s>]/gi) || []).length;
+  const hasH1 = /<h1[\s>]/i.test(html);
+  const hasH4 = /<h[4-6][\s>]/i.test(html);
+  const kw = (aiState.focus_keyword || "").toLowerCase();
+  const intro = text.slice(0, 320).toLowerCase();
+  const keywordIntro = kw && intro.includes(kw);
+  const keywordH2 = kw && new RegExp(`<h2[^>]*>[\\s\\S]*?${kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[\\s\\S]*?<\\/h2>`, 'i').test(html);
+  const exp = (aiState.experience_notes || "").split("\n").map(l => l.trim().replace(/^[-•]\s*/, "")).filter(Boolean);
+  const expHits = exp.filter(e => text.toLowerCase().includes(e.toLowerCase().slice(0, 30))).length;
+  const warnings = [];
+  if (words < 800 || words > 1500) warnings.push(`Article is ${words} words; target 800-1500.`);
+  if (hasH1) warnings.push("Content contains an H1; only the title should be H1.");
+  if (hasH4) warnings.push("Content contains H4+; use H2 then H3 only.");
+  if (h2 < 5 || h2 > 8) warnings.push(`Article has ${h2} H2 headings; target 5-8.`);
+  if (!keywordIntro) warnings.push("Focus keyword is not in the first 2-3 lines.");
+  if (!keywordH2) warnings.push("Focus keyword is not in an H2 heading.");
+  if (expHits < 2) warnings.push(`Experience notes appear ${expHits} time(s); include at least 2.`);
+  if (h3 === 0) warnings.push("No H3 sub-headings found; add them where needed.");
+  return warnings;
 }
 
 // ============================================================
@@ -481,7 +626,7 @@ function renderStep5_SEOFields(c) {
       <h4><span class="num">5</span>SEO Fields <span class="hint">AI-generated, fully editable. Each has Regenerate button.</span></h4>
       
       <label>Title (H1) <span class="char-count" id="titleCount">${esc(title).length}</span>/65
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <div id="aiTitleOptions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
           ${aiState.title_options.map((opt, i) => `
             <label style="flex:1;min-width:200px;cursor:pointer;border:1px solid ${i === aiState.selected_title_index ? 'var(--t1)' : 'var(--line)'};border-radius:8px;padding:8px;background:${i === aiState.selected_title_index ? 'var(--soft)' : 'var(--bg)'};">
               <input type="radio" name="titleOpt" ${i === aiState.selected_title_index ? 'checked' : ''} onchange="aiState.selected_title_index=${i}; renderAiStep()"> ${esc(opt)} <span class="char-count">(${opt.length}/65)</span>
@@ -748,16 +893,28 @@ function renderStep6_MediaLinks(c) {
     <div class="ai-step">
       <h4><span class="num">6</span>Media & Links</h4>
       
-      <fieldset style="border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px">
+      <fieldset class="ai-card" style="margin-bottom:16px">
         <legend>Cover Image</legend>
-        <label>Upload Image
-          <input type="file" id="aiCoverFile" accept="image/*" onchange="handleCoverUpload(this)">
-        </label>
+        <div class="ai-drop" id="coverDrop" ondragover="aiDragOver(event)" ondragleave="aiDragLeave(event)" ondrop="aiDropCover(event)">
+          <input type="file" id="aiCoverFile" accept="image/jpeg,image/png,image/webp" style="display:none" onchange="handleCoverUpload(this)">
+          <button type="button" class="btn sec" onclick="document.getElementById('aiCoverFile').click()">📤 Upload from Computer</button>
+          <span class="hint">JPG, PNG, WEBP · 1200×630 · under 300KB · or drag & drop</span>
+        </div>
+        <div class="ai-actions">
+          <button type="button" class="btn sec" onclick="aiValidateCoverUrl()">🔗 Validate URL</button>
+          <button type="button" class="btn sec" onclick="document.getElementById('aiCoverFile').click()">🔄 Replace</button>
+          <button type="button" class="btn sec" onclick="aiRemoveCover()">🗑 Remove Cover</button>
+        </div>
         <label>Or Paste Image URL
-          <input type="text" id="aiCoverUrl" value="${esc(aiState.cover_url)}" placeholder="https://..." oninput="previewCoverImage()">
+          <input type="url" id="aiCoverUrl" value="${esc(aiState.cover_url)}" placeholder="https://..." oninput="previewCoverImage()">
         </label>
-        <div class="hint">Upload recommended (1200x630, <300KB). WhatsApp/LinkedIn preview works better with uploaded images.</div>
-        <div id="coverPreview" style="margin-top:12px;max-height:300px"></div>
+        <label>Cover Alt Text <span class="req">*</span> <span class="hint">5–15 words, descriptive, no keyword stuffing</span>
+          <input type="text" id="aiCoverAlt6" value="${esc(aiState.cover_alt)}" placeholder="Laptop showing portfolio website code on screen" oninput="aiState.cover_alt=this.value">
+        </label>
+        <div class="ai-progress-line" id="coverProgress"></div>
+        <div class="ai-error" id="coverError" style="display:none"></div>
+        <div id="coverPreview" class="ai-preview"></div>
+        <div class="hint">Upload recommended. WhatsApp/LinkedIn preview works better with uploaded images. External links are not downloaded or stored.</div>
       </fieldset>
       
       <fieldset style="border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px">
@@ -826,6 +983,18 @@ async function aiRegenerateInternalLinks() {
 
 async function aiSaveStep6AndContinue() {
   aiState.cover_url = $("#aiCoverUrl").value.trim();
+  aiState.cover_alt = $("#aiCoverAlt6").value.trim();
+  if (aiState.cover_url && !/^https:\/\//i.test(aiState.cover_url)) {
+    toast("Cover image link https:// se shuru hona chahiye");
+    return;
+  }
+  if (aiState.cover_url) {
+    const altWords = aiState.cover_alt.split(/\s+/).filter(Boolean).length;
+    if (altWords < 5 || altWords > 15) {
+      toast("Cover Alt Text 5–15 words ka hona chahiye");
+      return;
+    }
+  }
   aiState.og_image = $("#aiOGImage").value.trim() || aiState.cover_url;
   aiState.og_title = $("#aiOGTitle").value.trim();
   aiState.og_description = $("#aiOGDesc").value.trim();
@@ -837,57 +1006,289 @@ async function aiSaveStep6AndContinue() {
   renderAiStep();
 }
 
-function handleCoverUpload(input) {
-  const file = input.files[0];
+function aiDragOver(e) { e.preventDefault(); e.currentTarget.classList.add('drag'); }
+function aiDragLeave(e) { e.currentTarget.classList.remove('drag'); }
+function aiDropCover(e) {
+  e.preventDefault(); e.currentTarget.classList.remove('drag');
+  const file = e.dataTransfer.files && e.dataTransfer.files[0];
+  if (file) handleCoverUpload({ files: [file], value: '' });
+}
+function aiDropContent(e) {
+  e.preventDefault(); e.currentTarget.classList.remove('drag');
+  const file = e.dataTransfer.files && e.dataTransfer.files[0];
+  if (file) aiUploadContentImage({ files: [file], value: '' });
+}
+
+function aiProgress(id, pct, text) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.innerHTML = `<div class="ai-progress-bar"><div style="width:${pct}%"></div></div><span class="hint">${esc(text || '')}</span>`;
+}
+
+function aiCoverError(msg) {
+  const el = document.getElementById('coverError');
+  if (!el) return;
+  el.style.display = msg ? 'block' : 'none';
+  el.textContent = msg || '';
+}
+
+async function handleCoverUpload(input) {
+  const file = input.files && input.files[0];
   if (!file) return;
-  
-  // Client-side compression (will implement in Part 5)
-  compressImage(file, 1200, 630, 0.8).then(compressed => {
-    uploadToStorage(compressed, "blog").then(url => {
-      aiState.cover_url = url;
-      $("#aiCoverUrl").value = url;
-      previewCoverImage();
-      toast("Cover image uploaded!");
-    });
-  });
+  if (!/^image\/(jpeg|png|webp)$/i.test(file.type)) {
+    aiCoverError('Sirf JPG, PNG ya WEBP allowed hain');
+    input.value = '';
+    return;
+  }
+  aiCoverError('');
+  aiProgress('coverProgress', 20, 'Compressing…');
+  try {
+    const compressed = await compressImage(file, 1200, 630, 0.8);
+    aiProgress('coverProgress', 65, 'Uploading…');
+    const url = await uploadToStorage(compressed, 'blog');
+    aiState.cover_url = url;
+    const el = document.getElementById('aiCoverUrl');
+    if (el) el.value = url;
+    aiProgress('coverProgress', 100, 'Uploaded');
+    previewCoverImage();
+    toast('Cover image uploaded!');
+    setTimeout(() => aiProgress('coverProgress', 0, ''), 1200);
+  } catch (err) {
+    aiCoverError(err && err.message ? err.message : String(err));
+    aiProgress('coverProgress', 0, '');
+    toast('Image upload failed: ' + (err && err.message ? err.message : err));
+  }
+}
+
+async function aiValidateCoverUrl() {
+  const url = (document.getElementById('aiCoverUrl') || {}).value || '';
+  if (!url.trim()) { aiCoverError('Pehle image URL paste karo'); return; }
+  aiCoverError('');
+  aiProgress('coverProgress', 30, 'Validating URL…');
+  try {
+    await validateImageUrl(url.trim());
+    aiState.cover_url = url.trim();
+    aiProgress('coverProgress', 100, 'Valid image URL');
+    previewCoverImage();
+    toast('Image URL valid hai');
+    setTimeout(() => aiProgress('coverProgress', 0, ''), 1200);
+  } catch (err) {
+    aiCoverError(err && err.message ? err.message : String(err));
+    aiProgress('coverProgress', 0, '');
+  }
+}
+
+function aiRemoveCover() {
+  aiState.cover_url = '';
+  const url = document.getElementById('aiCoverUrl');
+  if (url) url.value = '';
+  const file = document.getElementById('aiCoverFile');
+  if (file) file.value = '';
+  aiCoverError('');
+  previewCoverImage();
+  toast('Cover removed');
 }
 
 function previewCoverImage() {
-  const url = $("#aiCoverUrl").value.trim();
-  const preview = $("#coverPreview");
-  if (preview) {
-    preview.innerHTML = url ? `<img src="${esc(url)}" alt="Cover preview" style="max-width:100%;border-radius:8px;border:1px solid var(--line)">` : "";
+  const url = document.getElementById('aiCoverUrl') ? document.getElementById('aiCoverUrl').value.trim() : aiState.cover_url;
+  if (!url) { aiState.cover_url = ''; }
+  const preview = document.getElementById('coverPreview');
+  if (!preview) return;
+  preview.innerHTML = url
+    ? `<img src="${esc(url)}" alt="Cover preview" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=\'hint\'>Image could not be loaded. Check the URL.</div>')">`
+    : `<div class="ai-placeholder">No cover image selected</div>`;
+}
+
+function aiPreviewContentImage() {
+  const url = (document.getElementById('aiContentUrl') || {}).value || '';
+  const preview = document.getElementById('aiContentPreview');
+  if (!preview) return;
+  preview.innerHTML = url
+    ? `<img src="${esc(url)}" alt="Content image preview" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=\'hint\'>Image could not be loaded. Check the URL.</div>')">`
+    : `<div class="ai-placeholder">No content image selected</div>`;
+}
+
+async function aiUploadContentImage(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const alt = (document.getElementById('aiContentAlt') || {}).value || '';
+  const caption = (document.getElementById('aiContentCaption') || {}).value || '';
+  if (!alt.trim()) { toast('Content image ke liye Alt Text required hai'); input.value = ''; return; }
+  if (!/^image\/(jpeg|png|webp)$/i.test(file.type)) { toast('Sirf JPG, PNG ya WEBP allowed hain'); input.value = ''; return; }
+  aiProgress('aiContentProgress', 20, 'Compressing…');
+  try {
+    const compressed = await compressImage(file, 1200, 630, 0.8);
+    aiProgress('aiContentProgress', 65, 'Uploading…');
+    const url = await uploadToStorage(compressed, 'blog');
+    aiProgress('aiContentProgress', 100, 'Uploaded');
+    aiInsertContentImage(url, alt.trim(), caption.trim());
+    toast('Content image inserted');
+    setTimeout(() => aiProgress('aiContentProgress', 0, ''), 1200);
+  } catch (err) {
+    aiProgress('aiContentProgress', 0, '');
+    toast('Content image upload failed: ' + (err && err.message ? err.message : err));
   }
+}
+
+async function aiInsertContentImageFromUrl() {
+  const url = (document.getElementById('aiContentUrl') || {}).value || '';
+  const alt = (document.getElementById('aiContentAlt') || {}).value || '';
+  const caption = (document.getElementById('aiContentCaption') || {}).value || '';
+  if (!/^https:\/\//i.test(url.trim())) { toast('Image URL https:// se shuru hona chahiye'); return; }
+  if (!alt.trim()) { toast('Alt Text required hai'); return; }
+  aiProgress('aiContentProgress', 30, 'Validating URL…');
+  try {
+    await validateImageUrl(url.trim());
+    aiProgress('aiContentProgress', 100, 'Valid image URL');
+    aiInsertContentImage(url.trim(), alt.trim(), caption.trim());
+    toast('Content image inserted');
+    setTimeout(() => aiProgress('aiContentProgress', 0, ''), 1200);
+  } catch (err) {
+    aiProgress('aiContentProgress', 0, '');
+    toast(err && err.message ? err.message : String(err));
+  }
+}
+
+function aiInsertContentImage(url, alt, caption) {
+  const ta = document.getElementById('aiArticle');
+  const snippet = `<figure class="content-figure"><img src="${esc(url)}" alt="${esc(alt)}" loading="lazy">${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>`;
+  if (!ta) { aiState.article = (aiState.article || '') + snippet; renderAiStep(); return; }
+  const start = typeof ta.selectionStart === 'number' ? ta.selectionStart : ta.value.length;
+  const end = typeof ta.selectionEnd === 'number' ? ta.selectionEnd : ta.value.length;
+  ta.value = ta.value.slice(0, start) + snippet + ta.value.slice(end);
+  aiState.article = ta.value;
+  updateTokenCount();
+  ta.focus();
+  ta.selectionStart = ta.selectionEnd = start + snippet.length;
 }
 
 // ============================================================
 // STEP 7: Review & Checklist (SEO Score + Publish Checklist)
 // ============================================================
+function renderFactsChecklist() {
+  if (!aiState.facts_to_check || !aiState.facts_to_check.length) {
+    return '<div class="hint">No facts extracted yet. Add any number, date, name, price or measurement that must be verified.</div>';
+  }
+  return aiState.facts_to_check.map((fact, i) => `
+    <div class="ai-fact">
+      <input type="checkbox" ${aiState.facts_checked[i] ? 'checked' : ''} onchange="aiToggleFact(${i}, this.checked)">
+      <input type="text" value="${esc(fact)}" oninput="aiUpdateFact(${i}, this.value); this.closest('.ai-fact').querySelector('input[type=checkbox]').checked=false" placeholder="Fact to verify">
+      <button type="button" class="btn del" onclick="aiRemoveFact(${i})">Remove</button>
+    </div>
+  `).join("");
+}
+
+function aiToggleFact(i, checked) {
+  aiState.facts_checked[i] = checked;
+  aiState.facts_checked_ok = false;
+  renderAiStep();
+}
+
+function aiUpdateFact(i, value) {
+  aiState.facts_to_check[i] = value;
+  aiState.facts_checked[i] = false;
+  aiState.facts_checked_ok = false;
+  if (window.updatePublishLock) window.updatePublishLock();
+}
+
+function aiRemoveFact(i) {
+  aiState.facts_to_check.splice(i, 1);
+  aiState.facts_checked.splice(i, 1);
+  aiState.facts_checked_ok = false;
+  renderAiStep();
+}
+
+function aiAddFact() {
+  aiState.facts_to_check.push("");
+  aiState.facts_checked.push(false);
+  aiState.facts_checked_ok = false;
+  renderAiStep();
+  setTimeout(() => {
+    const inputs = document.querySelectorAll('#aiFactsList input[type=text]');
+    if (inputs.length) inputs[inputs.length - 1].focus();
+  }, 0);
+}
+
+async function aiCheckSlugUnique() {
+  const slug = (aiState.slug || "").trim();
+  if (!slug) {
+    aiState.slug_unique = false;
+    return;
+  }
+  try {
+    const { data } = await sb.from("blog_posts").select("id").eq("slug", slug).maybeSingle();
+    const unique = !data || data.id === aiState.editingId;
+    if (unique !== aiState.slug_unique) {
+      aiState.slug_unique = unique;
+      renderAiStep();
+    }
+  } catch (e) {
+    aiState.slug_unique = null;
+  }
+}
+
+function aiGotoField(target) {
+  const stepMap = {
+    aiTitleOptions: 5,
+    aiSlug: 5,
+    aiMetaTitle: 5,
+    aiMetaDesc: 5,
+    aiFAQ: 5,
+    aiArticle: 4,
+    aiCoverUrl: 6,
+    aiCoverAlt6: 6,
+    aiContentAlt: 4,
+    internalLinksList: 6,
+    aiExperienceNotes: 1,
+    aiFactsList: 7,
+    factsCheckedBox: 7,
+    readOnceBox: 7,
+    imagesOwnBox: 7,
+    aiStatus: 7
+  };
+  aiState.step = stepMap[target] || 7;
+  renderAiStep();
+  setTimeout(() => {
+    const el = document.getElementById(target);
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (typeof el.focus === "function") el.focus();
+  }, 60);
+}
+
 function renderStep7_ReviewChecklist(c) {
   calcSeoScore();
   
   const checks = [
-    { id: "kw_title", label: "Focus keyword in title", check: () => (aiState.title_options[aiState.selected_title_index] || aiState.topic).toLowerCase().includes(aiState.focus_keyword.toLowerCase()) },
-    { id: "kw_slug", label: "Focus keyword in slug", check: () => aiState.slug.toLowerCase().includes(aiState.focus_keyword.toLowerCase().replace(/\s+/g, '-')) },
-    { id: "kw_first", label: "Focus keyword in first 2-3 lines", check: () => (aiState.article || "").slice(0, 300).toLowerCase().includes(aiState.focus_keyword.toLowerCase()) },
-    { id: "kw_h2", label: "Focus keyword in ONE H2", check: () => (aiState.article || "").match(/<h2[^>]*>.*?${aiState.focus_keyword}.*?<\/h2>/i) },
-    { id: "kw_meta", label: "Focus keyword in meta description", check: () => aiState.meta_description.toLowerCase().includes(aiState.focus_keyword.toLowerCase()) },
-    { id: "meta_title_len", label: "Meta title ≤60 chars", check: () => aiState.meta_title.length <= 60 && aiState.meta_title.length > 0 },
-    { id: "meta_desc_len", label: "Meta description 140-160 chars", check: () => aiState.meta_description.length >= 140 && aiState.meta_description.length <= 160 },
-    { id: "slug_format", label: "Slug: 3-6 words, lowercase, hyphens only", check: () => /^[a-z0-9-]+$/.test(aiState.slug) && aiState.slug.split('-').length >= 3 && aiState.slug.split('-').length <= 6 },
-    { id: "word_count", label: "Article 800-1500 words", check: () => { const wc = (aiState.article || "").replace(/<[^>]+>/g, "").split(/\s+/).filter(Boolean).length; return wc >= 800 && wc <= 1500; } },
-    { id: "h1_only", label: "Only ONE H1 (title), rest H2/H3", check: () => !(aiState.article || "").includes("<h1") },
-    { id: "heading_order", label: "Headings H2→H3 order (no H4+)", check: () => !(aiState.article || "").match(/<h[4-6]/i) },
-    { id: "cover_img", label: "Cover image added", check: () => aiState.cover_url.length > 0 },
-    { id: "alt_texts", label: "All images have alt text", check: () => { const imgs = (aiState.article || "").match(/<img[^>]+>/g) || []; return imgs.every(img => img.includes('alt=')); } },
-    { id: "internal_links", label: "2-3 internal links added", check: () => (aiState.internal_links || []).filter(l => l.slug).length >= 2 },
-    { id: "faq_count", label: "3-5 FAQs added", check: () => { try { return (JSON.parse(aiState.faq || "[]").length >= 3); } catch { return false; } } },
-    { id: "experience", label: "Experience notes in content (2+ times)", check: () => { const exp = aiState.experience_notes.split("\n").map(l => l.trim().replace(/^[-•]\s*/, "")).filter(Boolean); return exp.some(e => (aiState.article || "").toLowerCase().includes(e.toLowerCase().slice(0, 30))); } },
-    { id: "facts_ticked", label: "All facts_to_check items ticked", check: () => aiState.facts_to_check.length === 0 || aiState.facts_checked.filter(Boolean).length === aiState.facts_to_check.length },
-    { id: "facts_checked_box", label: '"Facts Checked" checkbox ticked', check: () => aiState.facts_checked_box === true },
-    { id: "read_once", label: "Manual: I read the full blog once", check: () => aiState.read_once === true },
-    { id: "images_own", label: "Manual: Images are mine or from free sites", check: () => aiState.images_own === true },
+    { id: "kw_title", label: "Focus keyword in title", target: "aiTitleOptions", check: () => (aiState.title_options[aiState.selected_title_index] || aiState.topic).toLowerCase().includes(aiState.focus_keyword.toLowerCase()) },
+    { id: "kw_slug", label: "Focus keyword in slug", target: "aiSlug", check: () => aiState.slug.toLowerCase().includes(aiState.focus_keyword.toLowerCase().replace(/\s+/g, '-')) },
+    { id: "kw_first", label: "Focus keyword in first 2-3 lines", target: "aiArticle", check: () => (aiState.article || "").slice(0, 300).toLowerCase().includes(aiState.focus_keyword.toLowerCase()) },
+    { id: "kw_h2", label: "Focus keyword in ONE H2", target: "aiArticle", check: () => (aiState.article || "").match(/<h2[^>]*>.*?${aiState.focus_keyword}.*?<\/h2>/i) },
+    { id: "kw_meta", label: "Focus keyword in meta description", target: "aiMetaDesc", check: () => aiState.meta_description.toLowerCase().includes(aiState.focus_keyword.toLowerCase()) },
+    { id: "meta_title_len", label: "Meta title ≤60 chars", target: "aiMetaTitle", check: () => aiState.meta_title.length <= 60 && aiState.meta_title.length > 0 },
+    { id: "meta_desc_len", label: "Meta description 140-160 chars", target: "aiMetaDesc", check: () => aiState.meta_description.length >= 140 && aiState.meta_description.length <= 160 },
+    { id: "slug_format", label: "Slug: 3-6 words, lowercase, hyphens only", target: "aiSlug", check: () => /^[a-z0-9-]+$/.test(aiState.slug) && aiState.slug.split('-').length >= 3 && aiState.slug.split('-').length <= 6 },
+    { id: "slug_unique", label: "Slug is unique", target: "aiSlug", check: () => aiState.slug_unique === true },
+    { id: "word_count", label: "Article 800-1500 words", target: "aiArticle", check: () => { const wc = (aiState.article || "").replace(/<[^>]+>/g, "").split(/\s+/).filter(Boolean).length; return wc >= 800 && wc <= 1500; } },
+    { id: "h1_only", label: "Only ONE H1 (title), rest H2/H3", target: "aiArticle", check: () => !(aiState.article || "").includes("<h1") },
+    { id: "heading_order", label: "Headings H2→H3 order (no H4+)", target: "aiArticle", check: () => !(aiState.article || "").match(/<h[4-6]/i) },
+    { id: "cover_img", label: "Cover image added", target: "aiCoverUrl", check: () => aiState.cover_url.length > 0 },
+    { id: "cover_alt", label: "Cover Alt Text 5-15 words", target: "aiCoverAlt6", check: () => { const n = (aiState.cover_alt || "").split(/\s+/).filter(Boolean).length; return n >= 5 && n <= 15; } },
+    { id: "alt_texts", label: "All images have alt text", target: "aiArticle", check: () => { const imgs = (aiState.article || "").match(/<img[^>]+>/g) || []; return imgs.every(img => /alt=["'][^"']{5,}["']/i.test(img)); } },
+    { id: "internal_links", label: "2-3 valid internal links", target: "internalLinksList", check: () => (aiState.internal_links || []).filter(l => l.slug).length >= 2 && (aiState.internal_links || []).filter(l => l.slug).length <= 3 },
+    { id: "faq_count", label: "3-5 FAQs added", target: "aiFAQ", check: () => { try { return (JSON.parse(aiState.faq || "[]").length >= 3); } catch { return false; } } },
+    { id: "experience", label: "Experience notes in content (2+ places)", target: "aiExperienceNotes", check: () => { const exp = aiState.experience_notes.split("\n").map(l => l.trim().replace(/^[-•]\s*/, "")).filter(Boolean); const text = (aiState.article || "").toLowerCase(); return exp.filter(e => text.includes(e.toLowerCase().slice(0, 30))).length >= 2; } },
+    { id: "facts_ticked", label: "All facts_to_check items ticked", target: "aiFactsList", check: () => aiState.facts_to_check.length === 0 || aiState.facts_checked.filter(Boolean).length === aiState.facts_to_check.length },
+    { id: "facts_checked_ok", label: '"Facts Checked" checkbox ticked', target: "factsCheckedBox", check: () => aiState.facts_checked_ok === true },
+    { id: "read_once", label: "Manual: I read the full blog once", target: "readOnceBox", check: () => aiState.read_once === true },
+    { id: "images_own", label: "Manual: Images are mine or from free sites", target: "imagesOwnBox", check: () => aiState.images_own === true },
   ];
+
+  if (aiState.slug_checked_slug !== aiState.slug || aiState.slug_unique === null) {
+    aiState.slug_checked_slug = aiState.slug;
+    aiState.slug_unique = null;
+    setTimeout(aiCheckSlugUnique, 0);
+  }
   
   const passed = checks.filter(c => c.check()).length;
   const total = checks.length;
@@ -898,18 +1299,27 @@ function renderStep7_ReviewChecklist(c) {
       <h4><span class="num">7</span>Review & Checklist</h4>
       
       <div class="seo-checklist">
-        <h5>SEO Score: <span id="aiSeoScore" style="color:${aiState.seo_score >= 80 ? 'var(--ok)' : aiState.seo_score >= 50 ? 'var(--p2)' : 'var(--p1)'}">${aiState.seo_score}</span>/100 (${passed}/${total})</h5>
+        <h5>SEO Score: <span id="aiSeoScore" style="color:${aiState.seo_score >= 80 ? 'var(--ok)' : aiState.seo_score >= 50 ? 'var(--p2)' : 'var(--p1)'}">${aiState.seo_score}%</span> (${passed}/${total})</h5>
         <div class="checklist" id="aiChecklist">
           ${checks.map(chk => {
             const pass = chk.check();
-            return `<div class="check-item ${pass ? 'pass' : 'fail'}">
-              <span class="check-icon">${pass ? '✓' : '✗'}</span>
+            return `<button type="button" class="check-item ${pass ? 'pass' : 'fail'}" onclick="aiGotoField('${chk.target || ''}')" title="${pass ? 'Completed' : 'Click to fix'}">
+              <span class="check-icon">${pass ? '✓' : '!'}</span>
               <span>${chk.label}</span>
-            </div>`;
+            </button>`;
           }).join("")}
         </div>
       </div>
-      
+
+      <div class="ai-card" style="margin-top:14px">
+        <h5>Facts to Check <span class="hint">Every number, date, name, measurement and factual claim. Tick each item only after checking it.</span></h5>
+        <div id="aiFactsList">${renderFactsChecklist()}</div>
+        <div class="ai-actions">
+          <button type="button" class="btn sec" onclick="aiAddFact()">+ Add fact</button>
+          <button type="button" class="btn sec" onclick="aiCheckMyBlog()">✅ Check My Blog</button>
+        </div>
+      </div>
+
       <fieldset style="border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px">
         <legend>Publish Controls</legend>
         
@@ -919,7 +1329,7 @@ function renderStep7_ReviewChecklist(c) {
         </div>
         
         <label class="cb">
-          <input type="checkbox" id="factsCheckedBox" ${aiState.facts_checked_box ? "checked" : ""} onchange="aiState.facts_checked_box=this.checked; updatePublishLock()">
+          <input type="checkbox" id="factsCheckedBox" ${aiState.facts_checked_ok ? "checked" : ""} onchange="aiState.facts_checked_ok=this.checked; updatePublishLock()">
           <span>✅ I have verified ALL facts (Facts Checked)</span>
         </label>
         
@@ -945,8 +1355,11 @@ function renderStep7_ReviewChecklist(c) {
       <div class="ai-actions">
         <button class="btn sec" onclick="aiState.step=6;renderAiStep()">← Back</button>
         <button class="btn" onclick="aiSaveDraft()">Save as Draft</button>
+        <button class="btn sec" onclick="aiPreviewBlog()">👁 Preview Blog</button>
         <button class="btn" id="publishBtn" style="background:var(--t2)" onclick="aiPublish()">Publish Now</button>
         <button class="btn" id="scheduleBtn" onclick="aiSchedule()">Schedule</button>
+        <button class="btn sec" onclick="aiUnpublish()">Unpublish</button>
+        <button class="btn sec" onclick="aiLoadExisting()">Edit Existing</button>
       </div>
       <div id="aiResult"></div>
     </div>
@@ -956,7 +1369,7 @@ function renderStep7_ReviewChecklist(c) {
   window.updatePublishLock = () => {
     const allAutoChecks = checks.slice(0, -2).every(c => c.check());
     const allManualChecks = checks.slice(-2).every(c => c.check());
-    const factsCheck = aiState.facts_checked_box;
+    const factsCheck = aiState.facts_checked_ok;
     const canPublish = allAutoChecks && allManualChecks && factsCheck;
     
     const pubBtn = $("#publishBtn");
@@ -980,15 +1393,19 @@ function renderStep8_Publish(c) {
         <p><strong>Title:</strong> ${esc(aiState.title_options[aiState.selected_title_index] || aiState.topic)}</p>
         <p><strong>Category:</strong> ${esc(aiState.category)}</p>
         <p><strong>Status:</strong> ${esc(aiState.status)}</p>
-        <p><strong>SEO Score:</strong> ${aiState.seo_score}/100</p>
+        <p><strong>SEO Score:</strong> ${aiState.seo_score}%</p>
         <p><strong>Focus Keyword:</strong> ${esc(aiState.focus_keyword)}</p>
         <p><strong>Slug:</strong> ${esc(aiState.slug)} ${aiState.editingId ? '<span class="badge" style="background:var(--p2);color:#000">LOCKED</span>' : ''}</p>
       </div>
+      <label>Schedule Date <input type="datetime-local" id="aiPublishAt" value="${esc(aiState.publish_at || "")}"></label>
       <div class="ai-actions">
         <button class="btn sec" onclick="aiState.step=7;renderAiStep()">← Back</button>
         <button class="btn" onclick="aiSaveDraft()">Save as Draft</button>
+        <button class="btn sec" onclick="aiPreviewBlog()">👁 Preview Blog</button>
         <button class="btn" style="background:var(--t2)" onclick="aiPublish()">Publish Now</button>
         <button class="btn" onclick="aiSchedule()">Schedule for Later</button>
+        <button class="btn sec" onclick="aiUnpublish()">Unpublish</button>
+        <button class="btn sec" onclick="aiLoadExisting()">Edit Existing</button>
       </div>
       <div id="aiResult"></div>
     </div>
@@ -999,19 +1416,55 @@ function renderStep8_Publish(c) {
 // SAVE / PUBLISH / SCHEDULE
 // ============================================================
 async function aiSaveDraft() {
+  aiState.status = "draft";
+  aiState.publish_at = "";
+  await aiSavePost(false);
+}
+
+function aiPreviewBlog() {
+  const title = aiState.title_options[aiState.selected_title_index] || aiState.topic || "Blog preview";
+  const cover = aiState.cover_url
+    ? `<img src="${esc(aiState.cover_url)}" alt="${esc(aiState.cover_alt || title)}" style="width:100%;max-height:420px;object-fit:cover;border-radius:16px;margin-bottom:24px">`
+    : "";
+  const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
+  <style>body{font-family:system-ui,sans-serif;max-width:820px;margin:40px auto;padding:0 18px;line-height:1.7;color:#201d25}h1{font-size:2rem;line-height:1.2}.meta{color:#666;font-size:.9rem;margin-bottom:20px}.content img{max-width:100%;height:auto;border-radius:12px}.content h2{margin-top:28px}.content h3{margin-top:20px}@media(max-width:640px){body{margin:24px auto}}</style></head>
+  <body><h1>${esc(title)}</h1><div class="meta">${esc(aiState.author || "Naina Jangra")} · ${aiState.read_time || 5} min read · Preview only</div>${cover}<div class="content">${aiState.article || "<p>No content yet.</p>"}</div></body></html>`;
+  const blob = new Blob([html], { type: "text/html" });
+  const url = URL.createObjectURL(blob);
+  window.open(url, "_blank", "noopener");
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+async function aiUnpublish() {
+  if (!aiState.editingId) { toast("Pehle blog save karo, phir unpublish karo"); return; }
+  if (!confirm("Unpublish this blog? It will become a private draft.")) return;
+  aiState.status = "draft";
+  aiState.publish_at = "";
   await aiSavePost(false);
 }
 
 async function aiPublish() {
+  if (!aiCanPublish()) { toast("Pehle saare facts tick karo aur Facts Checked box tick karo"); return; }
   aiState.status = "published";
   await aiSavePost(true);
 }
 
 async function aiSchedule() {
-  aiState.status = "scheduled";
-  aiState.publish_at = $("#aiPublishAt").value;
+  if (!aiCanPublish()) { toast("Pehle saare facts tick karo aur Facts Checked box tick karo"); return; }
+  const el = $("#aiPublishAt");
+  aiState.publish_at = el ? el.value : aiState.publish_at;
   if (!aiState.publish_at) { toast("Please select schedule date/time"); return; }
+  aiState.status = "scheduled";
   await aiSavePost(false);
+}
+
+function aiCanPublish() {
+  const factsTicked = !aiState.facts_to_check.length || aiState.facts_checked.filter(Boolean).length === aiState.facts_to_check.length;
+  const imgs = (aiState.article || "").match(/<img[^>]+>/g) || [];
+  const altOk = imgs.every(img => /alt=["'][^"']{5,}["']/i.test(img));
+  const coverAltWords = (aiState.cover_alt || "").split(/\s+/).filter(Boolean).length;
+  const coverAltOk = !aiState.cover_url || (coverAltWords >= 5 && coverAltWords <= 15);
+  return aiState.facts_checked_ok === true && factsTicked && aiState.read_once === true && aiState.images_own === true && altOk && coverAltOk;
 }
 
 async function aiSavePost(published) {
@@ -1020,6 +1473,10 @@ async function aiSavePost(published) {
   const finalSlug = $("#aiSlugFinal").value.trim() || aiState.slug;
   
   if (!finalTitle || !aiState.article) { toast("Title and content required"); return; }
+  if (aiState.cover_url) {
+    const altWords = (aiState.cover_alt || "").split(/\s+/).filter(Boolean).length;
+    if (altWords < 5 || altWords > 15) { toast("Cover Alt Text 5–15 words required"); return; }
+  }
   
   // Check slug uniqueness (unless editing same post)
   if (!aiState.editingId) {
@@ -1027,7 +1484,9 @@ async function aiSavePost(published) {
     if (data) { toast("Slug already exists. Please change it."); return; }
   }
   
-  // Prepare full post object with ALL 25 fields
+  // Prepare full post object with all guide fields.
+  // Canonical names are written first; legacy names are kept in sync for
+  // existing SSR code and for databases where the trigger is not present.
   const o = {
     title: finalTitle,
     focus_keyword: aiState.focus_keyword,
@@ -1039,28 +1498,29 @@ async function aiSavePost(published) {
     tags: aiState.tags,
     excerpt: aiState.excerpt,
     content: aiState.article,
+    cover_image_url: aiState.cover_url,
+    cover_image_alt: aiState.cover_alt,
     cover_url: aiState.cover_url,
     cover_alt: aiState.cover_alt,
+    headings: aiState.headings_json || aiHeadingsJson(),
+    faqs: aiState.faq,
+    faq: aiState.faq,
+    internal_links: JSON.stringify(aiState.internal_links || []),
+    facts_to_check: JSON.stringify(aiState.facts_to_check || []),
+    facts_checked: JSON.stringify(aiState.facts_checked || []),
+    facts_checked_ok: aiState.facts_checked_ok === true,
+    reading_time: aiState.read_time,
     read_time: aiState.read_time,
     meta_title: aiState.meta_title || finalTitle,
     meta_description: aiState.meta_description,
     canonical_url: `https://naina-jangra.vercel.app/blog/${finalSlug}`,
-    og_image: aiState.og_image || aiState.cover_url,
-    og_title: aiState.og_title || finalTitle,
-    og_description: aiState.og_description,
-    twitter_card: aiState.twitter_card,
-    twitter_title: aiState.twitter_title || finalTitle,
-    twitter_description: aiState.twitter_description,
-    twitter_image: aiState.twitter_image || aiState.og_image || aiState.cover_url,
-    schema_type: aiState.schema_type,
-    faq: aiState.faq,
-    facts_to_check: JSON.stringify(aiState.facts_to_check),
-    facts_checked: JSON.stringify(aiState.facts_checked),
     hide_from_google: aiState.hide_from_google || false,
-    internal_links: JSON.stringify(aiState.internal_links),
+    author_name: aiState.author,
     author: aiState.author,
-    publish_at: aiState.publish_at || null,
-    status: aiState.status,
+    published_at: published ? (aiState.published_at || new Date().toISOString()) : null,
+    scheduled_at: aiState.status === "scheduled" ? (aiState.publish_at || null) : null,
+    publish_at: aiState.status === "scheduled" ? (aiState.publish_at || null) : null,
+    status: published ? "published" : aiState.status,
     published: published ? true : aiState.status === "published",
     sort: 0,
     updated_at: new Date().toISOString()
@@ -1069,8 +1529,10 @@ async function aiSavePost(published) {
   // Remove undefined/empty
   Object.keys(o).forEach(k => { if (o[k] === undefined || o[k] === "") delete o[k]; });
   
-  const btn = event.target; btn.disabled = true; btn.textContent = published ? "Publishing…" : (aiState.status === "scheduled" ? "Scheduling…" : "Saving…");
-  const resultDiv = $("#aiResult"); resultDiv.innerHTML = "";
+  const btn = (typeof event !== "undefined" && event.target) || document.querySelector("#publishBtn");
+  if (btn) { btn.disabled = true; btn.textContent = published ? "Publishing…" : (aiState.status === "scheduled" ? "Scheduling…" : "Saving…"); }
+  const resultDiv = $("#aiResult");
+  if (resultDiv) resultDiv.innerHTML = "";
   
   try {
     // Handle cover file upload if present
@@ -1083,6 +1545,7 @@ async function aiSavePost(published) {
       if (u.error) throw u.error;
       finalCoverUrl = sb.storage.from("blog-images").getPublicUrl(p).data.publicUrl;
       o.cover_url = finalCoverUrl;
+      o.cover_image_url = finalCoverUrl;
     }
     
     let r;
@@ -1103,17 +1566,17 @@ async function aiSavePost(published) {
     if (r.error) throw r.error;
     
     toast(published ? "Published!" : (aiState.status === "scheduled" ? "Scheduled!" : "Saved as draft!"));
-    resultDiv.innerHTML = `<div class="ai-success">✅ ${published ? "Published" : (aiState.status === "scheduled" ? "Scheduled" : "Draft saved")} successfully! <a href="#blog_mgr" onclick="location.hash='#blog_mgr';setTimeout(()=>route(),100)">View in Blog Manager →</a></div>`;
+    if (resultDiv) resultDiv.innerHTML = `<div class="ai-success">✅ ${published ? "Published" : (aiState.status === "scheduled" ? "Scheduled" : "Draft saved")} successfully! <a href="#blog_mgr" onclick="location.hash='#blog_mgr';setTimeout(()=>route(),100)">View in Blog Manager →</a></div>`;
     
     // Reset state
-    aiState = { step: 1, topic: "", focus_keyword: "", experience_notes: "", target_reader: "", language: "en", audience: "beginners", tone: "friendly", wordCount: "1500", model: "llama-3.3-70b-versatile", outline: "", refinedOutline: "", article: "", title_options: [], selected_title_index: 0, slug: "", category: "Web Development", read_time: 5, cover_url: "", cover_alt: "", og_image: "", og_title: "", og_description: "", twitter_card: "summary_large_image", twitter_title: "", twitter_description: "", twitter_image: "", meta_title: "", meta_description: "", schema_type: "BlogPosting", tags: "", faq: "", facts_to_check: [], facts_checked: [], internal_links: [], related_posts: "", author_override: "", publish_at: "", status: "draft", hide_from_google: false, seo_score: 0, facts_checked_box: false, read_once: false, images_own: false, editingId: null, canonical_url: "", author: "Naina Jangra" };
+    aiState = { step: 1, topic: "", focus_keyword: "", experience_notes: "", target_reader: "", language: "en", audience: "beginners", tone: "friendly", wordCount: "1500", model: "llama-3.3-70b-versatile", outline: "", refinedOutline: "", headings_json: "", article: "", title_options: [], selected_title_index: 0, slug: "", category: "Web Development", read_time: 5, cover_url: "", cover_alt: "", og_image: "", og_title: "", og_description: "", twitter_card: "summary_large_image", twitter_title: "", twitter_description: "", twitter_image: "", meta_title: "", meta_description: "", schema_type: "BlogPosting", tags: "", faq: "", facts_to_check: [], facts_checked: [], internal_links: [], related_posts: "", author_override: "", publish_at: "", published_at: "", status: "draft", hide_from_google: false, seo_score: 0, slug_unique: null, slug_checked_slug: "", facts_checked_ok: false, read_once: false, images_own: false, editingId: null, canonical_url: "", author: "Naina Jangra" };
     
     setTimeout(() => { aiState.step = 1; renderAiStep(); }, 1500);
   } catch (e) {
-    resultDiv.innerHTML = `<div class="ai-error">❌ Error: ${esc(e.message)}</div>`;
+    if (resultDiv) resultDiv.innerHTML = `<div class="ai-error">❌ Error: ${esc(e.message)}</div>`;
     toast("Error: " + e.message);
   } finally {
-    btn.disabled = false; btn.textContent = published ? "Publish Now" : (aiState.status === "scheduled" ? "Schedule" : "Save as Draft");
+    if (btn) { btn.disabled = false; btn.textContent = published ? "Publish Now" : (aiState.status === "scheduled" ? "Schedule" : "Save as Draft"); }
   }
 }
 
@@ -1155,35 +1618,38 @@ function slugify(t) {
   return (t || "post").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").replace(/-+/g, "-");
 }
 
+function aiHeadingsJson() {
+  const md = aiState.refinedOutline || aiState.outline || "";
+  return JSON.stringify(
+    md.split("\n")
+      .filter(l => /^#{2,3}\s+/.test(l.trim()))
+      .map(l => ({
+        level: l.trim().startsWith("### ") ? 3 : 2,
+        text: l.trim().replace(/^#{2,3}\s+/, "")
+      }))
+  );
+}
+
 function calcSeoScore() {
   // This is now calculated in renderStep7
 }
 
-// Image compression (client-side)
+// Image compression/upload delegated to admin/image-upload.js.
+// The helper validates JPG/PNG/WEBP, resizes to 1200x630, enforces <300KB,
+// uploads to the existing blog-images bucket, and returns a URL only.
 async function compressImage(file, maxW, maxH, quality) {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.src = URL.createObjectURL(file);
-    img.onload = () => {
-      const canvas = document.createElement("canvas");
-      let { width, height } = img;
-      if (width > maxW || height > maxH) {
-        const ratio = Math.min(maxW / width, maxH / height);
-        width *= ratio; height *= ratio;
-      }
-      canvas.width = width; canvas.height = height;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0, width, height);
-      canvas.toBlob(resolve, "image/webp", quality);
-    };
-  });
+  if (!window.ImageUpload) throw new Error("Image helper not loaded");
+  return window.ImageUpload.compressImage(file, maxW || 1200, maxH || 630, quality || 0.8);
 }
 
-async function uploadToStorage(file, folder) {
-  const p = `${folder}/${Date.now()}-${file.name.replace(/[^\w.-]/g, "_")}.webp`;
-  const u = await sb.storage.from("blog-images").upload(p, file, { upsert: true, contentType: "image/webp" });
-  if (u.error) throw u.error;
-  return sb.storage.from("blog-images").getPublicUrl(p).data.publicUrl;
+async function uploadToStorage(blob, folder) {
+  if (!window.ImageUpload) throw new Error("Image helper not loaded");
+  return window.ImageUpload.uploadToStorage(blob, folder || "blog");
+}
+
+async function validateImageUrl(url) {
+  if (!window.ImageUpload) throw new Error("Image helper not loaded");
+  return window.ImageUpload.validateImageUrl(url);
 }
 
 // ============================================================
@@ -1301,10 +1767,11 @@ async function aiLoadExisting() {
       <h3>Load Existing Post for Editing</h3>
       <div style="max-height:400px;overflow:auto">
         ${data.map(p => `<div class="row" style="cursor:pointer" onclick="aiEditPost('${p.id}')">
-          <div class="t"><b>${esc(p.title)}</b><small>${esc(p.category||"")} • ${p.published?"Published":"Draft"} • ${p.read_time||5} min</small></div>
+          <div class="t"><b>${esc(p.title)}</b><small>${esc(p.category||"")} • ${esc(p.status || (p.published ? "published" : "draft"))} • ${p.read_time||5} min</small></div>
           <button class="btn sec">Edit</button>
         </div>`).join("")}
       </div>
+      <div class="ai-actions"><button class="btn sec" onclick="aiBlog()">← Back to AI Blog Agent</button></div>
     </div>
   `;
 }
@@ -1332,14 +1799,15 @@ async function aiEditPost(id) {
     model: "llama-3.3-70b-versatile",
     outline: "",
     refinedOutline: "",
+    headings_json: typeof data.headings === "string" ? data.headings : JSON.stringify(data.headings || []),
     article: data.content || "",
     title_options: [data.title],
     selected_title_index: 0,
     slug: data.slug || "",
     category: data.category || "Web Development",
-    read_time: data.read_time || 5,
-    cover_url: data.cover_url || "",
-    cover_alt: data.cover_alt || "",
+    read_time: data.reading_time || data.read_time || 5,
+    cover_url: data.cover_image_url || data.cover_url || "",
+    cover_alt: data.cover_image_alt || data.cover_alt || "",
     og_image: data.og_image || "",
     og_title: data.og_title || "",
     og_description: data.og_description || "",
@@ -1351,22 +1819,25 @@ async function aiEditPost(id) {
     meta_description: data.meta_description || "",
     schema_type: data.schema_type || "BlogPosting",
     tags: data.tags || "",
-    faq: data.faq || "",
+    faq: typeof (data.faqs || data.faq) === "string" ? (data.faqs || data.faq) : JSON.stringify(data.faqs || data.faq || []),
     facts_to_check: facts_to_check,
     facts_checked: facts_checked.map(Boolean),
     internal_links: internal_links,
     related_posts: data.related_posts || "",
     author_override: data.author_override || "",
-    publish_at: data.publish_at || "",
+    publish_at: data.scheduled_at || data.publish_at || "",
+    published_at: data.published_at || "",
     status: data.status || (data.published ? "published" : "draft"),
     hide_from_google: data.hide_from_google || false,
     seo_score: 0,
-    facts_checked_box: false,
+    slug_unique: null,
+    slug_checked_slug: "",
+    facts_checked_ok: data.facts_checked_ok === true,
     read_once: false,
     images_own: false,
     editingId: data.id,
     canonical_url: data.canonical_url || "",
-    author: data.author || "Naina Jangra"
+    author: data.author_name || data.author || "Naina Jangra"
   };
   
   renderAiStep();
@@ -1380,22 +1851,49 @@ async function aiCheckMyBlog() {
   const content = prompt("Apna blog content paste karo (HTML ya plain text):");
   if (!content || !content.trim()) { toast("Content paste karo"); return; }
   const text = content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  const words = text.split(' ').filter(Boolean).length;
-  const hasH1 = /<h1/i.test(content);
-  const hasH4 = /<h[4-6]/i.test(content);
-  const h2Count = (content.match(/<h2/gi) || []).length;
+  const words = text.split(/\s+/).filter(Boolean).length;
+  const hasH1 = /<h1[\s>]/i.test(content);
+  const hasH4 = /<h[4-6][\s>]/i.test(content);
+  const h2Count = (content.match(/<h2[\s>]/gi) || []).length;
+  const h3Count = (content.match(/<h3[\s>]/gi) || []).length;
   const imgs = content.match(/<img[^>]*>/gi) || [];
   const imgsNoAlt = imgs.filter(i => !/alt=/i.test(i));
+  const kw = (aiState.focus_keyword || "").toLowerCase();
+  const title = (aiState.title_options?.[aiState.selected_title_index] || aiState.topic || "").toLowerCase();
+  const slug = (aiState.slug || "").toLowerCase();
+  const metaD = (aiState.meta_description || "").toLowerCase();
+  const intro = text.slice(0, 320).toLowerCase();
+  const keywordH2 = kw && new RegExp(`<h2[^>]*>[\\s\\S]*?${kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[\\s\\S]*?<\\/h2>`, 'i').test(content);
+  const exp = (aiState.experience_notes || "").split("\n").map(l => l.trim().replace(/^[-•]\s*/, "")).filter(Boolean);
+  const expHits = exp.filter(e => text.toLowerCase().includes(e.toLowerCase().slice(0, 30))).length;
+  let faqs = [];
+  try { faqs = JSON.parse(aiState.faq || "[]"); } catch (e) {}
   const checks = [
-    ['800–1500 words', words >= 800 && words <= 1500],
-    ['Sirf ek H1 (content mein H1 nahi)', !hasH1],
+    ['Focus keyword in title', !!kw && title.includes(kw)],
+    ['Focus keyword in slug', !!kw && slug.includes(kw.replace(/\s+/g, '-'))],
+    ['Focus keyword in meta description', !!kw && metaD.includes(kw)],
+    ['Focus keyword in first 2-3 lines', !!kw && intro.includes(kw)],
+    ['Focus keyword in ONE H2', !!keywordH2],
+    ['Meta title ≤60 chars', (aiState.meta_title || "").length > 0 && (aiState.meta_title || "").length <= 60],
+    ['Meta description 140-160 chars', (aiState.meta_description || "").length >= 140 && (aiState.meta_description || "").length <= 160],
+    ['Excerpt ≤200 chars', (aiState.excerpt || "").length > 0 && (aiState.excerpt || "").length <= 200],
+    ['Slug 3-6 words, lowercase, hyphens', /^[a-z0-9-]+$/.test(slug) && slug.split('-').length >= 3 && slug.split('-').length <= 6],
+    ['800-1500 words', words >= 800 && words <= 1500],
+    ['Only one H1 (content has no H1)', !hasH1],
     ['Headings H2/H3 only (no H4+)', !hasH4],
-    ['5–8 H2 headings', h2Count >= 5 && h2Count <= 8],
-    ['Sab images ka alt text', imgsNoAlt.length === 0],
-    ['Clickbait nahi (no "2 din mein pro")', !/2 din|in 2 days|become a pro|guaranteed/i.test(content)]
+    ['5-8 H2 headings', h2Count >= 5 && h2Count <= 8],
+    ['H3 sub-headings present', h3Count > 0],
+    ['Cover image added', !!aiState.cover_url],
+    ['Every image has alt text', imgsNoAlt.length === 0],
+    ['2-3 internal links', (aiState.internal_links || []).filter(l => l.slug).length >= 2 && (aiState.internal_links || []).filter(l => l.slug).length <= 3],
+    ['3-5 FAQs', faqs.length >= 3 && faqs.length <= 5],
+    ['Experience notes in 2+ places', expHits >= 2],
+    ['No clickbait / false promises', !/2 din|in 2 days|become a pro|guaranteed/i.test(content)],
+    ['Facts list present', (aiState.facts_to_check || []).length > 0]
   ];
   const passed = checks.filter(c => c[1]).length;
-  $("#view").innerHTML = `<div class="card"><h3>Check My Blog — ${passed}/${checks.length} passed</h3><div class="checklist">${checks.map(c => `<div class="check-item ${c[1] ? 'pass' : 'fail'}"><span class="check-icon">${c[1] ? '✓' : '✗'}</span><span>${esc(c[0])}</span></div>`).join('')}</div></div>`;
+  const missing = checks.filter(c => !c[1]).map(c => c[0]);
+  $("#view").innerHTML = `<div class="card"><h3>Check My Blog — ${passed}/${checks.length} passed</h3><div class="checklist">${checks.map(c => `<div class="check-item ${c[1] ? 'pass' : 'fail'}"><span class="check-icon">${c[1] ? '✓' : '✗'}</span><span>${esc(c[0])}</span></div>`).join('')}</div>${missing.length ? `<div class="ai-error" style="margin-top:12px"><b>Missing:</b> ${esc(missing.join(", "))}</div>` : ""}<div class="ai-actions"><button class="btn sec" onclick="aiBlog()">← Back to AI Blog Agent</button></div></div>`;
   toast("Check complete (content badla nahi gaya)");
 }
 

@@ -7,6 +7,7 @@
 
   function getSb() {
     if (global.sb) return global.sb;
+    if (global.__sb) return global.__sb;
     if (global.supabase && global.CONFIG) return supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
     throw new Error('Supabase not ready');
   }

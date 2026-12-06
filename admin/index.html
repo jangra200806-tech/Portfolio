@@ -272,7 +272,7 @@ function openForm(k,row,inline){
  const m=M[k],mf=window._mf||(window._mf=$("#mf"));const go=async()=>{if(inline&&!row){const{data}=await sb.from(m.table).select("*").eq("id",1).maybeSingle();row=data||{}}
  row=row||{};const fl=F(m).filter(f=>!row.id||f.k in row);
  mf.innerHTML=(inline?"":`<h3>${row.id?"Edit":"Add"} ${m.label}</h3>`)+fl.map(f=>{const v=row[f.k];
-  if(f.t==="bool")return`<label class="cb"><input type="checkbox" name="${f.k}" ${(v??true)?"checked":""}> ${f.l}</label>`;
+  if(f.t==="bool")return`<label class="cb"><input type="checkbox" name="${f.k}" ${(v??(k==="blog"&&f.k==="published"?false:true))?"checked":""}> ${f.l}</label>`;
   if(f.t==="area")return`<label>${f.l}<textarea name="${f.k}">${esc(v)}</textarea></label>`;
   if(f.t==="image"||f.t==="file")return`<label>${f.l}<input type="file" name="${f.k}_file" accept="${f.t==="image"?"image/*":"application/pdf"}">${v?(f.t==="image"?`<img class="prev" src="${esc(v)}" alt="">`:`<a href="${esc(v)}" target="_blank">Current file</a>`):""}<input type="hidden" name="${f.k}" value="${esc(v)}"></label>`;
   return`<label>${f.l}<input name="${f.k}" type="${f.t==="number"?"number":"text"}" value="${esc(v??(f.k==="sort"?0:""))}"></label>`}).join("")
@@ -826,6 +826,7 @@ function showLogin(msg){document.body.classList.add("noauth");$("#login").hidden
  ["#le","#lp"].forEach(i=>$(i).onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go()}})}
 boot().catch(e=>{document.body.classList.remove("noauth");$("#view").innerHTML='<p class="empty">Something went wrong: '+esc(e.message)+'</p>'});
 </script>
+<script defer src="image-upload.js"></script>
 <script defer src="admin-ai-agent.js"></script>
 <div id="sbModal" class="card" style="position:fixed;inset:0;z-index:90;background:#0006;display:none;place-items:center;padding:20px"><div class="card" style="background:var(--card);border-radius:20px;padding:22px;width:min(560px,96vw);max-height:88vh;overflow:auto;box-shadow:var(--sh)">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="margin:0;color:var(--tx)">Manage Sidebar</h3><button class="btn sec" onclick="sbClose()">✕</button></div>

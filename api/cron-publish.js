@@ -2,7 +2,7 @@ import { createClient } from '@supabase/supabase-js';
 
 const sb = createClient(
   process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_KEY
+  process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY
 );
 
 const CRON_SECRET = process.env.CRON_SECRET;
@@ -39,6 +39,7 @@ export default async function handler(req, res) {
         .update({
           status: 'published',
           published: true,
+          published_at: now,
           updated_at: now
         })
         .eq('id', post.id);

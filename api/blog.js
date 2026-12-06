@@ -13,8 +13,8 @@ function getSb(usePublic) {
 }
 
 const PER_PAGE = 9;
-const CATEGORIES = ['AI', 'Vibe Coding', 'Digital Marketing', 'Small Business', 'About Me'];
-const E = { 'AI': '🧠', 'Vibe Coding': '💻', 'Digital Marketing': '📈', 'Small Business': '🏪', 'About Me': '👩‍💻' };
+const CATEGORIES = ['Web Development', 'AI', 'Video Editing', 'Digital Marketing'];
+const E = { 'Web Development': '💻', 'AI': '🧠', 'Video Editing': '🎬', 'Digital Marketing': '📈' };
 const COVERS = [
   [/about naina|naina jangra|portrait|about me/i, '/assets/images/blog/naina-portrait.webp'],
   [/kaithal|local shop|small business|\bshop\b|business/i, '/assets/images/blog/kaithal-shop.jpg'],
@@ -28,7 +28,7 @@ const COVERS = [
   [/marketing|social media|analytics|digital/i, '/assets/images/blog/digital-marketing.jpg'],
   [/website|web development|laptop|code/i, '/assets/images/blog/no-code-website.jpg'],
 ];
-const coverFor = p => p.cover_url || (COVERS.find(([re]) => re.test(p.title || '')) || [])[1] || '';
+const coverFor = p => p.cover_image_url || p.cover_url || p.cover_image || (COVERS.find(([re]) => re.test(p.title || '')) || [])[1] || '';
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const attr = s => esc(s).replace(/'/g, '&#39;');
@@ -213,7 +213,7 @@ async function rest(query) {
 module.exports = async function handler(req, res) {
   try {
     let rows = [];
-    try { rows = await rest(`select=id,title,slug,excerpt,category,cover_url,cover_alt,read_time,created_at,sort&published=eq.true&status=eq.published&order=created_at.desc`); }
+    try { rows = await rest(`select=id,title,slug,excerpt,category,cover_url,cover_alt,read_time,created_at,updated_at,sort&published=eq.true&status=eq.published&order=created_at.desc`); }
     catch (e) { console.error('blog list query error:', e && e.message); }
 
     const total = rows.length;
@@ -230,16 +230,20 @@ module.exports = async function handler(req, res) {
       return new Date(b.created_at) - new Date(a.created_at);
     });
 
-    const cards = gridBase.map(p => {
+    const pageNum = Math.max(1, parseInt(req.query.page || '1', 10) || 1);
+    const totalPages = Math.max(1, Math.ceil(gridBase.length / PER_PAGE));
+    const pageRows = gridBase.slice((pageNum - 1) * PER_PAGE, pageNum * PER_PAGE);
+
+    const cards = pageRows.map(p => {
       const cat = p.category || 'Web Development';
-      const rt = p.read_time ? `${p.read_time} min read` : '';
+      const rt = (p.reading_time || p.read_time) ? `${p.reading_time || p.read_time} min read` : '';
       const cover = coverFor(p)
-        ? `<img src="${attr(coverFor(p))}" alt="${attr(p.cover_alt || p.title)}" loading="lazy" width="600" height="400" onerror="this.onerror=null;this.style.display='none'">`
+        ? `<img src="${attr(coverFor(p))}" alt="${attr(p.cover_image_alt || p.cover_alt || p.title)}" loading="lazy" width="600" height="400" onerror="this.onerror=null;this.style.display='none'">`
         : `<div class="ph">${E[cat] || '📝'}</div>`;
       return `<a class="post" href="/blog/${esc(p.slug)}">
         <div class="th">${cover}</div>
         <div class="in">
-          <div class="meta-row"><span>${esc(cat)}</span><span class="sep">·</span><span>${esc(fmtDate(p.created_at))}</span>${rt ? `<span class="sep">·</span><span>${esc(rt)}</span>` : ''}</div>
+          <div class="meta-row"><span>${esc(cat)}</span><span class="sep">·</span><span>${esc(fmtDate(p.updated_at || p.created_at))}</span>${rt ? `<span class="sep">·</span><span>${esc(rt)}</span>` : ''}</div>
           <h3>${esc(p.title)}</h3>
           <p>${esc(trunc(p.excerpt || '', 200))}</p>
           <div class="ft"><span>Read more</span><b>→</b></div>
@@ -249,7 +253,11 @@ module.exports = async function handler(req, res) {
 
     const emptyMsg = `<p class="empty">Jaldi aa raha hai — naye blogs jald hi yahan dikhenge.</p>`;
 
-    const filterLinks = ['All', ...CATEGORIES].map(c => `<a class="fl${category === c ? ' on' : ''}" href="/blog${category === c || c === 'All' ? '' : '?category=' + encodeURIComponent(c)}">${esc(c)}</a>`).join('');
+    const pageLink = n => `/blog${category === 'All' ? '' : '?category=' + encodeURIComponent(category) + '&'}page=${n}`;
+    const pagination = totalPages > 1 ? `<div class="pagination">${Array.from({ length: totalPages }, (_, i) => i + 1).map(n => `<a class="page-btn${n === pageNum ? ' on' : ''}" href="${pageLink(n)}">${n}</a>`).join('')}</div>` : '';
+
+    const filterCats = ['All', ...new Set([...CATEGORIES.filter(c => presentCats.includes(c)), ...presentCats])];
+    const filterLinks = filterCats.map(c => `<a class="fl${category === c ? ' on' : ''}" href="/blog${category === c || c === 'All' ? '' : '?category=' + encodeURIComponent(c)}">${esc(c)}</a>`).join('');
 
     const schema = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Blog', name: 'Naina Jangra Blog', url: `${BASE_URL}/blog`, description: "Naina Jangra's blog posts about web development, AI tools, digital marketing, SEO, and vibe coding.", author: { '@type': 'Person', name: 'Naina Jangra', url: `${BASE_URL}/` } });
     const head = `<meta name="description" content="Read Naina Jangra's blog posts about web development, AI tools, digital marketing, SEO, and building websites with vibe coding. Practical guides from Kaithal, Haryana."><meta name="robots" content="index,follow,max-image-preview:large">
@@ -263,6 +271,7 @@ module.exports = async function handler(req, res) {
 <div class="filters">${filterLinks}</div>
 <div style="margin:18px 0"><input id="blogSearch" type="search" placeholder="Search blogs by title…" style="width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:500 .95rem Poppins,sans-serif"></div>
 <div class="bgrid">${cards || emptyMsg}<p class="empty" id="blogEmpty" style="display:none">No blogs match your search.</p></div>
+${pagination}
 <script>(function(){var s=document.getElementById('blogSearch'),g=document.querySelector('.bgrid'),e=document.getElementById('blogEmpty');if(!s||!g)return;s.addEventListener('input',function(){var q=s.value.trim().toLowerCase(),any=false;g.querySelectorAll('.post').forEach(function(c){var h=c.querySelector('h3'),t=(h&&h.textContent||'').toLowerCase(),m=!q||t.indexOf(q)>-1;c.style.display=m?'':'none';if(m)any=true});if(e)e.style.display=(q&&!any)?'':'none';});})();</script>`;
 
     res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8');

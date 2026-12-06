@@ -25,7 +25,32 @@ module.exports = async function handler(req, res) {
     [/marketing|social media|analytics|digital/i, '/assets/images/blog/digital-marketing.jpg'],
     [/website|web development|laptop|code/i, '/assets/images/blog/no-code-website.jpg'],
   ];
-  const coverFor = p => p.cover_url || p.cover_image || (COVERS.find(([re]) => re.test(p.title || '')) || [])[1] || '';
+  const coverFor = p => p.cover_image_url || p.cover_url || p.cover_image || (COVERS.find(([re]) => re.test(p.title || '')) || [])[1] || '';
+
+  const ABOUT_NAINA_HTML = `
+<div class="about-naina" style="margin:28px 0;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--card)">
+  <img src="/assets/images/blog/naina-portrait.webp" alt="Naina Jangra, web developer from Kaithal" loading="lazy" width="440" height="550" style="width:100%;max-width:440px;height:auto;border-radius:16px;display:block;margin:0 auto 20px">
+  <h2>About Naina Jangra</h2>
+  <p>I'm <strong>Naina Jangra</strong>, a BCA student at MDU University and a web developer from Kaithal, Haryana. I build responsive websites, AI chatbots and games for local shops, salons and schools.</p>
+  <p>I'm also trained in AI-powered digital marketing and love turning ideas into real products that people can actually use.</p>
+  <h3>What I do</h3>
+  <ul>
+    <li>Responsive website development for local businesses</li>
+    <li>AI chatbots and automation using Groq and Supabase</li>
+    <li>Digital marketing, SEO and social media setup</li>
+    <li>Portfolio and school websites with contact forms</li>
+  </ul>
+  <h3>Skills</h3>
+  <p>HTML, CSS, JavaScript, React, Node.js, Supabase, Python, Git, AI tools, SEO, digital marketing and social media management.</p>
+  <h3>Projects</h3>
+  <ul>
+    <li>Maa Mansa Devi Glass Works website</li>
+    <li>School website with a Groq-powered chatbot and AI robot tour</li>
+    <li>This portfolio and blog system</li>
+  </ul>
+  <h3>Contact</h3>
+  <p><a href="${WA}" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://www.linkedin.com/in/nainajangra/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/jangra200806-tech" target="_blank" rel="noopener">GitHub</a></p>
+</div>`;
 
   const STYLE = `
 :root{--bg:#0c0c0c;--bg2:#101010;--card:#161616;--line:#2a2a2a;--tx:#fff;--mut:#8d8d8d;--p1:#ff5a2a;--p2:#ffb347;--eye:#ff7a4a;--ok:#16a34a}
@@ -239,7 +264,7 @@ footer{color:#6b6675;border-color:rgba(255,255,255,.6)}
 
     // related + prev/next from published list
     let list = [];
-    try { list = await rest(`select=id,title,slug,category,cover_url,cover_alt,excerpt,read_time,created_at&published=eq.true&status=eq.published&order=created_at.desc`); }
+    try { list = await rest(`select=id,title,slug,category,cover_url,cover_alt,excerpt,read_time,created_at,updated_at&published=eq.true&status=eq.published&order=created_at.desc`); }
     catch (e) { console.error('blog-post related query error:', e && e.message); }
     const others = (list || []).filter(x => x.id !== p.id);
     const related = others.filter(x => (x.category || '') === (p.category || '')).slice(0, 3);
@@ -249,19 +274,20 @@ footer{color:#6b6675;border-color:rgba(255,255,255,.6)}
 
     const raw0 = p.content || '';
     const raw = raw0.replace(/<h1[^>]*>[\s\S]*?<\/h1>/gi, '').replace(/<h[4-6][^>]*>[\s\S]*?<\/h[4-6]>/gi, '');
-    const contentHtml = (/about-naina|naina-jangra|about-me/i.test(slug) ? `<img src="/assets/images/blog/naina-portrait.webp" alt="Naina Jangra" loading="lazy" style="width:100%;border-radius:16px;margin-bottom:20px">` : '') + (/<(p|h2|h3|ul|ol|div)[\s>]/i.test(raw) ? raw : raw.split(/\n{2,}/).map(t => '<p>' + esc(t) + '</p>').join(''));
+    const isAboutNaina = /about-naina|naina-jangra|about-me/i.test(slug);
+    const contentHtml = (isAboutNaina ? ABOUT_NAINA_HTML : '') + (/<(p|h2|h3|ul|ol|div|figure)[\s>]/i.test(raw) ? raw : raw.split(/\n{2,}/).map(t => '<p>' + esc(t) + '</p>').join(''));
     const words = raw.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
     const title = p.title || 'Untitled';
     const baseMeta = (p.meta_title && String(p.meta_title).trim()) ? String(p.meta_title).trim() : (title + ' | Naina Jangra');
     const metaTitle = baseMeta.length > 60 ? baseMeta.slice(0, 57).trimEnd() + '...' : baseMeta;
     const metaDesc = p.meta_description || p.excerpt || title;
     const cover = coverFor(p);
-    const coverAlt = p.cover_alt || title;
+    const coverAlt = p.cover_image_alt || p.cover_alt || title;
     const canonical = p.canonical_url || `${BASE}/blog/${p.slug}`;
-    const datePublished = p.created_at || new Date().toISOString();
+    const datePublished = p.published_at || p.created_at || new Date().toISOString();
     const dateModified = p.updated_at || p.created_at || datePublished;
-    const author = p.author || 'Naina Jangra';
-    const rtMin = p.read_time || (words ? Math.max(1, Math.round(words / 200)) : 0);
+    const author = p.author_name || p.author || 'Naina Jangra';
+    const rtMin = p.reading_time || p.read_time || (words ? Math.max(1, Math.ceil(words / 200)) : 0);
     const readTime = rtMin ? `${rtMin} min read` : '';
     const robots = p.hide_from_google ? 'noindex,follow' : 'index,follow,max-image-preview:large';
 
@@ -275,8 +301,9 @@ footer{color:#6b6675;border-color:rgba(255,255,255,.6)}
       }
     }
     let faqs = [];
-    if (p.faq) {
-      try { faqs = typeof p.faq === 'string' ? JSON.parse(p.faq) : p.faq; } catch (e) { faqs = []; }
+    const faqRaw = p.faqs || p.faq;
+    if (faqRaw) {
+      try { faqs = typeof faqRaw === 'string' ? JSON.parse(faqRaw) : faqRaw; } catch (e) { faqs = []; }
       if (!Array.isArray(faqs)) faqs = [];
     }
 
@@ -301,7 +328,7 @@ footer{color:#6b6675;border-color:rgba(255,255,255,.6)}
 
     const tagsHtml = tags.length ? `<div class="post-tags">${tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : '';
     const faqHtml = faqs.length ? `<section class="faq"><h3>Frequently Asked Questions</h3>${faqs.map(f => `<div class="faq-item"><button class="faq-q" aria-expanded="false">${esc(f.question)}</button><div class="faq-a"><div class="faq-a-inner">${esc(f.answer)}</div></div></div>`).join('')}</section>` : '';
-    const relatedHtml = related.length ? `<section class="related"><h3>Related Articles</h3><div class="related-grid">${related.map(r => `<a class="related-card" href="/blog/${esc(r.slug)}"><div class="rc-th">${coverFor(r) ? `<img src="${attr(coverFor(r))}" alt="${attr(r.cover_alt || r.title)}" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src='${PLACEHOLDER}'">` : '📝'}</div><div class="rc-in"><div class="rc-cat">${esc(r.category || '')}</div><h4>${esc(r.title)}</h4><div class="rc-meta">${esc(fmtDate(r.created_at))}${r.read_time ? ' · ' + esc(r.read_time) + ' min read' : ''}</div></div></a>`).join('')}</div></section>` : '';
+    const relatedHtml = related.length ? `<section class="related"><h3>Related Articles</h3><div class="related-grid">${related.map(r => `<a class="related-card" href="/blog/${esc(r.slug)}"><div class="rc-th">${coverFor(r) ? `<img src="${attr(coverFor(r))}" alt="${attr(r.cover_image_alt || r.cover_alt || r.title)}" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src='${PLACEHOLDER}'">` : '📝'}</div><div class="rc-in"><div class="rc-cat">${esc(r.category || '')}</div><h4>${esc(r.title)}</h4><div class="rc-meta">${esc(fmtDate(r.updated_at || r.created_at))}${(r.reading_time || r.read_time) ? ' · ' + esc(r.reading_time || r.read_time) + ' min read' : ''}</div></div></a>`).join('')}</div></section>` : '';
     const pagerHtml = (newer || older) ? `<nav class="pager">${newer ? `<a class="pl" href="/blog/${esc(newer.slug)}"><small>← Newer</small><b>${esc(newer.title)}</b></a>` : '<span></span>'}${older ? `<a class="pr" href="/blog/${esc(older.slug)}"><small>Older →</small><b>${esc(older.title)}</b></a>` : ''}</nav>` : '';
 
     const body = `<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span><span>${esc(title)}</span></nav>
