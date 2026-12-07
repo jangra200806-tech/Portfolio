@@ -264,7 +264,7 @@ footer{color:#6b6675;border-color:rgba(255,255,255,.6)}
 
     // related + prev/next from published list
     let list = [];
-    try { list = await rest(`select=id,title,slug,category,cover_url,cover_alt,excerpt,read_time,created_at,updated_at&published=eq.true&status=eq.published&order=created_at.desc`); }
+    try { list = await rest(`select=id,title,slug,category,cover_url,cover_alt,excerpt,read_time,cover_image_url,cover_image_alt,reading_time,created_at,updated_at&published=eq.true&status=eq.published&order=created_at.desc`); }
     catch (e) { console.error('blog-post related query error:', e && e.message); }
     const others = (list || []).filter(x => x.id !== p.id);
     const related = others.filter(x => (x.category || '') === (p.category || '')).slice(0, 3);

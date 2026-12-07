@@ -213,7 +213,7 @@ async function rest(query) {
 module.exports = async function handler(req, res) {
   try {
     let rows = [];
-    try { rows = await rest(`select=id,title,slug,excerpt,category,cover_url,cover_alt,read_time,created_at,updated_at,sort&published=eq.true&status=eq.published&order=created_at.desc`); }
+    try { rows = await rest(`select=id,title,slug,excerpt,category,cover_url,cover_alt,read_time,cover_image_url,cover_image_alt,reading_time,created_at,updated_at,sort&published=eq.true&status=eq.published&order=created_at.desc`); }
     catch (e) { console.error('blog list query error:', e && e.message); }
 
     const total = rows.length;
