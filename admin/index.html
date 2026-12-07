@@ -898,15 +898,17 @@ boot().catch(e=>{document.body.classList.remove("noauth");$("#view").innerHTML='
 </script>
 <script>
 (function(){
-  var tried=0;
+  var loading=false;
   function loadAgentScript(){
-    return new Promise(function(resolve){
+    if(loading) return loading;
+    loading = new Promise(function(resolve){
       var s=document.createElement('script');
       s.src='admin-ai-agent.js';
       s.onload=function(){resolve(true);};
-      s.onerror=function(){resolve(false);};
+      s.onerror=function(){console.error('AI Blog Agent script failed to load from admin-ai-agent.js');resolve(false);};
       document.head.appendChild(s);
     });
+    return loading;
   }
   function inject(){
    if(location.hash!=='#blog'){var x=document.getElementById('blogAiBtn');if(x)x.remove();return;}
@@ -914,12 +916,11 @@ boot().catch(e=>{document.body.classList.remove("noauth");$("#view").innerHTML='
    if(document.getElementById('blogAiBtn'))return;
    var b=document.createElement('button');b.id='blogAiBtn';b.type='button';b.className='btn sec';b.textContent='🤖 AI Blog Agent';b.style.marginLeft='8px';
    b.onclick=function(){
-    tried++;
     if(window.AIBlogAgent&&window.AIBlogAgent.init){window.AIBlogAgent.init();return;}
     if(window.__aiAgentError){alert('AI Blog Agent load error: '+window.__aiAgentError+'\nAdmin panel reload karein.');return;}
-    if(tried<3){alert('AI Blog Agent load ho raha hai, thoda wait karein ya reload karein.');return;}
     loadAgentScript().then(function(ok){
      if(ok&&window.AIBlogAgent&&window.AIBlogAgent.init){window.AIBlogAgent.init();}
+     else if(window.__aiAgentError){alert('AI Blog Agent load error: '+window.__aiAgentError+'\nAdmin panel reload karein.');}
      else{alert('AI Blog Agent module nahi load ho paaya. Admin panel reload karein.');}
     });
    };
