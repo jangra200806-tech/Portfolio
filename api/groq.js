@@ -46,26 +46,35 @@ module.exports = async function handler(req, res) {
   try {
     let content;
     if (AI_PROVIDER === 'groq') {
-      const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${AI_API_KEY}`
-        },
-        body: JSON.stringify({
-          model: model || process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
-          messages: [{ role: 'user', content: prompt }],
-          max_tokens: maxTokens || 4000,
-          temperature: temperature || 0.7,
-          response_format: responseFormat || { type: 'text' }
-        })
-      });
-      if (!response.ok) {
-        const error = await response.text();
-        return res.status(response.status).json({ error: `Groq API error: ${error}` });
+      async function groqFetch(attempt = 1) {
+        const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${AI_API_KEY}`
+          },
+          body: JSON.stringify({
+            model: model || process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
+            messages: [{ role: 'user', content: prompt }],
+            max_tokens: maxTokens || 4000,
+            temperature: temperature || 0.7,
+            response_format: responseFormat || { type: 'text' }
+          })
+        });
+        if (!response.ok) {
+          const error = await response.text();
+          if (response.status === 429 && attempt === 1) {
+            const retryMatch = error.match(/try again in (\d+)s/i);
+            const waitSec = retryMatch ? parseInt(retryMatch[1], 10) + 1 : 15;
+            await new Promise(r => setTimeout(r, waitSec * 1000));
+            return groqFetch(2);
+          }
+          return res.status(response.status).json({ error: `Groq API error: ${error}` });
+        }
+        const data = await response.json();
+        return data.choices[0].message.content;
       }
-      const data = await response.json();
-      content = data.choices[0].message.content;
+      content = await groqFetch();
     } else {
       return res.status(400).json({ error: `Unsupported AI_PROVIDER: ${AI_PROVIDER}` });
     }

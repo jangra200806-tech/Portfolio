@@ -397,24 +397,24 @@ async function aiGenerateOutline() {
     
     const prompt = `${AI_SYSTEM_PROMPT}
 
-TASK: Create a detailed blog post OUTLINE only.
+TASK: Create a blog post OUTLINE only.
 
 USER INPUTS:
 - Topic: "${aiState.topic}"
 - Focus Keyword: "${aiState.focus_keyword}"
-- Experience Notes: ${aiState.experience_notes}
+- Experience Notes (use 2+ points): ${aiState.experience_notes}
 - Target Reader: "${aiState.target_reader}"
 - Language: ${aiState.language}
 - Audience: ${aiState.audience}
 - Tone: ${aiState.tone}
 - Target Length: ~${aiState.wordCount} words
-- Published Blogs for Internal Links: ${JSON.stringify(publishedBlogs)}
+- Published Blogs for Internal Links: ${JSON.stringify(publishedBlogs).slice(0, 500)}
 
 RETURN JSON ONLY with this exact schema:
 {
   "title_options": ["Option 1 (40-65 chars, has focus keyword)", "Option 2", "Option 3"],
   "slug": "focus-keyword-short-slug",
-  "outline_md": "## H1 Title\\n\\n### Introduction\\n- Hook\\n- Keyword in first lines\\n\\n## H2 Section 1\\n### H3 Sub-point\\n\\n## H2 Section 2 (contains focus keyword)\\n### H3 Sub-point\\n\\n## H2 Section 3\\n\\n## Conclusion\\n- Key takeaways\\n- CTA",
+  "outline_md": "## H1 Title\\n\\n## Introduction\\n- Hook\\n- Keyword in first lines\\n\\n## H2 Section 1\\n### H3 Sub-point\\n\\n## H2 Section 2 (contains focus keyword)\\n### H3 Sub-point\\n\\n## H2 Section 3\\n\\n## Conclusion\\n- Key takeaways\\n- CTA",
   "suggested_tags": ["tag1", "tag2", "tag3", "tag4", "tag5"],
   "suggested_faqs": [{"question": "Real question?", "answer": "2-4 line answer"}],
   "internal_link_suggestions": [{"slug": "existing-slug", "anchor": "anchor text", "reason": "why relevant"}],
@@ -547,13 +547,13 @@ TASK: Write the COMPLETE BLOG ARTICLE in HTML format.
 USER INPUTS:
 - Topic: "${aiState.topic}"
 - Focus Keyword: "${aiState.focus_keyword}"
-- Experience Notes: ${aiState.experience_notes}
+- Experience Notes (use 2+ points): ${aiState.experience_notes}
 - Target Reader: "${aiState.target_reader}"
 - Language: ${aiState.language}
 - Audience: ${aiState.audience}
 - Tone: ${aiState.tone}
 - Target Length: ~${aiState.wordCount} words
-- Approved Outline: ${aiState.refinedOutline}
+- Approved Outline: ${aiState.refinedOutline.slice(0, 800)}
 - Selected Title: ${aiState.title_options[aiState.selected_title_index] || aiState.topic}
 
 REQUIREMENTS:
@@ -726,11 +726,11 @@ TASK: Generate ALL SEO fields for this article.
 
 CONTEXT:
 - Title: ${aiState.title_options[aiState.selected_title_index] || aiState.topic}
-- Article: ${(aiState.article || "").slice(0, 3000)}
+- Article: ${(aiState.article || "").slice(0, 2000)}
 - Focus Keyword: ${aiState.focus_keyword}
 - Category: ${aiState.category}
 - Experience Notes: ${aiState.experience_notes}
-- Published Blogs: ${JSON.stringify(publishedBlogs)}
+- Published Blogs: ${JSON.stringify(publishedBlogs).slice(0, 500)}
 
 RETURN JSON with exact schema:
 {
@@ -977,7 +977,9 @@ async function aiRegenerateInternalLinks() {
       return;
     }
     
-    const prompt = `${AI_SYSTEM_PROMPT}\n\nSuggest 2-3 internal links from these published blogs: ${JSON.stringify(publishedBlogs)} for article: "${aiState.topic}". Return JSON: {"internal_links":[{"slug":"...","anchor":"...","reason":"..."}]}`;
+    const prompt = `${AI_SYSTEM_PROMPT}
+
+Suggest 2-3 internal links from these published blogs: ${JSON.stringify(publishedBlogs).slice(0, 500)} for article: "${aiState.topic}". Return JSON: {"internal_links":[{"slug":"...","anchor":"...","reason":"..."}]}`;
     const result = await callGroq(prompt, aiState.model, 1500, { type: "json_object" });
     let parsed = typeof result === "string" ? JSON.parse(result) : result;
     aiState.internal_links = parsed.internal_links || [];
@@ -1667,18 +1669,35 @@ async function validateImageUrl(url) {
 // ============================================================
 async function callGroq(prompt, model, maxTokens, responseFormat) {
   const { data: { session } } = await sb.auth.getSession();
-  const res = await fetch("/api/groq", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": "Bearer " + ((session && session.access_token) || "")
-    },
-    body: JSON.stringify({ prompt, model, maxTokens, temperature: 0.7, responseFormat })
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || "AI API error (" + res.status + ")");
-  if (data.content == null) throw new Error("AI API returned empty response");
-  return data.content;
+  
+  async function doFetch(attempt = 1) {
+    const res = await fetch("/api/groq", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + ((session && session.access_token) || "")
+      },
+      body: JSON.stringify({ prompt, model, maxTokens, temperature: 0.7, responseFormat })
+    });
+    const data = await res.json().catch(() => ({}));
+    
+    // Handle 429 rate limit with one auto-retry
+    if (res.status === 429) {
+      const retryMatch = (data.error || "").match(/try again in (\d+)s/i);
+      const waitSec = retryMatch ? parseInt(retryMatch[1], 10) + 1 : 15;
+      if (attempt === 1) {
+        await new Promise(r => setTimeout(r, waitSec * 1000));
+        return doFetch(2);
+      }
+      throw new Error("Groq limit lag gayi hai, 1 minute baad dobara try karo.");
+    }
+    
+    if (!res.ok) throw new Error(data.error || "AI API error (" + res.status + ")");
+    if (data.content == null) throw new Error("AI API returned empty response");
+    return data.content;
+  }
+  
+  return doFetch();
 }
 
 function generateDemoResponse(prompt, responseFormat) {
