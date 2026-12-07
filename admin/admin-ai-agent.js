@@ -395,20 +395,16 @@ async function aiGenerateOutline() {
   try {
     const publishedBlogs = await getPublishedBlogsForLinks();
     
-    const prompt = `${AI_SYSTEM_PROMPT}
-
-TASK: Create a blog post OUTLINE only.
+    const prompt = `You are an AI blog writer for Naina Jangra. Create a blog post OUTLINE only.
 
 USER INPUTS:
 - Topic: "${aiState.topic}"
 - Focus Keyword: "${aiState.focus_keyword}"
-- Experience Notes (use 2+ points): ${aiState.experience_notes}
+- Experience Notes (use 2+): ${aiState.experience_notes}
 - Target Reader: "${aiState.target_reader}"
 - Language: ${aiState.language}
-- Audience: ${aiState.audience}
-- Tone: ${aiState.tone}
 - Target Length: ~${aiState.wordCount} words
-- Published Blogs for Internal Links: ${JSON.stringify(publishedBlogs).slice(0, 500)}
+- Published Blogs for Internal Links: ${JSON.stringify(publishedBlogs).slice(0, 300)}
 
 RETURN JSON ONLY with this exact schema:
 {
@@ -421,7 +417,7 @@ RETURN JSON ONLY with this exact schema:
   "facts_to_check": ["Fact 1 with number/date/name", "Fact 2"]
 }`;
     
-    const result = await callGroq(prompt, aiState.model, 3000, { type: "json_object" });
+    const result = await callGroq(prompt, aiState.model, 1200, { type: "json_object" });
     
     // Parse result
     let parsed;
@@ -540,20 +536,16 @@ async function aiGenerateArticle() {
   const btn = (typeof event !== "undefined" && event.target) || null; if (btn) { btn.disabled = true; btn.textContent = "Writing…"; }
   
   try {
-    const prompt = `${AI_SYSTEM_PROMPT}
-
-TASK: Write the COMPLETE BLOG ARTICLE in HTML format.
+    const prompt = `You are an AI blog writer for Naina Jangra. Write the COMPLETE BLOG ARTICLE in HTML format.
 
 USER INPUTS:
 - Topic: "${aiState.topic}"
 - Focus Keyword: "${aiState.focus_keyword}"
-- Experience Notes (use 2+ points): ${aiState.experience_notes}
+- Experience Notes (use 2+): ${aiState.experience_notes}
 - Target Reader: "${aiState.target_reader}"
 - Language: ${aiState.language}
-- Audience: ${aiState.audience}
-- Tone: ${aiState.tone}
 - Target Length: ~${aiState.wordCount} words
-- Approved Outline: ${aiState.refinedOutline.slice(0, 800)}
+- Approved Outline: ${aiState.refinedOutline.slice(0, 600)}
 - Selected Title: ${aiState.title_options[aiState.selected_title_index] || aiState.topic}
 
 REQUIREMENTS:
@@ -568,7 +560,7 @@ REQUIREMENTS:
 
 Return ONLY the HTML content.`;
     
-    const result = await callGroq(prompt, aiState.model, 6000);
+    const result = await callGroq(prompt, aiState.model, 3000);
     aiState.article = result;
     aiState.step = 5;
     renderAiStep();
@@ -720,17 +712,15 @@ async function aiGenerateAllSEO() {
   try {
     const publishedBlogs = await getPublishedBlogsForLinks();
     
-    const prompt = `${AI_SYSTEM_PROMPT}
-
-TASK: Generate ALL SEO fields for this article.
+    const prompt = `You are an AI blog writer for Naina Jangra. Generate ALL SEO fields for this article.
 
 CONTEXT:
 - Title: ${aiState.title_options[aiState.selected_title_index] || aiState.topic}
-- Article: ${(aiState.article || "").slice(0, 2000)}
+- Article: ${(aiState.article || "").slice(0, 1500)}
 - Focus Keyword: ${aiState.focus_keyword}
 - Category: ${aiState.category}
 - Experience Notes: ${aiState.experience_notes}
-- Published Blogs: ${JSON.stringify(publishedBlogs).slice(0, 500)}
+- Published Blogs: ${JSON.stringify(publishedBlogs).slice(0, 300)}
 
 RETURN JSON with exact schema:
 {
@@ -747,7 +737,7 @@ RETURN JSON with exact schema:
   "internal_links": [{"slug":"existing","anchor":"text","reason":"why"}]
 }`;
     
-    const result = await callGroq(prompt, aiState.model, 3000, { type: "json_object" });
+    const result = await callGroq(prompt, aiState.model, 2000, { type: "json_object" });
     
     let parsed;
     if (typeof result === "string") {
@@ -977,10 +967,8 @@ async function aiRegenerateInternalLinks() {
       return;
     }
     
-    const prompt = `${AI_SYSTEM_PROMPT}
-
-Suggest 2-3 internal links from these published blogs: ${JSON.stringify(publishedBlogs).slice(0, 500)} for article: "${aiState.topic}". Return JSON: {"internal_links":[{"slug":"...","anchor":"...","reason":"..."}]}`;
-    const result = await callGroq(prompt, aiState.model, 1500, { type: "json_object" });
+    const prompt = `You are an AI blog writer for Naina Jangra. Suggest 2-3 internal links from these published blogs: ${JSON.stringify(publishedBlogs).slice(0, 300)} for article: "${aiState.topic}". Return JSON: {"internal_links":[{"slug":"...","anchor":"...","reason":"..."}]}`;
+    const result = await callGroq(prompt, aiState.model, 800, { type: "json_object" });
     let parsed = typeof result === "string" ? JSON.parse(result) : result;
     aiState.internal_links = parsed.internal_links || [];
     renderAiStep();
@@ -1671,20 +1659,21 @@ async function callGroq(prompt, model, maxTokens, responseFormat) {
   const { data: { session } } = await sb.auth.getSession();
   
   async function doFetch(attempt = 1) {
+    const isReasoningModel = (model || "").includes("gpt-oss");
     const res = await fetch("/api/groq", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         "Authorization": "Bearer " + ((session && session.access_token) || "")
       },
-      body: JSON.stringify({ prompt, model, maxTokens, temperature: 0.7, responseFormat })
+      body: JSON.stringify({ prompt, model, maxTokens, temperature: 0.7, responseFormat, reasoningEffort: isReasoningModel ? "low" : undefined })
     });
     const data = await res.json().catch(() => ({}));
     
     // Handle 429 rate limit with one auto-retry
     if (res.status === 429) {
-      const retryMatch = (data.error || "").match(/try again in (\d+)s/i);
-      const waitSec = retryMatch ? parseInt(retryMatch[1], 10) + 1 : 15;
+      const retryMatch = (data.error || "").match(/try again in (\d+(?:\.\d+)?)s/i);
+      const waitSec = retryMatch ? Math.ceil(parseFloat(retryMatch[1])) + 1 : 15;
       if (attempt === 1) {
         await new Promise(r => setTimeout(r, waitSec * 1000));
         return doFetch(2);
