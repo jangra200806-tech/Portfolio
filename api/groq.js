@@ -53,7 +53,7 @@ module.exports = async function handler(req, res) {
           Authorization: `Bearer ${AI_API_KEY}`
         },
         body: JSON.stringify({
-          model: model || 'llama-3.3-70b-versatile',
+          model: model || process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
           messages: [{ role: 'user', content: prompt }],
           max_tokens: maxTokens || 4000,
           temperature: temperature || 0.7,

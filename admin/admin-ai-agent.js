@@ -17,10 +17,12 @@ const BLOG_LANGUAGES = [
   { value: "hinglish", label: "Hinglish" }
 ];
 
+const DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b";
+
 // AI Models (Groq - free/cheap)
 const AI_MODELS = [
-  { id: "llama-3.3-70b-versatile", name: "Llama 3.3 70B (Groq) - Best Quality" },
-  { id: "llama-3.1-8b-instant", name: "Llama 3.1 8B (Groq) - Ultra Fast" },
+  { id: "openai/gpt-oss-120b", name: "GPT-OSS 120B (Groq) - Best Quality" },
+  { id: "openai/gpt-oss-20b", name: "GPT-OSS 20B (Groq) - Ultra Fast" },
   { id: "mixtral-8x7b-32768", name: "Mixtral 8x7B (Groq) - Balanced" },
   { id: "gemma2-9b-it", name: "Gemma 2 9B (Groq) - Lightweight" }
 ];
@@ -130,7 +132,7 @@ let aiState = {
   audience: "beginners",
   tone: "friendly",
   wordCount: "1500",
-  model: "llama-3.3-70b-versatile",
+  model: DEFAULT_GROQ_MODEL,
   
   // Step 2-3: Outline
   outline: "",
@@ -1569,7 +1571,7 @@ async function aiSavePost(published) {
     if (resultDiv) resultDiv.innerHTML = `<div class="ai-success">✅ ${published ? "Published" : (aiState.status === "scheduled" ? "Scheduled" : "Draft saved")} successfully! <a href="#blog_mgr" onclick="location.hash='#blog_mgr';setTimeout(()=>route(),100)">View in Blog Manager →</a></div>`;
     
     // Reset state
-    aiState = { step: 1, topic: "", focus_keyword: "", experience_notes: "", target_reader: "", language: "en", audience: "beginners", tone: "friendly", wordCount: "1500", model: "llama-3.3-70b-versatile", outline: "", refinedOutline: "", headings_json: "", article: "", title_options: [], selected_title_index: 0, slug: "", category: "Web Development", read_time: 5, cover_url: "", cover_alt: "", og_image: "", og_title: "", og_description: "", twitter_card: "summary_large_image", twitter_title: "", twitter_description: "", twitter_image: "", meta_title: "", meta_description: "", schema_type: "BlogPosting", tags: "", faq: "", facts_to_check: [], facts_checked: [], internal_links: [], related_posts: "", author_override: "", publish_at: "", published_at: "", status: "draft", hide_from_google: false, seo_score: 0, slug_unique: null, slug_checked_slug: "", facts_checked_ok: false, read_once: false, images_own: false, editingId: null, canonical_url: "", author: "Naina Jangra" };
+    aiState = { step: 1, topic: "", focus_keyword: "", experience_notes: "", target_reader: "", language: "en", audience: "beginners", tone: "friendly", wordCount: "1500", model: DEFAULT_GROQ_MODEL, outline: "", refinedOutline: "", headings_json: "", article: "", title_options: [], selected_title_index: 0, slug: "", category: "Web Development", read_time: 5, cover_url: "", cover_alt: "", og_image: "", og_title: "", og_description: "", twitter_card: "summary_large_image", twitter_title: "", twitter_description: "", twitter_image: "", meta_title: "", meta_description: "", schema_type: "BlogPosting", tags: "", faq: "", facts_to_check: [], facts_checked: [], internal_links: [], related_posts: "", author_override: "", publish_at: "", published_at: "", status: "draft", hide_from_google: false, seo_score: 0, slug_unique: null, slug_checked_slug: "", facts_checked_ok: false, read_once: false, images_own: false, editingId: null, canonical_url: "", author: "Naina Jangra" };
     
     setTimeout(() => { aiState.step = 1; renderAiStep(); }, 1500);
   } catch (e) {
@@ -1796,7 +1798,7 @@ async function aiEditPost(id) {
     audience: "beginners",
     tone: "friendly",
     wordCount: "1500",
-    model: "llama-3.3-70b-versatile",
+  model: DEFAULT_GROQ_MODEL,
     outline: "",
     refinedOutline: "",
     headings_json: typeof data.headings === "string" ? data.headings : JSON.stringify(data.headings || []),
