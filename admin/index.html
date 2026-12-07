@@ -826,8 +826,8 @@ function showLogin(msg){document.body.classList.add("noauth");$("#login").hidden
  ["#le","#lp"].forEach(i=>$(i).onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go()}})}
 boot().catch(e=>{document.body.classList.remove("noauth");$("#view").innerHTML='<p class="empty">Something went wrong: '+esc(e.message)+'</p>'});
 </script>
-<script defer src="/admin/image-upload.js"></script>
-<script defer src="/admin/admin-ai-agent.js"></script>
+<script defer src="/admin/image-upload.js?v=20261207"></script>
+<script defer src="/admin/admin-ai-agent.js?v=20261207"></script>
 <div id="sbModal" class="card" style="position:fixed;inset:0;z-index:90;background:#0006;display:none;place-items:center;padding:20px"><div class="card" style="background:var(--card);border-radius:20px;padding:22px;width:min(560px,96vw);max-height:88vh;overflow:auto;box-shadow:var(--sh)">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="margin:0;color:var(--tx)">Manage Sidebar</h3><button class="btn sec" onclick="sbClose()">✕</button></div>
 <div id="sbList" style="display:grid;gap:8px;margin-bottom:16px"></div>
@@ -903,9 +903,9 @@ boot().catch(e=>{document.body.classList.remove("noauth");$("#view").innerHTML='
     if(loading) return loading;
     loading = new Promise(function(resolve){
       var s=document.createElement('script');
-      s.src='/admin/admin-ai-agent.js';
+      s.src='/admin/admin-ai-agent.js?v=20261207';
       s.onload=function(){resolve(true);};
-      s.onerror=function(){console.error('AI Blog Agent script failed to load from /admin/admin-ai-agent.js');resolve(false);};
+      s.onerror=function(){console.error('AI Blog Agent script failed to load from /admin/admin-ai-agent.js?v=20261207');resolve(false);};
       document.head.appendChild(s);
     });
     return loading;

@@ -193,6 +193,7 @@ async function aiBlog() {
 }
 
 function renderAiStep() {
+  console.log("[AI Agent] renderAiStep called, step:", aiState.step);
   const c = $("#aiBlog");
   if (!c) return;
   const progress = ((aiState.step - 1) / 7) * 100;
@@ -214,6 +215,7 @@ function renderAiStep() {
 }
 
 function renderAiStepContent() {
+  console.log("[AI Agent] renderAiStepContent called, step:", aiState.step);
   const c = $("#aiStepContent");
   if (!c) return;
 
@@ -450,8 +452,10 @@ RETURN JSON ONLY with this exact schema:
     if (!keywordInH2) warnings.push("Focus keyword is not in any H2 heading.");
     if (!aiState.title_options || aiState.title_options.length < 3) warnings.push("AI returned fewer than 3 title options.");
 
+    console.log("[AI Agent] step:", aiState.step, "outline length:", aiState.outline?.length);
     aiState.step = 2;
     renderAiStep();
+    console.log("[AI Agent] after render step:", aiState.step);
     toast(warnings.length ? "Outline generated. Review warnings: " + warnings[0] : "Outline generated! Review and approve.");
     if (warnings.length) setTimeout(() => toast(warnings.join(" ")), 1200);
   } catch (e) {
@@ -562,8 +566,10 @@ Return ONLY the HTML content.`;
     
     const result = await callGroq(prompt, aiState.model, 3000);
     aiState.article = result;
+    console.log("[AI Agent] step:", aiState.step, "-> 5");
     aiState.step = 5;
     renderAiStep();
+    console.log("[AI Agent] after render step:", aiState.step);
     updateTokenCount();
     const warnings = aiArticleWarnings();
     toast(warnings.length ? "Article written with warnings: " + warnings[0] : "Article written!");
@@ -877,8 +883,10 @@ async function aiSaveStep5AndContinue() {
   aiState.faq = $("#aiFAQ").value.trim();
   aiState.category = $("#aiCategory").value;
   aiState.slug = $("#aiSlug").value.trim();
+  console.log("[AI Agent] step:", aiState.step, "-> 6");
   aiState.step = 6;
   renderAiStep();
+  console.log("[AI Agent] after render step:", aiState.step);
 }
 
 // ============================================================
@@ -998,8 +1006,10 @@ async function aiSaveStep6AndContinue() {
   aiState.twitter_title = $("#aiTwitterTitle").value.trim();
   aiState.twitter_description = $("#aiTwitterDesc").value.trim();
   aiState.twitter_image = $("#aiTwitterImage").value.trim() || aiState.og_image;
+  console.log("[AI Agent] step:", aiState.step, "-> 7");
   aiState.step = 7;
   renderAiStep();
+  console.log("[AI Agent] after render step:", aiState.step);
 }
 
 function aiDragOver(e) { e.preventDefault(); e.currentTarget.classList.add('drag'); }
@@ -1442,8 +1452,10 @@ async function aiUnpublish() {
 async function aiPublish() {
   if (!aiCanPublish()) { toast("Pehle saare facts tick karo aur Facts Checked box tick karo"); return; }
   aiState.status = "published";
+  console.log("[AI Agent] step:", aiState.step, "-> 8");
   aiState.step = 8;
   renderAiStep();
+  console.log("[AI Agent] after render step:", aiState.step);
   await aiSavePost(true);
 }
 
@@ -1453,8 +1465,10 @@ async function aiSchedule() {
   aiState.publish_at = el ? el.value : aiState.publish_at;
   if (!aiState.publish_at) { toast("Please select schedule date/time"); return; }
   aiState.status = "scheduled";
+  console.log("[AI Agent] step:", aiState.step, "-> 8");
   aiState.step = 8;
   renderAiStep();
+  console.log("[AI Agent] after render step:", aiState.step);
   await aiSavePost(false);
 }
 
