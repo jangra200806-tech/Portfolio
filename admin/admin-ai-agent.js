@@ -388,7 +388,7 @@ function renderStep2_Outline(c) {
 }
 
 async function aiGenerateOutline() {
-  const btn = event.target; btn.disabled = true; btn.textContent = "Generating…";
+  const btn = (typeof event !== "undefined" && event.target) || null; if (btn) { btn.disabled = true; btn.textContent = "Generating…"; }
   
   try {
     const publishedBlogs = await getPublishedBlogsForLinks();
@@ -455,7 +455,7 @@ RETURN JSON ONLY with this exact schema:
   } catch (e) {
     toast("Error: " + e.message);
   } finally {
-    btn.disabled = false; btn.textContent = "Generate Outline →";
+    if (btn) { btn.disabled = false; btn.textContent = "Generate Outline →"; }
   }
 }
 
@@ -531,7 +531,7 @@ function renderStep4_WriteArticle(c) {
 }
 
 async function aiGenerateArticle() {
-  const btn = event.target; btn.disabled = true; btn.textContent = "Writing…";
+  const btn = (typeof event !== "undefined" && event.target) || null; if (btn) { btn.disabled = true; btn.textContent = "Writing…"; }
   
   try {
     const prompt = `${AI_SYSTEM_PROMPT}
@@ -573,7 +573,7 @@ Return ONLY the HTML content.`;
   } catch (e) {
     toast("Error: " + e.message);
   } finally {
-    btn.disabled = false; btn.textContent = "Write Article →";
+    if (btn) { btn.disabled = false; btn.textContent = "Write Article →"; }
   }
 }
 
@@ -709,7 +709,7 @@ function updateCharCount(id, value) {
 }
 
 async function aiGenerateAllSEO() {
-  const btn = event.target; btn.disabled = true; btn.textContent = "Generating…";
+  const btn = (typeof event !== "undefined" && event.target) || null; if (btn) { btn.disabled = true; btn.textContent = "Generating…"; }
   
   try {
     const publishedBlogs = await getPublishedBlogsForLinks();
@@ -766,13 +766,13 @@ RETURN JSON with exact schema:
   } catch (e) {
     toast("Error: " + e.message);
   } finally {
-    btn.disabled = false; btn.textContent = "🔄 Auto-generate All SEO Fields";
+    if (btn) { btn.disabled = false; btn.textContent = "🔄 Auto-generate All SEO Fields"; }
   }
 }
 
 // Individual regenerate functions
 async function aiRegenerateTitles() {
-  const btn = event.target; btn.disabled = true; btn.textContent = "🔄 Regenerating…";
+  const btn = (typeof event !== "undefined" && event.target) || null; if (btn) { btn.disabled = true; btn.textContent = "🔄 Regenerating…"; }
   try {
     const prompt = `${AI_SYSTEM_PROMPT}\n\nGenerate 3 title options (40-65 chars each, focus keyword "${aiState.focus_keyword}" included). Return JSON: {"titles":["opt1","opt2","opt3"]}`;
     const result = await callGroq(prompt, aiState.model, 1000, { type: "json_object" });
@@ -782,11 +782,11 @@ async function aiRegenerateTitles() {
     renderAiStep();
     toast("Titles regenerated!");
   } catch (e) { toast("Error: " + e.message); }
-  finally { btn.disabled = false; btn.textContent = "🔄 Regenerate Titles"; }
+  finally { if (btn) { btn.disabled = false; btn.textContent = "🔄 Regenerate Titles"; } }
 }
 
 async function aiRegenerateSlug() {
-  const btn = event.target; btn.disabled = true; btn.textContent = "🔄…";
+  const btn = (typeof event !== "undefined" && event.target) || null; if (btn) { btn.disabled = true; btn.textContent = "🔄…"; }
   try {
     const title = aiState.title_options[aiState.selected_title_index] || aiState.topic;
     const prompt = `${AI_SYSTEM_PROMPT}\n\nGenerate slug for: "${title}" with focus keyword "${aiState.focus_keyword}". 3-6 words, lowercase, hyphens, no stop words. Return JSON: {"slug":"..."}`;
@@ -796,11 +796,11 @@ async function aiRegenerateSlug() {
     renderAiStep();
     toast("Slug regenerated!");
   } catch (e) { toast("Error: " + e.message); }
-  finally { btn.disabled = false; btn.textContent = "🔄 Regenerate"; }
+  finally { if (btn) { btn.disabled = false; btn.textContent = "🔄 Regenerate"; } }
 }
 
 async function aiRegenerateMetaTitle() {
-  const btn = event.target; btn.disabled = true; btn.textContent = "🔄…";
+  const btn = (typeof event !== "undefined" && event.target) || null; if (btn) { btn.disabled = true; btn.textContent = "🔄…"; }
   try {
     const prompt = `${AI_SYSTEM_PROMPT}\n\nGenerate meta title (≤60 chars, keyword early) for: "${aiState.title_options[aiState.selected_title_index] || aiState.topic}". Return JSON: {"meta_title":"..."}`;
     const result = await callGroq(prompt, aiState.model, 500, { type: "json_object" });
@@ -808,11 +808,11 @@ async function aiRegenerateMetaTitle() {
     aiState.meta_title = parsed.meta_title || "";
     renderAiStep();
   } catch (e) { toast("Error: " + e.message); }
-  finally { btn.disabled = false; btn.textContent = "🔄 Regenerate"; }
+  finally { if (btn) { btn.disabled = false; btn.textContent = "🔄 Regenerate"; } }
 }
 
 async function aiRegenerateMetaDesc() {
-  const btn = event.target; btn.disabled = true; btn.textContent = "🔄…";
+  const btn = (typeof event !== "undefined" && event.target) || null; if (btn) { btn.disabled = true; btn.textContent = "🔄…"; }
   try {
     const prompt = `${AI_SYSTEM_PROMPT}\n\nGenerate meta description (140-160 chars, has keyword "${aiState.focus_keyword}") for article about "${aiState.topic}". Return JSON: {"meta_description":"..."}`;
     const result = await callGroq(prompt, aiState.model, 500, { type: "json_object" });
@@ -820,11 +820,11 @@ async function aiRegenerateMetaDesc() {
     aiState.meta_description = parsed.meta_description || "";
     renderAiStep();
   } catch (e) { toast("Error: " + e.message); }
-  finally { btn.disabled = false; btn.textContent = "🔄 Regenerate"; }
+  finally { if (btn) { btn.disabled = false; btn.textContent = "🔄 Regenerate"; } }
 }
 
 async function aiRegenerateExcerpt() {
-  const btn = event.target; btn.disabled = true; btn.textContent = "🔄…";
+  const btn = (typeof event !== "undefined" && event.target) || null; if (btn) { btn.disabled = true; btn.textContent = "🔄…"; }
   try {
     const prompt = `${AI_SYSTEM_PROMPT}\n\nGenerate excerpt (≤200 chars, 1-2 lines) for: "${aiState.topic}". Return JSON: {"excerpt":"..."}`;
     const result = await callGroq(prompt, aiState.model, 500, { type: "json_object" });
@@ -832,11 +832,11 @@ async function aiRegenerateExcerpt() {
     aiState.excerpt = parsed.excerpt || "";
     renderAiStep();
   } catch (e) { toast("Error: " + e.message); }
-  finally { btn.disabled = false; btn.textContent = "🔄 Regenerate"; }
+  finally { if (btn) { btn.disabled = false; btn.textContent = "🔄 Regenerate"; } }
 }
 
 async function aiRegenerateTags() {
-  const btn = event.target; btn.disabled = true; btn.textContent = "🔄…";
+  const btn = (typeof event !== "undefined" && event.target) || null; if (btn) { btn.disabled = true; btn.textContent = "🔄…"; }
   try {
     const prompt = `${AI_SYSTEM_PROMPT}\n\nGenerate 5-6 tags (1-3 words, lowercase) for: "${aiState.topic}". Return JSON: {"tags":"tag1, tag2, tag3, tag4, tag5"}`;
     const result = await callGroq(prompt, aiState.model, 500, { type: "json_object" });
@@ -844,11 +844,11 @@ async function aiRegenerateTags() {
     aiState.tags = parsed.tags || "";
     renderAiStep();
   } catch (e) { toast("Error: " + e.message); }
-  finally { btn.disabled = false; btn.textContent = "🔄 Regenerate"; }
+  finally { if (btn) { btn.disabled = false; btn.textContent = "🔄 Regenerate"; } }
 }
 
 async function aiRegenerateAltText() {
-  const btn = event.target; btn.disabled = true; btn.textContent = "🔄…";
+  const btn = (typeof event !== "undefined" && event.target) || null; if (btn) { btn.disabled = true; btn.textContent = "🔄…"; }
   try {
     const prompt = `${AI_SYSTEM_PROMPT}\n\nGenerate alt text (5-15 words, descriptive, no keyword stuffing) for cover image of: "${aiState.topic}". Return JSON: {"alt":"..."}`;
     const result = await callGroq(prompt, aiState.model, 500, { type: "json_object" });
@@ -856,11 +856,11 @@ async function aiRegenerateAltText() {
     aiState.cover_alt = parsed.alt || "";
     renderAiStep();
   } catch (e) { toast("Error: " + e.message); }
-  finally { btn.disabled = false; btn.textContent = "🔄 Regenerate"; }
+  finally { if (btn) { btn.disabled = false; btn.textContent = "🔄 Regenerate"; } }
 }
 
 async function aiRegenerateFAQ() {
-  const btn = event.target; btn.disabled = true; btn.textContent = "🔄…";
+  const btn = (typeof event !== "undefined" && event.target) || null; if (btn) { btn.disabled = true; btn.textContent = "🔄…"; }
   try {
     const prompt = `${AI_SYSTEM_PROMPT}\n\nGenerate 3-5 FAQs for: "${aiState.topic}". Real questions people ask. Return JSON: {"faq":[{"question":"Q?","answer":"A."}]}`;
     const result = await callGroq(prompt, aiState.model, 1000, { type: "json_object" });
@@ -868,7 +868,7 @@ async function aiRegenerateFAQ() {
     aiState.faq = JSON.stringify(parsed.faq || []);
     renderAiStep();
   } catch (e) { toast("Error: " + e.message); }
-  finally { btn.disabled = false; btn.textContent = "🔄 Regenerate"; }
+  finally { if (btn) { btn.disabled = false; btn.textContent = "🔄 Regenerate"; } }
 }
 
 async function aiSaveStep5AndContinue() {
@@ -963,7 +963,7 @@ function renderInternalLinks() {
 }
 
 async function aiRegenerateInternalLinks() {
-  const btn = event.target; btn.disabled = true; btn.textContent = "Finding…";
+  const btn = (typeof event !== "undefined" && event.target) || null; if (btn) { btn.disabled = true; btn.textContent = "Finding…"; }
   try {
     const publishedBlogs = await getPublishedBlogsForLinks();
     if (publishedBlogs.length < 2) {
@@ -978,7 +978,7 @@ async function aiRegenerateInternalLinks() {
     renderAiStep();
     toast("Internal links suggested!");
   } catch (e) { toast("Error: " + e.message); }
-  finally { btn.disabled = false; btn.textContent = "🔄 Auto-suggest Internal Links"; }
+  finally { if (btn) { btn.disabled = false; btn.textContent = "🔄 Auto-suggest Internal Links"; } }
 }
 
 async function aiSaveStep6AndContinue() {
