@@ -436,6 +436,9 @@ RETURN JSON ONLY with this exact schema:
     aiState.selected_title_index = 0;
     aiState.slug = parsed.slug || "";
     aiState.outline = parsed.outline_md || "";
+    if (!aiState.outline || aiState.outline.trim() === "") {
+      throw new Error("Outline is empty. Try generating again.");
+    }
     aiState.refinedOutline = parsed.outline_md || "";
     aiState.headings_json = "";
     aiState.tags = (parsed.suggested_tags || []).join(", ");
@@ -451,6 +454,7 @@ RETURN JSON ONLY with this exact schema:
     if (!keywordInH2) warnings.push("Focus keyword is not in any H2 heading.");
     if (!aiState.title_options || aiState.title_options.length < 3) warnings.push("AI returned fewer than 3 title options.");
 
+    aiState.step = 2;
     renderAiStep();
     toast(warnings.length ? "Outline generated. Review warnings: " + warnings[0] : "Outline generated! Review and approve.");
     if (warnings.length) setTimeout(() => toast(warnings.join(" ")), 1200);
@@ -1448,6 +1452,8 @@ async function aiUnpublish() {
 async function aiPublish() {
   if (!aiCanPublish()) { toast("Pehle saare facts tick karo aur Facts Checked box tick karo"); return; }
   aiState.status = "published";
+  aiState.step = 8;
+  renderAiStep();
   await aiSavePost(true);
 }
 
@@ -1457,6 +1463,8 @@ async function aiSchedule() {
   aiState.publish_at = el ? el.value : aiState.publish_at;
   if (!aiState.publish_at) { toast("Please select schedule date/time"); return; }
   aiState.status = "scheduled";
+  aiState.step = 8;
+  renderAiStep();
   await aiSavePost(false);
 }
 
