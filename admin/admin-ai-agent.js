@@ -1898,7 +1898,14 @@ async function aiCheckMyBlog() {
 }
 
 // Export for admin/index.html wrapper
-window.AIBlogAgent = { init: aiBlog, check: aiCheckMyBlog };
+try {
+  window.AIBlogAgent = { init: aiBlog, check: aiCheckMyBlog };
+  window.__aiAgentLoaded = true;
+} catch (e) {
+  window.AIBlogAgent = null;
+  window.__aiAgentError = e.message;
+  console.error("AI Blog Agent export failed:", e);
+}
 /* Standalone mount: adds a floating button so the main admin panel is never modified. */
 (function(){
   function mount(){
@@ -1909,7 +1916,8 @@ window.AIBlogAgent = { init: aiBlog, check: aiCheckMyBlog };
     b.style.cssText='position:fixed;right:18px;bottom:18px;z-index:9999;padding:12px 16px;border:none;border-radius:14px;background:linear-gradient(90deg,#D94F80,#E88EAD);color:#fff;font:700 .9rem Poppins,sans-serif;cursor:pointer;box-shadow:0 8px 24px #D94F8055';
     b.onclick=function(){
       if(window.AIBlogAgent&&window.AIBlogAgent.init){window.AIBlogAgent.init();}
-      else{alert('AI Blog Agent module not loaded');}
+      else if(window.__aiAgentError){alert('AI Blog Agent load error: '+window.__aiAgentError);}
+      else{alert('AI Blog Agent module not loaded. Reload admin panel.');}
     };
     document.body.appendChild(b);
   }

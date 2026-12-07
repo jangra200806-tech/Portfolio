@@ -898,19 +898,34 @@ boot().catch(e=>{document.body.classList.remove("noauth");$("#view").innerHTML='
 </script>
 <script>
 (function(){
- function inject(){
-  if(location.hash!=='#blog'){var x=document.getElementById('blogAiBtn');if(x)x.remove();return;}
-  var hd=document.querySelector('.pagehd');if(!hd)return;
-  if(document.getElementById('blogAiBtn'))return;
-  var b=document.createElement('button');b.id='blogAiBtn';b.type='button';b.className='btn sec';b.textContent='🤖 AI Blog Agent';b.style.marginLeft='8px';
-  b.onclick=function(){
-   if(window.AIBlogAgent&&window.AIBlogAgent.init){window.AIBlogAgent.init();return;}
-   var fab=document.getElementById('aiAgentFab');if(fab){fab.click();return;}
-   alert('AI Blog Agent module not loaded. Reload admin panel.');
-  };
-  hd.appendChild(b);
- }
- addEventListener('hashchange',inject);document.addEventListener('DOMContentLoaded',inject);setTimeout(inject,1200);setInterval(inject,1500);
+  var tried=0;
+  function loadAgentScript(){
+    return new Promise(function(resolve){
+      var s=document.createElement('script');
+      s.src='admin-ai-agent.js';
+      s.onload=function(){resolve(true);};
+      s.onerror=function(){resolve(false);};
+      document.head.appendChild(s);
+    });
+  }
+  function inject(){
+   if(location.hash!=='#blog'){var x=document.getElementById('blogAiBtn');if(x)x.remove();return;}
+   var hd=document.querySelector('.pagehd');if(!hd)return;
+   if(document.getElementById('blogAiBtn'))return;
+   var b=document.createElement('button');b.id='blogAiBtn';b.type='button';b.className='btn sec';b.textContent='🤖 AI Blog Agent';b.style.marginLeft='8px';
+   b.onclick=function(){
+    tried++;
+    if(window.AIBlogAgent&&window.AIBlogAgent.init){window.AIBlogAgent.init();return;}
+    if(window.__aiAgentError){alert('AI Blog Agent load error: '+window.__aiAgentError+'\nAdmin panel reload karein.');return;}
+    if(tried<3){alert('AI Blog Agent load ho raha hai, thoda wait karein ya reload karein.');return;}
+    loadAgentScript().then(function(ok){
+     if(ok&&window.AIBlogAgent&&window.AIBlogAgent.init){window.AIBlogAgent.init();}
+     else{alert('AI Blog Agent module nahi load ho paaya. Admin panel reload karein.');}
+    });
+   };
+   hd.appendChild(b);
+  }
+  addEventListener('hashchange',inject);document.addEventListener('DOMContentLoaded',inject);setTimeout(inject,1200);setInterval(inject,1500);
 })();
 </script>
 </body></html>
