@@ -77,7 +77,16 @@ module.exports = async function handler(req, res) {
           return res.status(response.status).json({ error: `Groq API error: ${error}` });
         }
         const data = await response.json();
-        return data.choices[0].message.content;
+        // gpt-oss may return content in choices[0].message.content or choices[0].message.reasoning
+        // For reasoning models, content might be in reasoning field
+        let content = data.choices?.[0]?.message?.content;
+        if (!content && data.choices?.[0]?.message?.reasoning) {
+          content = data.choices[0].message.reasoning;
+        }
+        if (!content) {
+          return res.status(502).json({ error: 'AI returned empty content', raw: JSON.stringify(data) });
+        }
+        return content;
       }
       content = await groqFetch();
     } else {

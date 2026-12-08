@@ -421,22 +421,39 @@ RETURN JSON ONLY with this exact schema:
     
     const result = await callGroq(prompt, aiState.model, 1200, { type: "json_object" });
     
-    // Parse result
+    // Parse result with robust handling for gpt-oss response format
     let parsed;
     if (typeof result === "string") {
-      try { parsed = JSON.parse(result.replace(/^```json\n?/, '').replace(/\n?```$/, '').trim()); }
-      catch (e) { throw new Error("Invalid JSON from AI"); }
-    } else {
+      try { 
+        // Try to extract JSON from the response
+        const cleaned = result.replace(/^```json\n?/, '').replace(/\n?```$/, '').trim();
+        parsed = JSON.parse(cleaned); 
+      } catch (e) { 
+        // Try to find JSON object in the response
+        const jsonMatch = result.match(/\{[\s\S]*\}/);
+        if (jsonMatch) {
+          try { parsed = JSON.parse(jsonMatch[0]); } 
+          catch (e2) { throw new Error("Invalid JSON from AI: " + e2.message); }
+        } else {
+          throw new Error("Invalid JSON from AI: " + e.message);
+        }
+      }
+    } else if (result && typeof result === "object") {
       parsed = result;
+    } else {
+      throw new Error("Unexpected AI response format");
     }
     
     aiState.title_options = parsed.title_options || [];
     aiState.selected_title_index = 0;
     aiState.slug = parsed.slug || "";
     aiState.outline = parsed.outline_md || "";
+    
+    // Check for empty outline
     if (!aiState.outline || aiState.outline.trim() === "") {
-      throw new Error("Outline is empty. Try generating again.");
+      throw new Error("Outline khaali aaya, dobara try karo");
     }
+    
     aiState.refinedOutline = parsed.outline_md || "";
     aiState.headings_json = "";
     aiState.tags = (parsed.suggested_tags || []).join(", ");
@@ -565,6 +582,12 @@ REQUIREMENTS:
 Return ONLY the HTML content.`;
     
     const result = await callGroq(prompt, aiState.model, 3000);
+    
+    // Check for empty article
+    if (!result || result.trim() === "") {
+      throw new Error("Article khaali aaya, dobara try karo");
+    }
+    
     aiState.article = result;
     console.log("[AI Agent] step:", aiState.step, "-> 5");
     aiState.step = 5;
@@ -1689,6 +1712,8 @@ async function callGroq(prompt, model, maxTokens, responseFormat) {
       const retryMatch = (data.error || "").match(/try again in (\d+(?:\.\d+)?)s/i);
       const waitSec = retryMatch ? Math.ceil(parseFloat(retryMatch[1])) + 1 : 15;
       if (attempt === 1) {
+        const btn = (typeof event !== "undefined" && event.target) || document.querySelector("button[disabled]");
+        if (btn) btn.textContent = "Retrying...";
         await new Promise(r => setTimeout(r, waitSec * 1000));
         return doFetch(2);
       }
@@ -1696,8 +1721,20 @@ async function callGroq(prompt, model, maxTokens, responseFormat) {
     }
     
     if (!res.ok) throw new Error(data.error || "AI API error (" + res.status + ")");
-    if (data.content == null) throw new Error("AI API returned empty response");
-    return data.content;
+    
+    // Handle gpt-oss response format - content may be in content or reasoning field
+    let content = data.content;
+    if (!content && data.reasoning) {
+      content = data.reasoning;
+    }
+    if (content == null) throw new Error("AI API returned empty response");
+    
+    // Strip markdown code fences if present
+    if (typeof content === "string") {
+      content = content.replace(/^```json\n?/, '').replace(/\n?```$/, '').trim();
+    }
+    
+    return content;
   }
   
   return doFetch();
