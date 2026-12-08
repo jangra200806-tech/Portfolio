@@ -556,6 +556,79 @@ function renderStep4_WriteArticle(c) {
 async function aiGenerateArticle() {
   const btn = (typeof event !== "undefined" && event.target) || null; if (btn) { btn.disabled = true; btn.textContent = "Writing…"; }
   
+  // Helper to call Groq with article-specific settings
+  async function generateArticleCall(prompt, maxTokens, attempt = 1) {
+    const isReasoningModel = (aiState.model || "").includes("gpt-oss");
+    const res = await fetch("/api/groq", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + ((session && session.access_token) || "")
+      },
+      body: JSON.stringify({ prompt, model: aiState.model, maxTokens, temperature: 0.7, responseFormat: { type: 'text' }, reasoningEffort: isReasoningModel ? "low" : undefined })
+    });
+    const data = await res.json().catch(() => ({}));
+    
+    if (res.status === 429) {
+      const retryMatch = (data.error || "").match(/try again in (\d+(?:\.\d+)?)s/i);
+      const waitSec = retryMatch ? Math.ceil(parseFloat(retryMatch[1])) + 1 : 15;
+      if (attempt === 1) {
+        const btn2 = (typeof event !== "undefined" && event.target) || document.querySelector("button[disabled]");
+        if (btn2) btn2.textContent = "Retrying...";
+        await new Promise(r => setTimeout(r, waitSec * 1000));
+        return generateArticleCall(prompt, maxTokens, 2);
+      }
+      throw new Error("Groq limit lag gayi hai, 1 minute baad dobara try karo.");
+    }
+    
+    if (!res.ok) throw new Error(data.error || "AI API error (" + res.status + ")");
+    
+    let content = data.content;
+    if (!content && data.reasoning) {
+      content = data.reasoning;
+    }
+    if (typeof content === "string") {
+      content = content.replace(/^```html\n?/, '').replace(/\n?```$/, '').trim();
+    }
+    
+    console.log(`[Article Gen] content_length: ${content?.length || 0}, finish_reason: ${data.finish_reason || 'unknown'}`);
+    
+    if (!content || content.trim() === "") {
+      // If tokens exhausted, retry with more tokens once
+      if (data.finish_reason === 'length' && attempt === 1) {
+        const increasedTokens = Math.min(maxTokens + 2000, 8000);
+        console.log(`[Article Gen] Tokens exhausted, retrying with ${increasedTokens} tokens`);
+        return generateArticleCall(prompt, increasedTokens, 2);
+      }
+      throw new Error("Article khaali aaya, dobara try karo");
+    }
+    
+    return content;
+  }
+  
+  // For very long articles, split into 2 parts if needed
+  async function generateFullArticle(prompt, maxTokens) {
+    // Try single call first with higher token limit
+    try {
+      return await generateArticleCall(prompt, maxTokens);
+    } catch (e) {
+      // If still failing, try splitting into 2 parts
+      if (maxTokens >= 4000) {
+        console.log("[Article Gen] Splitting article into 2 parts");
+        const part1Prompt = prompt + "\n\nIMPORTANT: Write ONLY the first half of the article (intro + first 3-4 sections). End with a clear transition sentence.";
+        const part2Prompt = prompt + "\n\nIMPORTANT: Write ONLY the second half of the article (remaining sections + conclusion). Start directly with the next heading.";
+        
+        const part1 = await generateArticleCall(part1Prompt, Math.floor(maxTokens / 2));
+        const part2 = await generateArticleCall(part2Prompt, Math.floor(maxTokens / 2));
+        
+        if (part1 && part2) {
+          return part1 + "\n\n" + part2;
+        }
+      }
+      throw e;
+    }
+  }
+  
   try {
     const prompt = `You are an AI blog writer for Naina Jangra. Write the COMPLETE BLOG ARTICLE in HTML format.
 
@@ -581,7 +654,10 @@ REQUIREMENTS:
 
 Return ONLY the HTML content.`;
     
-    const result = await callGroq(prompt, aiState.model, 3000);
+    // Use higher token limit for articles (at least 4000, up to 6000)
+    const maxTokens = Math.max(4000, parseInt(aiState.wordCount) * 4 || 4000);
+    
+    const result = await generateFullArticle(prompt, maxTokens);
     
     // Check for empty article
     if (!result || result.trim() === "") {

@@ -43,15 +43,16 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ error: `${AI_PROVIDER.toUpperCase()}_API_KEY not configured` });
   }
 
-  try {
+    try {
     let content;
+    let finishReason = null;
     if (AI_PROVIDER === 'groq') {
-      async function groqFetch(attempt = 1) {
+      async function groqFetch(attempt = 1, customMaxTokens = null) {
         const isReasoningModel = (model || process.env.GROQ_MODEL || '').includes('gpt-oss');
         const body = {
           model: model || process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
           messages: [{ role: 'user', content: prompt }],
-          max_tokens: maxTokens || 4000,
+          max_tokens: customMaxTokens || maxTokens || 4000,
           temperature: temperature || 0.7,
           response_format: responseFormat || { type: 'text' }
         };
@@ -72,18 +73,29 @@ module.exports = async function handler(req, res) {
             const retryMatch = error.match(/try again in (\d+(?:\.\d+)?)s/i);
             const waitSec = retryMatch ? Math.ceil(parseFloat(retryMatch[1])) + 1 : 15;
             await new Promise(r => setTimeout(r, waitSec * 1000));
-            return groqFetch(2);
+            return groqFetch(2, customMaxTokens);
           }
           return res.status(response.status).json({ error: `Groq API error: ${error}` });
         }
         const data = await response.json();
+        finishReason = data.choices?.[0]?.finish_reason;
         // gpt-oss may return content in choices[0].message.content or choices[0].message.reasoning
         // For reasoning models, content might be in reasoning field
         let content = data.choices?.[0]?.message?.content;
-        if (!content && data.choices?.[0]?.message?.reasoning) {
-          content = data.choices[0].message.reasoning;
+        const reasoning = data.choices?.[0]?.message?.reasoning;
+        const contentLength = content ? content.length : 0;
+        const reasoningLength = reasoning ? reasoning.length : 0;
+        console.log(`[Groq] finish_reason: ${finishReason}, content_length: ${contentLength}, reasoning_length: ${reasoningLength}, max_tokens: ${body.max_tokens}`);
+        if (!content && reasoning) {
+          content = reasoning;
         }
         if (!content) {
+          // If finish_reason is length, tokens ran out - retry with more tokens
+          if (finishReason === 'length' && attempt === 1) {
+            const increasedTokens = Math.min((customMaxTokens || maxTokens || 4000) + 2000, 8000);
+            console.log(`[Groq] Tokens exhausted, retrying with ${increasedTokens} tokens`);
+            return groqFetch(2, increasedTokens);
+          }
           return res.status(502).json({ error: 'AI returned empty content', raw: JSON.stringify(data) });
         }
         return content;
