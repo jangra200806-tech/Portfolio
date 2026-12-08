@@ -192,6 +192,351 @@ async function aiBlog() {
   renderAiStep();
 }
 
+// ============================================================
+// AUTO CREATE FULL POST (One-click from topic only)
+// ============================================================
+async function aiAutoCreateFullPost() {
+  const topic = prompt("Enter Blog Topic for Auto Create:", "");
+  if (!topic || !topic.trim()) return;
+  
+  console.log("[AI Agent] Auto Create started for topic:", topic);
+  
+  // Load experience notes from settings
+  let experienceNotes = "";
+  try {
+    const { data: settings } = await sb.from("site_settings").select("ai_experience_notes").eq("id", 1).maybeSingle();
+    experienceNotes = settings?.ai_experience_notes || "";
+  } catch (e) {
+    console.log("[AI Agent] Could not load experience notes from settings:", e.message);
+  }
+  
+  // Show loading UI
+  const c = $("#aiBlog");
+  if (c) {
+    c.innerHTML = `
+      <div class="ai-step" style="text-align:center;padding:40px">
+        <div class="ai-loading" style="margin:0 auto 16px;width:40px;height:40px;border-width:3px"></div>
+        <h3>Auto Create in Progress...</h3>
+        <p id="autoCreateStatus" style="color:var(--mut);margin-top:8px">Starting...</p>
+        <div class="ai-progress" style="margin-top:16px">
+          <div class="bar"><div id="autoCreateProgress" style="width:0%"></div></div>
+          <span id="autoCreateStepText">Initializing...</span>
+        </div>
+      </div>
+    `;
+  }
+  
+  function updateAutoCreateUI(step, total, message) {
+    const pct = ((step - 1) / (total - 1)) * 100;
+    const progressEl = $("#autoCreateProgress");
+    const statusEl = $("#autoCreateStatus");
+    const stepTextEl = $("#autoCreateStepText");
+    if (progressEl) progressEl.style.width = pct + "%";
+    if (statusEl) statusEl.textContent = message;
+    if (stepTextEl) stepTextEl.textContent = `Step ${step} of ${total}`;
+    console.log(`[AI Agent] Auto Create step ${step}/${total}:`, message);
+  }
+  
+  // Helper: delay between steps
+  function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+  
+  // Helper: call Groq with auto-retry for 429 and empty content
+  async function autoCallGroq(prompt, maxTokens, responseFormat, stepName) {
+    const isReasoningModel = (aiState.model || "").includes("gpt-oss");
+    
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      const { data: { session } } = await sb.auth.getSession();
+      const res = await fetch("/api/groq", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + ((session && session.access_token) || "")
+        },
+        body: JSON.stringify({ 
+          prompt, 
+          model: aiState.model, 
+          maxTokens, 
+          temperature: 0.7, 
+          responseFormat, 
+          reasoningEffort: isReasoningModel ? "low" : undefined 
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      
+      if (res.status === 429) {
+        const retryMatch = (data.error || "").match(/try again in (\d+(?:\.\d+)?)s/i);
+        const waitSec = retryMatch ? Math.ceil(parseFloat(retryMatch[1])) + 1 : 15;
+        updateAutoCreateUI(1, 1, `Rate limited, waiting ${waitSec}s...`);
+        await delay(waitSec * 1000);
+        continue;
+      }
+      
+      if (!res.ok) throw new Error(data.error || `AI API error (${res.status})`);
+      
+      let content = data.content;
+      if (!content && data.reasoning) content = data.reasoning;
+      if (typeof content === "string") {
+        content = content.replace(/^```(json|html)?\n?/, '').replace(/\n?```$/, '').trim();
+      }
+      
+      console.log(`[Auto Create] ${stepName}: content_length=${content?.length||0}, finish_reason=${data.finish_reason||'unknown'}`);
+      
+      if (!content || content.trim() === "") {
+        if (data.finish_reason === 'length' && attempt === 1) {
+          // retry with more tokens
+          const increasedTokens = Math.min(maxTokens + 2000, 8000);
+          updateAutoCreateUI(1, 1, `${stepName}: tokens exhausted, retrying with ${increasedTokens}...`);
+          maxTokens = increasedTokens;
+          continue;
+        }
+        if (attempt === 1) {
+          updateAutoCreateUI(1, 1, `${stepName}: empty, retrying...`);
+          continue;
+        }
+        throw new Error(`${stepName}: khaali aaya, dobara try karo`);
+      }
+      
+      return content;
+    }
+    throw new Error(`${stepName}: failed after retries`);
+  }
+  
+  try {
+    // ========== STEP 1: Extract metadata from topic ==========
+    updateAutoCreateUI(1, 7, "Extracting category, keyword, target reader from topic...");
+    await delay(1000);
+    
+    const metaPrompt = `Analyze this blog topic and extract metadata. Return JSON only.
+
+Topic: "${topic}"
+
+Return JSON:
+{
+  "focus_keyword": "2-5 word focus keyword for SEO",
+  "category": "One of: Web Development, AI, Video Editing, Digital Marketing",
+  "target_reader": "One specific audience line, e.g. 'Beginners learning React'",
+  "language": "en"
+}`;
+    
+    const metaResult = await autoCallGroq(metaPrompt, 500, { type: "json_object" }, "Extract Meta");
+    let meta;
+    try { meta = JSON.parse(metaResult.replace(/^```json\n?/, '').replace(/\n?```$/, '').trim()); }
+    catch (e) { throw new Error("Failed to parse metadata: " + e.message); }
+    
+    // Apply defaults
+    aiState.topic = topic.trim();
+    aiState.focus_keyword = meta.focus_keyword || topic.split(' ').slice(0, 4).join(' ');
+    aiState.category = meta.category || "Web Development";
+    aiState.target_reader = meta.target_reader || "Beginners learning about " + topic;
+    aiState.language = meta.language || "en";
+    aiState.audience = "beginners";
+    aiState.tone = "friendly";
+    aiState.wordCount = "800";
+    aiState.model = DEFAULT_GROQ_MODEL;
+    aiState.experience_notes = experienceNotes;
+    aiState.facts_checked_ok = false;
+    aiState.hide_from_google = false;
+    
+    // ========== STEP 2: Generate Outline ==========
+    updateAutoCreateUI(2, 7, "Generating outline...");
+    await delay(3000);
+    
+    const publishedBlogs = await getPublishedBlogsForLinks();
+    const outlinePrompt = `You are an AI blog writer for Naina Jangra. Create a blog post OUTLINE only.
+
+USER INPUTS:
+- Topic: "${aiState.topic}"
+- Focus Keyword: "${aiState.focus_keyword}"
+- Experience Notes (use 2+): ${aiState.experience_notes}
+- Target Reader: "${aiState.target_reader}"
+- Language: ${aiState.language}
+- Target Length: ~${aiState.wordCount} words
+- Published Blogs for Internal Links: ${JSON.stringify(publishedBlogs).slice(0, 300)}
+
+RETURN JSON ONLY with this exact schema:
+{
+  "title_options": ["Option 1 (40-65 chars, has focus keyword)", "Option 2", "Option 3"],
+  "slug": "focus-keyword-short-slug",
+  "outline_md": "## H1 Title\\n\\n## Introduction\\n- Hook\\n- Keyword in first lines\\n\\n## H2 Section 1\\n### H3 Sub-point\\n\\n## H2 Section 2 (contains focus keyword)\\n### H3 Sub-point\\n\\n## H2 Section 3\\n\\n## Conclusion\\n- Key takeaways\\n- CTA",
+  "suggested_tags": ["tag1", "tag2", "tag3", "tag4", "tag5"],
+  "suggested_faqs": [{"question": "Real question?", "answer": "2-4 line answer"}],
+  "internal_link_suggestions": [{"slug": "existing-slug", "anchor": "anchor text", "reason": "why relevant"}],
+  "facts_to_check": ["Fact 1 with number/date/name", "Fact 2"]
+}`;
+    
+    const outlineResult = await autoCallGroq(outlinePrompt, 1200, { type: "json_object" }, "Outline");
+    let outlineParsed;
+    try { 
+      outlineParsed = JSON.parse(outlineResult.replace(/^```json\n?/, '').replace(/\n?```$/, '').trim()); 
+    } catch (e) { throw new Error("Outline parse failed: " + e.message); }
+    
+    aiState.title_options = outlineParsed.title_options || [];
+    aiState.selected_title_index = 0;
+    aiState.slug = outlineParsed.slug || "";
+    aiState.outline = outlineParsed.outline_md || "";
+    if (!aiState.outline || aiState.outline.trim() === "") throw new Error("Outline khaali aaya");
+    aiState.refinedOutline = outlineParsed.outline_md || "";
+    aiState.headings_json = "";
+    aiState.tags = (outlineParsed.suggested_tags || []).join(", ");
+    aiState.faq = JSON.stringify(outlineParsed.suggested_faqs || []);
+    aiState.facts_to_check = outlineParsed.facts_to_check || [];
+    aiState.facts_checked = outlineParsed.facts_to_check?.map(() => false) || [];
+    aiState.facts_checked_ok = false;
+    
+    // ========== STEP 3: Refine Outline (auto-approve) ==========
+    updateAutoCreateUI(3, 7, "Refining outline...");
+    await delay(2000);
+    
+    // ========== STEP 4: Write Article ==========
+    updateAutoCreateUI(4, 7, "Writing article...");
+    await delay(3000);
+    
+    const articlePrompt = `You are an AI blog writer for Naina Jangra. Write the COMPLETE BLOG ARTICLE in HTML format.
+
+USER INPUTS:
+- Topic: "${aiState.topic}"
+- Focus Keyword: "${aiState.focus_keyword}"
+- Experience Notes (use 2+): ${aiState.experience_notes}
+- Target Reader: "${aiState.target_reader}"
+- Language: ${aiState.language}
+- Target Length: ~${aiState.wordCount} words
+- Approved Outline: ${aiState.refinedOutline.slice(0, 600)}
+- Selected Title: ${aiState.title_options[aiState.selected_title_index] || aiState.topic}
+
+REQUIREMENTS:
+- Output ONLY HTML (h2, h3, p, ul, ol, strong, em, blockquote, img with alt)
+- NO H1 (title is separate)
+- Focus keyword in first 2-3 lines AND in ONE H2
+- Experience notes integrated at least 2 times naturally
+- Indian context (₹, metres, kg)
+- 800-1500 words target
+- Proper heading hierarchy H2→H3
+- Reader-first language
+
+Return ONLY the HTML content.`;
+    
+    const maxTokens = Math.max(4000, parseInt(aiState.wordCount) * 4 || 4000);
+    const articleResult = await autoCallGroq(articlePrompt, maxTokens, { type: 'text' }, "Article");
+    
+    aiState.article = articleResult;
+    updateTokenCount();
+    
+    // ========== STEP 5: Generate SEO Fields ==========
+    updateAutoCreateUI(5, 7, "Generating SEO fields...");
+    await delay(3000);
+    
+    const seoPrompt = `You are an AI blog writer for Naina Jangra. Generate ALL SEO fields for this article.
+
+CONTEXT:
+- Title: ${aiState.title_options[aiState.selected_title_index] || aiState.topic}
+- Article: ${(aiState.article || "").slice(0, 1500)}
+- Focus Keyword: ${aiState.focus_keyword}
+- Category: ${aiState.category}
+- Experience Notes: ${aiState.experience_notes}
+- Published Blogs: ${JSON.stringify(publishedBlogs).slice(0, 300)}
+
+RETURN JSON with exact schema:
+{
+  "meta_title": "Title | Naina Jangra (≤60 chars, keyword early)",
+  "meta_description": "140-160 chars, compelling, has keyword",
+  "excerpt": "≤200 chars, 1-2 lines for blog cards",
+  "tags": "tag1, tag2, tag3, tag4, tag5",
+  "cover_alt": "5-15 word descriptive alt text",
+  "faq": [{"question":"Real Q?","answer":"2-4 line A"}],
+  "og_title": "≤70 chars",
+  "og_description": "150-160 chars",
+  "twitter_title": "≤70 chars",
+  "twitter_description": "150-160 chars",
+  "internal_links": [{"slug":"existing","anchor":"text","reason":"why"}]
+}`;
+    
+    const seoResult = await autoCallGroq(seoPrompt, 1500, { type: "json_object" }, "SEO Fields");
+    let seoParsed;
+    try { seoParsed = JSON.parse(seoResult.replace(/^```json\n?/, '').replace(/\n?```$/, '').trim()); }
+    catch (e) { throw new Error("SEO parse failed: " + e.message); }
+    
+    aiState.meta_title = seoParsed.meta_title || "";
+    aiState.meta_description = seoParsed.meta_description || "";
+    aiState.excerpt = seoParsed.excerpt || "";
+    aiState.tags = seoParsed.tags || "";
+    aiState.cover_alt = seoParsed.cover_alt || "";
+    aiState.faq = JSON.stringify(seoParsed.faq || []);
+    aiState.og_title = seoParsed.og_title || "";
+    aiState.og_description = seoParsed.og_description || "";
+    aiState.twitter_title = seoParsed.twitter_title || "";
+    aiState.twitter_description = seoParsed.twitter_description || "";
+    aiState.internal_links = JSON.stringify(seoParsed.internal_links || []);
+    
+    // ========== STEP 6: Media (optional cover image) ==========
+    updateAutoCreateUI(6, 7, "Preparing media (optional)...");
+    await delay(2000);
+    // Cover image is optional - user can add later
+    if (!aiState.cover_url) aiState.cover_url = "";
+    if (!aiState.cover_alt) aiState.cover_alt = "";
+    if (!aiState.og_image) aiState.og_image = aiState.cover_url;
+    if (!aiState.og_title) aiState.og_title = aiState.title_options[aiState.selected_title_index] || aiState.topic;
+    if (!aiState.og_description) aiState.og_description = aiState.meta_description;
+    if (!aiState.twitter_card) aiState.twitter_card = "summary_large_image";
+    if (!aiState.twitter_title) aiState.twitter_title = aiState.og_title;
+    if (!aiState.twitter_description) aiState.twitter_description = aiState.og_description;
+    if (!aiState.twitter_image) aiState.twitter_image = aiState.og_image;
+    
+    // ========== STEP 7: Review (auto-skip, keep draft) ==========
+    updateAutoCreateUI(7, 7, "Final review & saving as draft...");
+    await delay(2000);
+    
+    // Ensure draft status and facts_checked_ok = false
+    aiState.status = "draft";
+    aiState.facts_checked_ok = false;
+    aiState.read_once = false;
+    aiState.images_own = false;
+    aiState.read_time = Math.max(1, Math.ceil((aiState.article || "").replace(/<[^>]+>/g, "").split(/\s+/).filter(Boolean).length / 200));
+    aiState.canonical_url = `https://naina-jangra.vercel.app/blog/${aiState.slug}`;
+    
+    // ========== STEP 8: Save as Draft ==========
+    updateAutoCreateUI(7, 7, "Saving as draft...");
+    
+    // Use existing save function but with auto-create state
+    await aiSavePost(false);
+    
+    // Show success and preview
+    const c = $("#aiBlog");
+    if (c) {
+      c.innerHTML = `
+        <div class="ai-step" style="text-align:center;padding:40px">
+          <div style="font-size:48px;margin-bottom:16px">🎉</div>
+          <h3>Auto Create Complete!</h3>
+          <p style="color:var(--mut);margin:16px 0">Post saved as draft successfully.</p>
+          <div class="ai-actions" style="justify-content:center;margin-top:24px">
+            <button class="btn" onclick="aiPreviewBlog()">👁 Preview Blog</button>
+            <button class="btn sec" onclick="aiBlog()">← Back to AI Blog Agent</button>
+            <button class="btn sec" onclick="location.hash='#blog_mgr';setTimeout(()=>route(),100)">View in Blog Manager</button>
+          </div>
+        </div>
+      `;
+    }
+    
+    toast("Auto Create complete! Post saved as draft.");
+    
+  } catch (e) {
+    console.error("[AI Agent] Auto Create failed:", e);
+    const c = $("#aiBlog");
+    if (c) {
+      c.innerHTML = `
+        <div class="ai-step" style="text-align:center;padding:40px">
+          <div style="font-size:48px;margin-bottom:16px">❌</div>
+          <h3>Auto Create Failed</h3>
+          <p style="color:var(--bad);margin:16px 0">${esc(e.message)}</p>
+          <div class="ai-actions" style="justify-content:center;margin-top:24px">
+            <button class="btn sec" onclick="aiBlog()">← Back to AI Blog Agent</button>
+          </div>
+        </div>
+      `;
+    }
+    toast("Auto Create failed: " + e.message);
+  }
+}
+
 function renderAiStep() {
   console.log("[AI Agent] renderAiStep called, step:", aiState.step);
   const c = $("#aiBlog");
@@ -326,6 +671,7 @@ function renderStep1_UserInputs(c) {
 
       <div class="ai-actions">
         <button class="btn" onclick="aiValidateStep1()">Generate Outline →</button>
+        <button class="btn" style="background:var(--grad);color:#fff" onclick="aiAutoCreateFullPost()">🤖 Auto Create Full Post</button>
         <button class="btn sec" onclick="aiCheckMyBlog()">✅ Check My Blog</button>
         <button class="btn sec" onclick="aiLoadExisting()">Load Existing Post</button>
       </div>
