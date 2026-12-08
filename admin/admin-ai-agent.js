@@ -41,11 +41,140 @@ function toText(value) {
 // Safe DOM helpers - return fallback if element doesn't exist (for Auto Create mode)
 function getVal(id, fallback = "") {
   const el = document.getElementById(id);
-  return el ? el.value : fallback;
+  return (el && typeof el.value !== "undefined") ? el.value : fallback;
 }
 function setVal(id, value) {
   const el = document.getElementById(id);
-  if (el) el.value = value;
+  if (el && typeof el.value !== "undefined") el.value = value;
+}
+
+// Build payload object from state (for Auto Create) or DOM (for wizard)
+function buildSavePayload(s, published, isDraft = false) {
+  const title = s.title_options?.[s.selected_title_index] || s.topic;
+  const finalTitle = (getVal("aiFinalTitle", title) || title).trim();
+  const finalSlug = (getVal("aiSlugFinal", s.slug) || s.slug || slugify(title)).trim().toLowerCase();
+  
+  if (!finalTitle || !s.article) { throw new Error("Title and content required"); }
+  if (s.cover_url) {
+    const altWords = (s.cover_alt || "").split(/\s+/).filter(Boolean).length;
+    if (altWords < 5 || altWords > 15) { throw new Error("Cover Alt Text 5–15 words required"); }
+  }
+  
+  // Calculate reading time from article word count
+  const wordCount = (s.article || "").replace(/<[^>]+>/g, "").split(/\s+/).filter(Boolean).length;
+  const readingTime = Math.max(1, Math.ceil(wordCount / 200));
+  
+  const canonicalUrl = `https://naina-jangra.vercel.app/blog/${finalSlug}`;
+  
+  return {
+    title: finalTitle,
+    focus_keyword: s.focus_keyword || "",
+    experience_notes: s.experience_notes || "",
+    target_reader: s.target_reader || "",
+    language: s.language || "en",
+    slug: finalSlug,
+    category: s.category || "Web Development",
+    tags: s.tags || "",
+    excerpt: s.excerpt || "",
+    content: s.article || "",
+    cover_image_url: s.cover_url || "",
+    cover_image_alt: s.cover_alt || "",
+    cover_url: s.cover_url || "",
+    cover_alt: s.cover_alt || "",
+    headings: s.headings_json || aiHeadingsJson(),
+    faqs: s.faq || "[]",
+    faq: s.faq || "[]",
+    internal_links: JSON.stringify(s.internal_links || []),
+    facts_to_check: JSON.stringify(s.facts_to_check || []),
+    facts_checked: JSON.stringify(s.facts_checked || []),
+    facts_checked_ok: s.facts_checked_ok === true,
+    reading_time: readingTime,
+    read_time: readingTime,
+    meta_title: s.meta_title || finalTitle,
+    meta_description: s.meta_description || "",
+    canonical_url: canonicalUrl,
+    hide_from_google: s.hide_from_google || false,
+    author_name: s.author || "Naina Jangra",
+    author: s.author || "Naina Jangra",
+    published_at: published ? (s.published_at || new Date().toISOString()) : null,
+    scheduled_at: s.status === "scheduled" ? (s.publish_at || null) : null,
+    publish_at: s.status === "scheduled" ? (s.publish_at || null) : null,
+    status: published ? "published" : (s.status || "draft"),
+    published: published ? true : (s.status === "published"),
+    sort: 0,
+    updated_at: new Date().toISOString()
+  };
+}
+
+// Core save function - takes payload object, no DOM access
+async function aiSavePost(payload, published = false) {
+  // Check slug uniqueness (unless editing same post)
+  if (!payload.editingId) {
+    const { data } = await sb.from("blog_posts").select("id").eq("slug", payload.slug).maybeSingle();
+    if (data) { throw new Error("Slug already exists. Please change it."); }
+  }
+  
+  // Prepare full post object
+  const o = { ...payload };
+  // Remove editingId from payload as it's not a DB column
+  delete o.editingId;
+  // Remove undefined/empty
+  Object.keys(o).forEach(k => { if (o[k] === undefined || o[k] === "") delete o[k]; });
+  
+  const btn = (typeof event !== "undefined" && event.target) || document.querySelector("#publishBtn");
+  if (btn) { btn.disabled = true; btn.textContent = published ? "Publishing…" : (payload.status === "scheduled" ? "Scheduling…" : "Saving…"); }
+  const resultDiv = $("#aiResult");
+  if (resultDiv) resultDiv.innerHTML = "";
+  
+  try {
+    // Handle cover file upload if present (only in normal mode)
+    let finalCoverUrl = payload.cover_image_url;
+    const coverFileEl = document.getElementById("aiCoverFile");
+    const coverFile = coverFileEl?.files?.[0];
+    if (coverFile) {
+      const compressed = await compressImage(coverFile, 1200, 630, 0.8);
+      const p = `blog/${Date.now()}-${coverFile.name.replace(/[^\w.-]/g, "_")}`;
+      const u = await sb.storage.from("blog-images").upload(p, compressed, { upsert: true });
+      if (u.error) throw u.error;
+      finalCoverUrl = sb.storage.from("blog-images").getPublicUrl(p).data.publicUrl;
+      o.cover_url = finalCoverUrl;
+      o.cover_image_url = finalCoverUrl;
+    }
+    
+    let r;
+    if (payload.editingId) {
+      for (let n = 0; n < 6; n++) {
+        r = await sb.from("blog_posts").update(o).eq("id", payload.editingId);
+        const c = /'(\w+)' column/.exec(r.error?.message || "");
+        if (c && c[1] in o) delete o[c[1]]; else break;
+      }
+    } else {
+      for (let n = 0; n < 6; n++) {
+        r = await sb.from("blog_posts").insert(o);
+        const c = /'(\w+)' column/.exec(r.error?.message || "");
+        if (c && c[1] in o) delete o[c[1]]; else break;
+      }
+    }
+    
+    if (r.error) throw r.error;
+    
+    const isPublished = published || payload.status === "published";
+    const isScheduled = payload.status === "scheduled";
+    toast(isPublished ? "Published!" : (isScheduled ? "Scheduled!" : "Saved as draft!"));
+    if (resultDiv) resultDiv.innerHTML = `<div class="ai-success">✅ ${isPublished ? "Published" : (isScheduled ? "Scheduled" : "Draft saved")} successfully! <a href="#blog_mgr" onclick="location.hash='#blog_mgr';setTimeout(()=>route(),100)">View in Blog Manager →</a></div>`;
+    
+    // Reset state
+    aiState = { step: 1, topic: "", focus_keyword: "", experience_notes: "", target_reader: "", language: "en", audience: "beginners", tone: "friendly", wordCount: "1500", model: DEFAULT_GROQ_MODEL, outline: "", refinedOutline: "", headings_json: "", article: "", title_options: [], selected_title_index: 0, slug: "", category: "Web Development", read_time: 5, cover_url: "", cover_alt: "", og_image: "", og_title: "", og_description: "", twitter_card: "summary_large_image", twitter_title: "", twitter_description: "", twitter_image: "", meta_title: "", meta_description: "", schema_type: "BlogPosting", tags: "", faq: "", facts_to_check: [], facts_checked: [], internal_links: [], related_posts: "", author_override: "", publish_at: "", published_at: "", status: "draft", hide_from_google: false, seo_score: 0, slug_unique: null, slug_checked_slug: "", facts_checked_ok: false, read_once: false, images_own: false, editingId: null, canonical_url: "", author: "Naina Jangra" };
+    
+    setTimeout(() => { aiState.step = 1; renderAiStep(); }, 1500);
+    return { success: true, slug: payload.slug, title: payload.title };
+  } catch (e) {
+    if (resultDiv) resultDiv.innerHTML = `<div class="ai-error">❌ Error: ${esc(e.message)}</div>`;
+    toast("Error: " + e.message);
+    throw e;
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = published ? "Publish Now" : (payload.status === "scheduled" ? "Schedule" : "Save as Draft"); }
+  }
 }
 
 // AI Models (Groq - free/cheap)
@@ -228,15 +357,28 @@ async function aiAutoCreateFullPost() {
   const topic = prompt("Enter Blog Topic for Auto Create:", "");
   if (!topic || !topic.trim()) return;
   
-  console.log("[AI Agent] Auto Create started for topic:", topic);
+  console.log("[AI Auto] Auto Create started for topic:", topic);
   
   // Load experience notes from settings
   let experienceNotes = "";
   try {
-    const { data: settings } = await sb.from("site_settings").select("ai_experience_notes").eq("id", 1).maybeSingle();
+    const { data: settings, error } = await sb.from("site_settings").select("ai_experience_notes").eq("id", 1).maybeSingle();
+    if (error) {
+      console.error("[AI Auto] site_settings query error:", error);
+      throw error;
+    }
     experienceNotes = settings?.ai_experience_notes || "";
+    console.log("[AI Auto] Loaded experience notes:", experienceNotes ? "present" : "empty");
   } catch (e) {
-    console.log("[AI Agent] Could not load experience notes from settings:", e.message);
+    console.error("[AI Auto] Failed to load experience notes:", e);
+    // Don't throw here - let it continue but we'll check later
+  }
+  
+  // Validate experience notes - required for Auto Create
+  if (!experienceNotes || !experienceNotes.trim()) {
+    toast("Experience notes khaali hain, admin settings me pehle daalo");
+    console.error("[AI Auto] Experience notes empty - aborting");
+    return;
   }
   
   // Show loading UI
@@ -537,8 +679,10 @@ RETURN JSON with exact schema:
     // ========== STEP 8: Save as Draft ==========
     updateAutoCreateUI(7, 7, "Saving as draft...");
     
-    // Use existing save function but with auto-create state
-    await aiSavePost(false, aiState);
+    // Build payload from aiState and save
+    const payload = buildSavePayload(aiState, false, true);
+    payload.editingId = aiState.editingId || null;
+    const saveResult = await aiSavePost(payload, false);
     
     // Show success and preview
     const c = $("#aiBlog");
@@ -547,11 +691,12 @@ RETURN JSON with exact schema:
         <div class="ai-step" style="text-align:center;padding:40px">
           <div style="font-size:48px;margin-bottom:16px">🎉</div>
           <h3>Auto Create Complete!</h3>
-          <p style="color:var(--mut);margin:16px 0">Post saved as draft successfully.</p>
+          <p style="color:var(--mut);margin:16px 0"><strong>${esc(saveResult.title)}</strong> saved as draft successfully.</p>
+          <p style="color:var(--mut);font-size:.9rem;margin:8px 0">URL: <a href="${esc(saveResult.slug ? 'https://naina-jangra.vercel.app/blog/' + saveResult.slug : '#')}" target="_blank" style="color:var(--t1)">${esc(saveResult.slug ? 'https://naina-jangra.vercel.app/blog/' + saveResult.slug : '#')}</a></p>
           <div class="ai-actions" style="justify-content:center;margin-top:24px">
             <button class="btn" onclick="aiPreviewBlog()">👁 Preview Blog</button>
             <button class="btn sec" onclick="aiBlog()">← Back to AI Blog Agent</button>
-            <button class="btn sec" onclick="location.hash='#blog_mgr';setTimeout(()=>route(),100)">View in Blog Manager</button>
+            <button class="btn sec" onclick="location.hash='#blog_mgr';setTimeout(()=>route(),100)">Open in Blog Manager</button>
           </div>
         </div>
       `;
@@ -1913,7 +2058,9 @@ function renderStep8_Publish(c) {
 async function aiSaveDraft() {
   aiState.status = "draft";
   aiState.publish_at = "";
-  await aiSavePost(false);
+  const payload = buildSavePayload(aiState, false, true);
+  payload.editingId = aiState.editingId || null;
+  await aiSavePost(payload, false);
 }
 
 function aiPreviewBlog() {
@@ -1935,7 +2082,9 @@ async function aiUnpublish() {
   if (!confirm("Unpublish this blog? It will become a private draft.")) return;
   aiState.status = "draft";
   aiState.publish_at = "";
-  await aiSavePost(false);
+  const payload = buildSavePayload(aiState, false, true);
+  payload.editingId = aiState.editingId;
+  await aiSavePost(payload, false);
 }
 
 async function aiPublish() {
@@ -1945,7 +2094,9 @@ async function aiPublish() {
   aiState.step = 8;
   renderAiStep();
   console.log("[AI Agent] after render step:", aiState.step);
-  await aiSavePost(true);
+  const payload = buildSavePayload(aiState, true, false);
+  payload.editingId = aiState.editingId || null;
+  await aiSavePost(payload, true);
 }
 
 async function aiSchedule() {
@@ -1958,7 +2109,9 @@ async function aiSchedule() {
   aiState.step = 8;
   renderAiStep();
   console.log("[AI Agent] after render step:", aiState.step);
-  await aiSavePost(false);
+  const payload = buildSavePayload(aiState, false, false);
+  payload.editingId = aiState.editingId || null;
+  await aiSavePost(payload, false);
 }
 
 function aiCanPublish() {
@@ -1968,121 +2121,6 @@ function aiCanPublish() {
   const coverAltWords = (aiState.cover_alt || "").split(/\s+/).filter(Boolean).length;
   const coverAltOk = !aiState.cover_url || (coverAltWords >= 5 && coverAltWords <= 15);
   return aiState.facts_checked_ok === true && factsTicked && aiState.read_once === true && aiState.images_own === true && altOk && coverAltOk;
-}
-
-async function aiSavePost(published, state = null) {
-  // Use provided state (for Auto Create) or fall back to global aiState
-  const s = state || aiState;
-  const title = s.title_options[s.selected_title_index] || s.topic;
-  const finalTitle = getVal("aiFinalTitle", title).trim() || title;
-  const finalSlug = getVal("aiSlugFinal", s.slug).trim() || s.slug;
-  
-  if (!finalTitle || !s.article) { toast("Title and content required"); return; }
-  if (s.cover_url) {
-    const altWords = (s.cover_alt || "").split(/\s+/).filter(Boolean).length;
-    if (altWords < 5 || altWords > 15) { toast("Cover Alt Text 5–15 words required"); return; }
-  }
-  
-  // Check slug uniqueness (unless editing same post)
-  if (!s.editingId) {
-    const { data } = await sb.from("blog_posts").select("id").eq("slug", finalSlug).maybeSingle();
-    if (data) { toast("Slug already exists. Please change it."); return; }
-  }
-  
-  // Prepare full post object with all guide fields.
-  // Canonical names are written first; legacy names are kept in sync for
-  // existing SSR code and for databases where the trigger is not present.
-  const o = {
-    title: finalTitle,
-    focus_keyword: s.focus_keyword,
-    experience_notes: s.experience_notes,
-    target_reader: s.target_reader,
-    language: s.language,
-    slug: finalSlug,
-    category: s.category,
-    tags: s.tags,
-    excerpt: s.excerpt,
-    content: s.article,
-    cover_image_url: s.cover_url,
-    cover_image_alt: s.cover_alt,
-    cover_url: s.cover_url,
-    cover_alt: s.cover_alt,
-    headings: s.headings_json || aiHeadingsJson(),
-    faqs: s.faq,
-    faq: s.faq,
-    internal_links: JSON.stringify(s.internal_links || []),
-    facts_to_check: JSON.stringify(s.facts_to_check || []),
-    facts_checked: JSON.stringify(s.facts_checked || []),
-    facts_checked_ok: s.facts_checked_ok === true,
-    reading_time: s.read_time,
-    read_time: s.read_time,
-    meta_title: s.meta_title || finalTitle,
-    meta_description: s.meta_description,
-    canonical_url: `https://naina-jangra.vercel.app/blog/${finalSlug}`,
-    hide_from_google: s.hide_from_google || false,
-    author_name: s.author,
-    author: s.author,
-    published_at: published ? (s.published_at || new Date().toISOString()) : null,
-    scheduled_at: s.status === "scheduled" ? (s.publish_at || null) : null,
-    publish_at: s.status === "scheduled" ? (s.publish_at || null) : null,
-    status: published ? "published" : s.status,
-    published: published ? true : s.status === "published",
-    sort: 0,
-    updated_at: new Date().toISOString()
-  };
-  
-  // Remove undefined/empty
-  Object.keys(o).forEach(k => { if (o[k] === undefined || o[k] === "") delete o[k]; });
-  
-  const btn = (typeof event !== "undefined" && event.target) || document.querySelector("#publishBtn");
-  if (btn) { btn.disabled = true; btn.textContent = published ? "Publishing…" : (s.status === "scheduled" ? "Scheduling…" : "Saving…"); }
-  const resultDiv = $("#aiResult");
-  if (resultDiv) resultDiv.innerHTML = "";
-  
-  try {
-    // Handle cover file upload if present (only in normal mode, not Auto Create)
-    let finalCoverUrl = s.cover_url;
-    const coverFile = getVal("aiCoverFile") ? document.getElementById("aiCoverFile")?.files[0] : null;
-    if (coverFile) {
-      const compressed = await compressImage(coverFile, 1200, 630, 0.8);
-      const p = `blog/${Date.now()}-${coverFile.name.replace(/[^\w.-]/g, "_")}`;
-      const u = await sb.storage.from("blog-images").upload(p, compressed, { upsert: true });
-      if (u.error) throw u.error;
-      finalCoverUrl = sb.storage.from("blog-images").getPublicUrl(p).data.publicUrl;
-      o.cover_url = finalCoverUrl;
-      o.cover_image_url = finalCoverUrl;
-    }
-    
-    let r;
-    if (s.editingId) {
-      for (let n = 0; n < 6; n++) {
-        r = await sb.from("blog_posts").update(o).eq("id", s.editingId);
-        const c = /'(\w+)' column/.exec(r.error?.message || "");
-        if (c && c[1] in o) delete o[c[1]]; else break;
-      }
-    } else {
-      for (let n = 0; n < 6; n++) {
-        r = await sb.from("blog_posts").insert(o);
-        const c = /'(\w+)' column/.exec(r.error?.message || "");
-        if (c && c[1] in o) delete o[c[1]]; else break;
-      }
-    }
-    
-    if (r.error) throw r.error;
-    
-    toast(published ? "Published!" : (aiState.status === "scheduled" ? "Scheduled!" : "Saved as draft!"));
-    if (resultDiv) resultDiv.innerHTML = `<div class="ai-success">✅ ${published ? "Published" : (aiState.status === "scheduled" ? "Scheduled" : "Draft saved")} successfully! <a href="#blog_mgr" onclick="location.hash='#blog_mgr';setTimeout(()=>route(),100)">View in Blog Manager →</a></div>`;
-    
-    // Reset state
-    aiState = { step: 1, topic: "", focus_keyword: "", experience_notes: "", target_reader: "", language: "en", audience: "beginners", tone: "friendly", wordCount: "1500", model: DEFAULT_GROQ_MODEL, outline: "", refinedOutline: "", headings_json: "", article: "", title_options: [], selected_title_index: 0, slug: "", category: "Web Development", read_time: 5, cover_url: "", cover_alt: "", og_image: "", og_title: "", og_description: "", twitter_card: "summary_large_image", twitter_title: "", twitter_description: "", twitter_image: "", meta_title: "", meta_description: "", schema_type: "BlogPosting", tags: "", faq: "", facts_to_check: [], facts_checked: [], internal_links: [], related_posts: "", author_override: "", publish_at: "", published_at: "", status: "draft", hide_from_google: false, seo_score: 0, slug_unique: null, slug_checked_slug: "", facts_checked_ok: false, read_once: false, images_own: false, editingId: null, canonical_url: "", author: "Naina Jangra" };
-    
-    setTimeout(() => { aiState.step = 1; renderAiStep(); }, 1500);
-  } catch (e) {
-    if (resultDiv) resultDiv.innerHTML = `<div class="ai-error">❌ Error: ${esc(e.message)}</div>`;
-    toast("Error: " + e.message);
-  } finally {
-    if (btn) { btn.disabled = false; btn.textContent = published ? "Publish Now" : (aiState.status === "scheduled" ? "Schedule" : "Save as Draft"); }
-  }
 }
 
 // ============================================================
