@@ -38,6 +38,16 @@ function toText(value) {
   return String(value);
 }
 
+// Safe DOM helpers - return fallback if element doesn't exist (for Auto Create mode)
+function getVal(id, fallback = "") {
+  const el = document.getElementById(id);
+  return el ? el.value : fallback;
+}
+function setVal(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.value = value;
+}
+
 // AI Models (Groq - free/cheap)
 const AI_MODELS = [
   { id: "openai/gpt-oss-120b", name: "GPT-OSS 120B (Groq) - Best Quality" },
@@ -324,7 +334,8 @@ async function aiAutoCreateFullPost() {
     throw new Error(`${stepName}: failed after retries`);
   }
   
-  try {
+    try {
+    console.log("[AI Auto] Step 1: Extract Meta - start");
     // ========== STEP 1: Extract metadata from topic ==========
     updateAutoCreateUI(1, 7, "Extracting category, keyword, target reader from topic...");
     await delay(1000);
@@ -360,6 +371,7 @@ Return JSON:
     aiState.facts_checked_ok = false;
     aiState.hide_from_google = false;
     
+    console.log("[AI Auto] Step 2: Generate Outline - start");
     // ========== STEP 2: Generate Outline ==========
     updateAutoCreateUI(2, 7, "Generating outline...");
     await delay(3000);
@@ -406,10 +418,12 @@ RETURN JSON ONLY with this exact schema:
     aiState.facts_checked = outlineParsed.facts_to_check?.map(() => false) || [];
     aiState.facts_checked_ok = false;
     
+    console.log("[AI Auto] Step 3: Refine Outline - start");
     // ========== STEP 3: Refine Outline (auto-approve) ==========
     updateAutoCreateUI(3, 7, "Refining outline...");
     await delay(2000);
     
+    console.log("[AI Auto] Step 4: Write Article - start");
     // ========== STEP 4: Write Article ==========
     updateAutoCreateUI(4, 7, "Writing article...");
     await delay(3000);
@@ -444,6 +458,7 @@ Return ONLY the HTML content.`;
     aiState.article = articleResult;
     updateTokenCount();
     
+    console.log("[AI Auto] Step 5: Generate SEO Fields - start");
     // ========== STEP 5: Generate SEO Fields ==========
     updateAutoCreateUI(5, 7, "Generating SEO fields...");
     await delay(3000);
@@ -490,6 +505,7 @@ RETURN JSON with exact schema:
     aiState.twitter_description = seoParsed.twitter_description || "";
     aiState.internal_links = JSON.stringify(seoParsed.internal_links || []);
     
+    console.log("[AI Auto] Step 6: Media - start");
     // ========== STEP 6: Media (optional cover image) ==========
     updateAutoCreateUI(6, 7, "Preparing media (optional)...");
     await delay(2000);
@@ -504,6 +520,7 @@ RETURN JSON with exact schema:
     if (!aiState.twitter_description) aiState.twitter_description = aiState.og_description;
     if (!aiState.twitter_image) aiState.twitter_image = aiState.og_image;
     
+    console.log("[AI Auto] Step 7: Review - start");
     // ========== STEP 7: Review (auto-skip, keep draft) ==========
     updateAutoCreateUI(7, 7, "Final review & saving as draft...");
     await delay(2000);
@@ -516,11 +533,12 @@ RETURN JSON with exact schema:
     aiState.read_time = Math.max(1, Math.ceil((aiState.article || "").replace(/<[^>]+>/g, "").split(/\s+/).filter(Boolean).length / 200));
     aiState.canonical_url = `https://naina-jangra.vercel.app/blog/${aiState.slug}`;
     
+    console.log("[AI Auto] Step 8: Save Draft - start");
     // ========== STEP 8: Save as Draft ==========
     updateAutoCreateUI(7, 7, "Saving as draft...");
     
     // Use existing save function but with auto-create state
-    await aiSavePost(false);
+    await aiSavePost(false, aiState);
     
     // Show success and preview
     const c = $("#aiBlog");
@@ -542,7 +560,7 @@ RETURN JSON with exact schema:
     toast("Auto Create complete! Post saved as draft.");
     
   } catch (e) {
-    console.error("[AI Agent] Auto Create failed:", e);
+    console.error("[AI Auto] Failed:", e);
     const c = $("#aiBlog");
     if (c) {
       c.innerHTML = `
@@ -550,6 +568,7 @@ RETURN JSON with exact schema:
           <div style="font-size:48px;margin-bottom:16px">❌</div>
           <h3>Auto Create Failed</h3>
           <p style="color:var(--bad);margin:16px 0">${esc(e.message)}</p>
+          <p style="color:var(--mut);font-size:.85rem">Check console for details (F12)</p>
           <div class="ai-actions" style="justify-content:center;margin-top:24px">
             <button class="btn sec" onclick="aiBlog()">← Back to AI Blog Agent</button>
           </div>
@@ -1951,19 +1970,21 @@ function aiCanPublish() {
   return aiState.facts_checked_ok === true && factsTicked && aiState.read_once === true && aiState.images_own === true && altOk && coverAltOk;
 }
 
-async function aiSavePost(published) {
-  const title = aiState.title_options[aiState.selected_title_index] || aiState.topic;
-  const finalTitle = $("#aiFinalTitle").value.trim() || title;
-  const finalSlug = $("#aiSlugFinal").value.trim() || aiState.slug;
+async function aiSavePost(published, state = null) {
+  // Use provided state (for Auto Create) or fall back to global aiState
+  const s = state || aiState;
+  const title = s.title_options[s.selected_title_index] || s.topic;
+  const finalTitle = getVal("aiFinalTitle", title).trim() || title;
+  const finalSlug = getVal("aiSlugFinal", s.slug).trim() || s.slug;
   
-  if (!finalTitle || !aiState.article) { toast("Title and content required"); return; }
-  if (aiState.cover_url) {
-    const altWords = (aiState.cover_alt || "").split(/\s+/).filter(Boolean).length;
+  if (!finalTitle || !s.article) { toast("Title and content required"); return; }
+  if (s.cover_url) {
+    const altWords = (s.cover_alt || "").split(/\s+/).filter(Boolean).length;
     if (altWords < 5 || altWords > 15) { toast("Cover Alt Text 5–15 words required"); return; }
   }
   
   // Check slug uniqueness (unless editing same post)
-  if (!aiState.editingId) {
+  if (!s.editingId) {
     const { data } = await sb.from("blog_posts").select("id").eq("slug", finalSlug).maybeSingle();
     if (data) { toast("Slug already exists. Please change it."); return; }
   }
@@ -1973,39 +1994,39 @@ async function aiSavePost(published) {
   // existing SSR code and for databases where the trigger is not present.
   const o = {
     title: finalTitle,
-    focus_keyword: aiState.focus_keyword,
-    experience_notes: aiState.experience_notes,
-    target_reader: aiState.target_reader,
-    language: aiState.language,
+    focus_keyword: s.focus_keyword,
+    experience_notes: s.experience_notes,
+    target_reader: s.target_reader,
+    language: s.language,
     slug: finalSlug,
-    category: aiState.category,
-    tags: aiState.tags,
-    excerpt: aiState.excerpt,
-    content: aiState.article,
-    cover_image_url: aiState.cover_url,
-    cover_image_alt: aiState.cover_alt,
-    cover_url: aiState.cover_url,
-    cover_alt: aiState.cover_alt,
-    headings: aiState.headings_json || aiHeadingsJson(),
-    faqs: aiState.faq,
-    faq: aiState.faq,
-    internal_links: JSON.stringify(aiState.internal_links || []),
-    facts_to_check: JSON.stringify(aiState.facts_to_check || []),
-    facts_checked: JSON.stringify(aiState.facts_checked || []),
-    facts_checked_ok: aiState.facts_checked_ok === true,
-    reading_time: aiState.read_time,
-    read_time: aiState.read_time,
-    meta_title: aiState.meta_title || finalTitle,
-    meta_description: aiState.meta_description,
+    category: s.category,
+    tags: s.tags,
+    excerpt: s.excerpt,
+    content: s.article,
+    cover_image_url: s.cover_url,
+    cover_image_alt: s.cover_alt,
+    cover_url: s.cover_url,
+    cover_alt: s.cover_alt,
+    headings: s.headings_json || aiHeadingsJson(),
+    faqs: s.faq,
+    faq: s.faq,
+    internal_links: JSON.stringify(s.internal_links || []),
+    facts_to_check: JSON.stringify(s.facts_to_check || []),
+    facts_checked: JSON.stringify(s.facts_checked || []),
+    facts_checked_ok: s.facts_checked_ok === true,
+    reading_time: s.read_time,
+    read_time: s.read_time,
+    meta_title: s.meta_title || finalTitle,
+    meta_description: s.meta_description,
     canonical_url: `https://naina-jangra.vercel.app/blog/${finalSlug}`,
-    hide_from_google: aiState.hide_from_google || false,
-    author_name: aiState.author,
-    author: aiState.author,
-    published_at: published ? (aiState.published_at || new Date().toISOString()) : null,
-    scheduled_at: aiState.status === "scheduled" ? (aiState.publish_at || null) : null,
-    publish_at: aiState.status === "scheduled" ? (aiState.publish_at || null) : null,
-    status: published ? "published" : aiState.status,
-    published: published ? true : aiState.status === "published",
+    hide_from_google: s.hide_from_google || false,
+    author_name: s.author,
+    author: s.author,
+    published_at: published ? (s.published_at || new Date().toISOString()) : null,
+    scheduled_at: s.status === "scheduled" ? (s.publish_at || null) : null,
+    publish_at: s.status === "scheduled" ? (s.publish_at || null) : null,
+    status: published ? "published" : s.status,
+    published: published ? true : s.status === "published",
     sort: 0,
     updated_at: new Date().toISOString()
   };
@@ -2014,14 +2035,14 @@ async function aiSavePost(published) {
   Object.keys(o).forEach(k => { if (o[k] === undefined || o[k] === "") delete o[k]; });
   
   const btn = (typeof event !== "undefined" && event.target) || document.querySelector("#publishBtn");
-  if (btn) { btn.disabled = true; btn.textContent = published ? "Publishing…" : (aiState.status === "scheduled" ? "Scheduling…" : "Saving…"); }
+  if (btn) { btn.disabled = true; btn.textContent = published ? "Publishing…" : (s.status === "scheduled" ? "Scheduling…" : "Saving…"); }
   const resultDiv = $("#aiResult");
   if (resultDiv) resultDiv.innerHTML = "";
   
   try {
-    // Handle cover file upload if present
-    let finalCoverUrl = aiState.cover_url;
-    const coverFile = $("#aiCoverFile")?.files[0];
+    // Handle cover file upload if present (only in normal mode, not Auto Create)
+    let finalCoverUrl = s.cover_url;
+    const coverFile = getVal("aiCoverFile") ? document.getElementById("aiCoverFile")?.files[0] : null;
     if (coverFile) {
       const compressed = await compressImage(coverFile, 1200, 630, 0.8);
       const p = `blog/${Date.now()}-${coverFile.name.replace(/[^\w.-]/g, "_")}`;
@@ -2033,9 +2054,9 @@ async function aiSavePost(published) {
     }
     
     let r;
-    if (aiState.editingId) {
+    if (s.editingId) {
       for (let n = 0; n < 6; n++) {
-        r = await sb.from("blog_posts").update(o).eq("id", aiState.editingId);
+        r = await sb.from("blog_posts").update(o).eq("id", s.editingId);
         const c = /'(\w+)' column/.exec(r.error?.message || "");
         if (c && c[1] in o) delete o[c[1]]; else break;
       }
