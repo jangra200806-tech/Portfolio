@@ -19,6 +19,25 @@ const BLOG_LANGUAGES = [
 
 const DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b";
 
+// Helper: safely convert any Groq response value to text string
+function toText(value) {
+  if (value == null) return "";
+  if (typeof value === "string") return value;
+  if (Array.isArray(value)) {
+    return value.map(item => {
+      if (typeof item === "string") return item;
+      if (item && typeof item === "object") {
+        return item.text || item.content || item.reasoning || JSON.stringify(item);
+      }
+      return String(item);
+    }).join("\n");
+  }
+  if (typeof value === "object") {
+    return value.text || value.content || value.reasoning || value.reasoning_content || JSON.stringify(value);
+  }
+  return String(value);
+}
+
 // AI Models (Groq - free/cheap)
 const AI_MODELS = [
   { id: "openai/gpt-oss-120b", name: "GPT-OSS 120B (Groq) - Best Quality" },
@@ -273,13 +292,17 @@ async function aiAutoCreateFullPost() {
       
       if (!res.ok) throw new Error(data.error || `AI API error (${res.status})`);
       
-      let content = data.content;
-      if (!content && data.reasoning) content = data.reasoning;
+      // Use toText helper to safely convert any response format to string
+      let content = toText(data.content);
+      if (!content) content = toText(data.reasoning);
+      if (!content) content = toText(data.reasoning_content);
+      
+      // Strip markdown code fences if present
       if (typeof content === "string") {
         content = content.replace(/^```(json|html)?\n?/, '').replace(/\n?```$/, '').trim();
       }
       
-      console.log(`[Auto Create] ${stepName}: content_length=${content?.length||0}, finish_reason=${data.finish_reason||'unknown'}`);
+      console.log(`[Auto Create] ${stepName}: content_type=${typeof content}, content_length=${content?.length||0}, finish_reason=${data.finish_reason||'unknown'}`);
       
       if (!content || content.trim() === "") {
         if (data.finish_reason === 'length' && attempt === 1) {
@@ -929,15 +952,17 @@ async function aiGenerateArticle() {
     
     if (!res.ok) throw new Error(data.error || "AI API error (" + res.status + ")");
     
-    let content = data.content;
-    if (!content && data.reasoning) {
-      content = data.reasoning;
-    }
+    // Use toText helper to safely convert any response format to string
+    let content = toText(data.content);
+    if (!content) content = toText(data.reasoning);
+    if (!content) content = toText(data.reasoning_content);
+    
+    // Strip markdown code fences if present
     if (typeof content === "string") {
       content = content.replace(/^```html\n?/, '').replace(/\n?```$/, '').trim();
     }
     
-    console.log(`[Article Gen] content_length: ${content?.length || 0}, finish_reason: ${data.finish_reason || 'unknown'}`);
+    console.log(`[Article Gen] content_type: ${typeof content}, content_length: ${content?.length || 0}, is_array: ${Array.isArray(content)}, finish_reason: ${data.finish_reason || 'unknown'}`);
     
     if (!content || content.trim() === "") {
       // If tokens exhausted, retry with more tokens once
@@ -2144,16 +2169,15 @@ async function callGroq(prompt, model, maxTokens, responseFormat) {
     
     if (!res.ok) throw new Error(data.error || "AI API error (" + res.status + ")");
     
-    // Handle gpt-oss response format - content may be in content or reasoning field
-    let content = data.content;
-    if (!content && data.reasoning) {
-      content = data.reasoning;
-    }
+    // Use toText helper to safely convert any response format to string
+    let content = toText(data.content);
+    if (!content) content = toText(data.reasoning);
+    if (!content) content = toText(data.reasoning_content);
     if (content == null) throw new Error("AI API returned empty response");
     
     // Strip markdown code fences if present
     if (typeof content === "string") {
-      content = content.replace(/^```json\n?/, '').replace(/\n?```$/, '').trim();
+      content = content.replace(/^```(json|html)?\n?/, '').replace(/\n?```$/, '').trim();
     }
     
     return content;
