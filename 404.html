@@ -1,30 +1,22 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Page not found | Naina Jangra</title>
-<meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5a2a'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EN%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page Not Found | Naina Jangra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#0c0c0c;color:#fff;font-family:Poppins,system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px}
-.box{max-width:520px}
-h1{font-size:clamp(3rem,12vw,5rem);line-height:1;background:linear-gradient(90deg,#ff5a2a,#ffb347);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px}
-p{color:#8d8d8d;margin-bottom:24px}
-.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-a{padding:12px 22px;border-radius:30px;font-weight:600;font-size:.9rem;border:1px solid #2a2a2a;color:#fff}
-a.primary{background:linear-gradient(90deg,#ff5a2a,#ffb347);border-color:transparent}
-:focus-visible{outline:2px solid #ff5a2a;outline-offset:3px}
+:root{--bg:#0c0c0c;--card:#161616;--line:#2a2a2a;--tx:#fff;--mut:#8d8d8d;--p1:#ff5a2a;--p2:#ffb347}
+:root[data-theme=light]{--bg:#fafafa;--card:#fff;--line:#e5e5e5;--tx:#0c0c0c;--mut:#525252;--p1:#ff5a2a;--p2:#ffb347}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.7;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(600px 400px at 0 0,rgba(255,90,42,.55),transparent),radial-gradient(600px 500px at 100% 20%,rgba(255,179,71,.40),transparent);pointer-events:none;z-index:-1}
+.wrap{text-align:center;max-width:480px}
+.logo{width:80px;height:80px;margin:0 auto 24px;border-radius:20px;background:linear-gradient(135deg,var(--p1),var(--p2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:2.5rem}
+h1{font-size:clamp(2rem,6vw,3.5rem);font-weight:800;line-height:1.2;margin-bottom:12px}
+p{color:var(--mut);font-size:1.1rem;margin-bottom:24px;max-width:360px;margin-left:auto;margin-right:auto}
+.btn{display:inline-block;padding:14px 32px;border-radius:30px;background:linear-gradient(90deg,var(--p1),var(--p2));color:#fff;font-weight:700;font-size:1rem;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(255,90,42,.4)}
+.secondary{display:inline-block;margin-top:16px;padding:12px 24px;border-radius:30px;border:1px solid var(--p2);color:var(--tx);font-weight:600}
+.secondary:hover{background:rgba(255,90,42,.1);border-color:var(--p1)}
+.search-box{margin-top:32px;display:flex;gap:10px;max-width:380px;margin-left:auto;margin-right:auto}
+.search-box input{flex:1;padding:12px 18px;border-radius:30px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:500 1rem Poppins,sans-serif}
+.search-box button{padding:12px 22px;border-radius:30px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-weight:600}
+@media(max-width:480px){.search-box{flex-direction:column}.search-box button{width:100%}}
+:focus-visible{outline:2px solid var(--p1);outline-offset:3px;border-radius:6px}
 </style>
-</head>
-<body>
-<div class="box">
-<h1>404</h1>
-<p>Ye page nahi mila. Ho sakta hai link galat ho ya post hata diya gaya ho.</p>
-<div class="links"><a class="primary" href="/">Home</a><a href="/blog">Blog</a></div>
-</div>
-</body>
-</html>
+<script>try{var t=localStorage.theme||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){}</script></head><body><div class="wrap"><div class="logo">N</div><h1>404</h1><p>The page you're looking for doesn't exist or has been moved.</p><a class="btn" href="/">← Back to Home</a><a class="secondary" href="/blog">Browse Blog</a><form class="search-box" action="/blog" method="get" role="search"><input type="search" name="q" placeholder="Search blog posts…" aria-label="Search blog"><button type="submit">Search</button></form></div></body></html>

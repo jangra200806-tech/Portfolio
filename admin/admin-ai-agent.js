@@ -673,16 +673,43 @@ RETURN JSON with exact schema:
     aiState.read_once = false;
     aiState.images_own = false;
     aiState.read_time = Math.max(1, Math.ceil((aiState.article || "").replace(/<[^>]+>/g, "").split(/\s+/).filter(Boolean).length / 200));
+    
+    console.log("[AI Auto] Step 8: Checking slug uniqueness...");
+    // ========== STEP 8: Check slug uniqueness & Save Draft ==========
+    updateAutoCreateUI(7, 7, "Checking slug uniqueness...");
+    
+    // Check if the AI-generated slug already exists
+    const slugCheck = await ensureUniqueSlug(aiState.slug || slugify(aiState.topic));
+    aiState.slug = slugCheck.slug;
+    const slugWasChanged = slugCheck.wasChanged;
+    
+    // Check if topic-generated slug matches an old post (duplicate content warning)
+    let duplicateWarning = false;
+    if (slugWasChanged) {
+      const { data: oldPost } = await sb.from("blog_posts").select("title, created_at").eq("slug", slugCheck.slug.replace(/-\d+$/, '')).maybeSingle();
+      if (oldPost) {
+        duplicateWarning = true;
+        console.warn("[AI Auto] Topic slug matches existing post:", oldPost.title, oldPost.created_at);
+      }
+    }
+    
     aiState.canonical_url = `https://naina-jangra.vercel.app/blog/${aiState.slug}`;
     
-    console.log("[AI Auto] Step 8: Save Draft - start");
-    // ========== STEP 8: Save as Draft ==========
+    console.log("[AI Auto] Step 8: Save Draft - start, final slug:", aiState.slug, "changed:", slugWasChanged);
     updateAutoCreateUI(7, 7, "Saving as draft...");
     
     // Build payload from aiState and save
     const payload = buildSavePayload(aiState, false, true);
     payload.editingId = aiState.editingId || null;
-    const saveResult = await aiSavePost(payload, false);
+    
+    let saveResult;
+    try {
+      saveResult = await aiSavePost(payload, false);
+    } catch (saveError) {
+      console.error("[AI Auto] Save failed - exact error:", saveError.message);
+      console.error("[AI Auto] Save failed - full error:", saveError);
+      throw saveError;
+    }
     
     // Show success and preview
     const c = $("#aiBlog");
@@ -693,6 +720,8 @@ RETURN JSON with exact schema:
           <h3>Auto Create Complete!</h3>
           <p style="color:var(--mut);margin:16px 0"><strong>${esc(saveResult.title)}</strong> saved as draft successfully.</p>
           <p style="color:var(--mut);font-size:.9rem;margin:8px 0">URL: <a href="${esc(saveResult.slug ? 'https://naina-jangra.vercel.app/blog/' + saveResult.slug : '#')}" target="_blank" style="color:var(--t1)">${esc(saveResult.slug ? 'https://naina-jangra.vercel.app/blog/' + saveResult.slug : '#')}</a></p>
+          ${slugWasChanged ? `<p style="color:var(--t1);font-size:.85rem;margin:8px 0">⚠️ Slug was changed to avoid conflict: <code>${esc(saveResult.slug)}</code></p>` : ''}
+          ${duplicateWarning ? `<p style="color:var(--bad);font-size:.85rem;margin:8px 0">⚠️ Ye topic purani post jaisa lag raha hai, duplicate content se bacho.</p>` : ''}
           <div class="ai-actions" style="justify-content:center;margin-top:24px">
             <button class="btn" onclick="aiPreviewBlog()">👁 Preview Blog</button>
             <button class="btn sec" onclick="aiBlog()">← Back to AI Blog Agent</button>
@@ -706,6 +735,7 @@ RETURN JSON with exact schema:
     
   } catch (e) {
     console.error("[AI Auto] Failed:", e);
+    console.error("[AI Auto] Full error object:", JSON.stringify(e, Object.getOwnPropertyNames(e), 2));
     const c = $("#aiBlog");
     if (c) {
       c.innerHTML = `
@@ -2159,6 +2189,23 @@ function addTag(tag) {
 
 function slugify(t) {
   return (t || "post").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").replace(/-+/g, "-");
+}
+
+// Check slug uniqueness and generate unique slug with -2, -3 suffix
+async function ensureUniqueSlug(baseSlug) {
+  let slug = baseSlug;
+  for (let i = 1; i <= 10; i++) {
+    const { data, error } = await sb.from("blog_posts").select("id").eq("slug", slug).maybeSingle();
+    if (error) {
+      console.error("[AI Auto] Slug check error:", error);
+      throw error;
+    }
+    if (!data) {
+      return { slug, wasChanged: i > 1 };
+    }
+    slug = `${baseSlug}-${i + 1}`;
+  }
+  throw new Error("Could not generate unique slug after 10 tries");
 }
 
 function aiHeadingsJson() {

@@ -2,7 +2,7 @@ import { createClient } from '@supabase/supabase-js';
 
 const sb = createClient(
   process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_KEY
+  process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY
 );
 
 const BASE_URL = process.env.BASE_URL || 'https://naina-jangra.vercel.app';
@@ -25,7 +25,7 @@ export default async function handler(req, res) {
   try {
     const { data: posts, error } = await sb
       .from('blog_posts')
-      .select('slug, updated_at, created_at, hide_from_google')
+      .select('slug, updated_at, created_at, published_at, hide_from_google')
       .eq('published', true)
       .eq('status', 'published')
       .order('created_at', { ascending: false });
@@ -36,7 +36,7 @@ export default async function handler(req, res) {
       .filter(post => !post.hide_from_google)
       .map(post => ({
         url: `/blog/${post.slug}`,
-        lastmod: (post.updated_at || post.created_at).split('T')[0],
+        lastmod: (post.published_at || post.updated_at || post.created_at).split('T')[0],
         changefreq: 'weekly',
         priority: '0.7'
       }));

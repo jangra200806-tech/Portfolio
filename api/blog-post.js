@@ -316,12 +316,13 @@ footer{color:#6b6675;border-color:rgba(255,255,255,.6)}
       mainEntityOfPage: { '@type': 'WebPage', '@id': canonical }
     };
     if (tags.length) articleSchema.keywords = tags;
+    if (p.category) articleSchema.articleSection = p.category;
     let faqSchema = null;
     if (faqs.length) faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) };
 
     const head = `<meta name="description" content="${attr(metaDesc)}"><meta name="author" content="${attr(author)}"><meta name="robots" content="${robots}">
 <link rel="canonical" href="${attr(canonical)}">
-<meta property="og:type" content="article"><meta property="og:title" content="${attr(p.og_title || title)}"><meta property="og:description" content="${attr(p.og_description || metaDesc)}"><meta property="og:url" content="${attr(canonical)}"><meta property="og:site_name" content="Naina Jangra Portfolio">${(p.og_image || cover) ? `<meta property="og:image" content="${attr(p.og_image || cover)}">` : ''}
+<meta property="og:type" content="article"><meta property="og:title" content="${attr(p.og_title || title)}"><meta property="og:description" content="${attr(p.og_description || metaDesc)}"><meta property="og:url" content="${attr(canonical)}"><meta property="og:site_name" content="Naina Jangra Portfolio">${(p.og_image || cover) ? `<meta property="og:image" content="${attr(p.og_image || cover)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">` : ''}
 <meta property="article:published_time" content="${attr(datePublished)}"><meta property="article:modified_time" content="${attr(dateModified)}"><meta property="article:author" content="${attr(author)}">${p.category ? `<meta property="article:section" content="${attr(p.category)}">` : ''}
 <meta name="twitter:card" content="${attr(p.twitter_card || 'summary_large_image')}"><meta name="twitter:title" content="${attr(p.twitter_title || title)}"><meta name="twitter:description" content="${attr(p.twitter_description || metaDesc)}">${(p.twitter_image || p.og_image || cover) ? `<meta name="twitter:image" content="${attr(p.twitter_image || p.og_image || cover)}">` : ''}
 <script type="application/ld+json">${JSON.stringify(articleSchema)}</script>${faqSchema ? `<script type="application/ld+json">${JSON.stringify(faqSchema)}</script>` : ''}<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: BASE + '/' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: BASE + '/blog' }, { '@type': 'ListItem', position: 3, name: title, item: canonical }] })}</script>`;
@@ -337,7 +338,7 @@ footer{color:#6b6675;border-color:rgba(255,255,255,.6)}
   <h1>${esc(title)}</h1>
   <div class="post-meta"><span>📅 ${esc(fmtDate(datePublished))}</span>${readTime ? `<span>⏱ ${esc(readTime)}</span>` : ''}<span>✍️ ${esc(author)}</span>${p.updated_at ? `<span>🔄 ${esc(fmtDate(dateModified))}</span>` : ''}</div>
 </article>
-${cover ? `<img class="post-cover" src="${attr(cover)}" alt="${attr(coverAlt)}" loading="eager" width="1200" height="630" onerror="this.onerror=null;this.src='${PLACEHOLDER}'">` : `<div class="post-cover" style="display:grid;place-items:center;background:linear-gradient(135deg,#ff5a2a,#ffb347);color:#fff;font-size:2rem;font-weight:800">N</div>`}
+${cover ? `<img class="post-cover" src="${attr(cover)}" alt="${attr(coverAlt)}" loading="eager" fetchpriority="high" width="1200" height="630" onerror="this.onerror=null;this.src='${PLACEHOLDER}'">` : `<div class="post-cover" style="display:grid;place-items:center;background:linear-gradient(135deg,#ff5a2a,#ffb347);color:#fff;font-size:2rem;font-weight:800">N</div>`}
 <div class="toc" id="toc" hidden><h4>Table of Contents</h4><ul id="tocList"></ul></div>
 <div class="post-content" id="postContent">${contentHtml}</div>
 ${tagsHtml}
