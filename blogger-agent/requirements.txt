@@ -1,0 +1,11 @@
+streamlit>=1.50
+anthropic>=0.40
+google-api-python-client>=2.130
+google-auth>=2.30
+google-auth-oauthlib>=1.2
+python-dotenv>=1.0
+requests>=2.31
+bleach>=6.1
+Pillow>=10.3
+cloudinary>=1.40
+pandas>=2.0

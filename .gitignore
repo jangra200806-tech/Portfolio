@@ -24,3 +24,12 @@ Thumbs.db
 .idea/*.zip
 *.bak
 .env*
+
+# Python (blogger-agent)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+!blogger-agent/.env.example
+blogger-agent/blogs.json
+blogger-agent/client_secret.json
