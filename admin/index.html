@@ -774,4 +774,6 @@ function showLogin(msg){document.body.classList.add("noauth");$("#login").hidden
  b.onclick=go;$("#lf").onsubmit=e=>e.preventDefault();
  ["#le","#lp"].forEach(i=>$(i).onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go()}})}
 boot().catch(e=>{document.body.classList.remove("noauth");$("#view").innerHTML='<p class="empty">Something went wrong: '+esc(e.message)+'</p>'});
-</script></body></html>
+</script><link rel="stylesheet" href="/admin/blog-agent.css">
+<script src="/admin/blog-agent.js"></script>
+</body></html>

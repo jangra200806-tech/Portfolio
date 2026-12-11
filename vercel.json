@@ -18,6 +18,9 @@
   "functions": {
     "api/**/*.js": {
       "maxDuration": 30
+    },
+    "api/blog-agent.js": {
+      "maxDuration": 55
     }
   },
   "headers": [
