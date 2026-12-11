@@ -9,7 +9,8 @@ const SUPABASE_KEY =
 
 const sb = SUPABASE_URL && SUPABASE_KEY ? createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
-const BASE_URL = process.env.BASE_URL || 'https://naina-jangra.vercel.app';
+const RAW_BASE_URL = String(process.env.BASE_URL || '').trim().replace(/\/+$/, '');
+const BASE_URL = /^https?:\/\/[^/\s]+/i.test(RAW_BASE_URL) ? RAW_BASE_URL : 'https://naina-jangra.vercel.app';
 
 const staticPages = [
   { url: '/', lastmod: new Date().toISOString().split('T')[0], changefreq: 'weekly', priority: '1.0' },

@@ -1,4 +1,5 @@
-const BASE_URL = (process.env.BASE_URL || 'https://naina-jangra.vercel.app').replace(/\/+$/, '');
+const RAW_BASE_URL = String(process.env.BASE_URL || '').trim().replace(/\/+$/, '');
+const BASE_URL = /^https?:\/\/[^/\s]+/i.test(RAW_BASE_URL) ? RAW_BASE_URL : 'https://naina-jangra.vercel.app';
 
 const PUB_URL = 'https://ffughegviaujhdatcmtt.supabase.co';
 const PUB_KEY = 'sb_publishable_hWm_dQCe86QBuUFKOd1WUg_CHOA1oSm';

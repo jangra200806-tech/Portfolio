@@ -3,7 +3,8 @@ module.exports = async function handler(req, res) {
   const PUB_KEY = 'sb_publishable_hWm_dQCe86QBuUFKOd1WUg_CHOA1oSm';
   const URL_ = (process.env.SUPABASE_URL || PUB_URL).replace(/\/+$/, '');
   const KEY = process.env.SUPABASE_KEY || process.env.SUPABASE_ANON_KEY || PUB_KEY;
-  const BASE = (process.env.BASE_URL || 'https://naina-jangra.vercel.app').replace(/\/+$/, '');
+  const RAW_BASE = String(process.env.BASE_URL || '').trim().replace(/\/+$/, '');
+  const BASE = /^https?:\/\/[^/\s]+/i.test(RAW_BASE) ? RAW_BASE : 'https://naina-jangra.vercel.app';
   const WA = 'https://wa.me/917082014381';
   const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="100%" height="100%" fill="#161616"/><text x="50%" y="55%" font-size="140" font-family="Arial" font-weight="700" text-anchor="middle" fill="#ff5a2a">N</text></svg>');
   const slug = String(req.query.slug || '').toLowerCase().replace(/\.html$/, '').replace(/\/+$/, '').trim();

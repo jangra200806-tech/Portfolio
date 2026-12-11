@@ -1,4 +1,5 @@
-const BASE_URL = process.env.BASE_URL || 'https://naina-jangra.vercel.app';
+const RAW_BASE_URL = String(process.env.BASE_URL || '').trim().replace(/\/+$/, '');
+const BASE_URL = /^https?:\/\/[^/\s]+/i.test(RAW_BASE_URL) ? RAW_BASE_URL : 'https://naina-jangra.vercel.app';
 
 export default async function handler(req, res) {
   res.setHeader('Content-Type', 'text/plain');
