@@ -1,9 +1,13 @@
 import { createClient } from '@supabase/supabase-js';
 
-const sb = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY
-);
+const SUPABASE_URL = process.env.SUPABASE_URL;
+const SUPABASE_KEY =
+  process.env.SUPABASE_SERVICE_KEY ||
+  process.env.SUPABASE_SERVICE_ROLE_KEY ||
+  process.env.SUPABASE_ANON_KEY ||
+  process.env.SUPABASE_KEY;
+
+const sb = SUPABASE_URL && SUPABASE_KEY ? createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
 const BASE_URL = process.env.BASE_URL || 'https://naina-jangra.vercel.app';
 
@@ -23,6 +27,7 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
 
   try {
+    if (!sb) throw new Error('SUPABASE_URL ya Supabase key missing hai');
     const { data: posts, error } = await sb
       .from('blog_posts')
       .select('slug, updated_at, created_at, published_at, hide_from_google')
