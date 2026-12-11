@@ -29,11 +29,31 @@ SCOPE = "https://www.googleapis.com/auth/blogger"
 REDIRECT_PORT = 8080
 
 
+def _looks_placeholder(value: str) -> bool:
+    """True for empty values or the sample values from .env.example."""
+    v = (value or "").strip().lower()
+    return (not v) or "xxx" in v or v.startswith("0000000") or "your-" in v
+
+
 def _client_config() -> dict:
     load_dotenv(BASE_DIR / ".env")
 
     client_id = os.getenv("GOOGLE_CLIENT_ID", "").strip()
     client_secret = os.getenv("GOOGLE_CLIENT_SECRET", "").strip()
+
+    if client_id or client_secret:
+        if _looks_placeholder(client_id) or _looks_placeholder(client_secret):
+            print("ERROR: GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET still look like")
+            print("placeholders. Open blogger-agent/.env and paste the real values from")
+            print("Google Cloud Console -> APIs & Services -> Credentials ->")
+            print("OAuth client ID -> Desktop app.")
+            print("")
+            print("No browser was opened and nothing was changed.")
+            sys.exit(1)
+
+        if not client_id.endswith(".apps.googleusercontent.com"):
+            print("WARNING: GOOGLE_CLIENT_ID usually ends with .apps.googleusercontent.com")
+            print("         Double-check that you copied the full client id.")
 
     if client_id and client_secret:
         return {
