@@ -1,0 +1,13 @@
+# Vercel: files that should never be uploaded / served on the live site.
+
+# The local Streamlit AI Blog Agent is a private tool, not part of the website.
+blogger-agent/
+
+# Local secrets (also git-ignored, kept here as a second safety net)
+.env
+.env.local
+.env.*.local
+client_secret.json
+
+# Local-only history / notes
+blogs.json
