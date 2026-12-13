@@ -64,6 +64,14 @@
   ],
   "crons": [
     {
+      "path": "/api/scheduler",
+      "schedule": "30 3 * * *"
+    },
+    {
+      "path": "/api/scheduler",
+      "schedule": "30 12 * * *"
+    },
+    {
       "path": "/api/cron-publish",
       "schedule": "0 0 * * *"
     }

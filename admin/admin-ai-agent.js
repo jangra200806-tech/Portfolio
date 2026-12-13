@@ -96,6 +96,9 @@ function buildSavePayload(s, published, isDraft = false) {
     hide_from_google: s.hide_from_google || false,
     author_name: s.author || "Naina Jangra",
     author: s.author || "Naina Jangra",
+    blogger_publish: s.blogger_publish === true,
+    blogger_post_id: s.blogger_post_id || "",
+    blogger_status: s.blogger_status || "",
     published_at: published ? (s.published_at || new Date().toISOString()) : null,
     scheduled_at: s.status === "scheduled" ? (s.publish_at || null) : null,
     publish_at: s.status === "scheduled" ? (s.publish_at || null) : null,
@@ -160,11 +163,32 @@ async function aiSavePost(payload, published = false) {
     
     const isPublished = published || payload.status === "published";
     const isScheduled = payload.status === "scheduled";
+    
+    // Push to Blogger if requested (draft by default - safe)
+    let bloggerResult = null;
+    if (payload.blogger_publish === true) {
+      try {
+        const tags = Array.isArray(payload.tags) ? payload.tags : (String(payload.tags || "").split(",").map(t => t.trim()).filter(Boolean));
+        bloggerResult = await publishToBlogger(payload.title, payload.content || "", tags, !isPublished);
+        aiState.blogger_post_id = bloggerResult.id || "";
+        aiState.blogger_status = bloggerResult.status || (isDraft ? "DRAFT" : "LIVE");
+      } catch (blogErr) {
+        console.error("Blogger push failed:", blogErr);
+        // Don't fail the whole save if Blogger fails - just show warning
+        if (resultDiv) {
+          resultDiv.innerHTML += `<div class="ai-error" style="margin-top:8px">⚠️ Blogger push failed: ${esc(blogErr.message)}</div>`;
+        }
+      }
+    }
+    
     toast(isPublished ? "Published!" : (isScheduled ? "Scheduled!" : "Saved as draft!"));
-    if (resultDiv) resultDiv.innerHTML = `<div class="ai-success">✅ ${isPublished ? "Published" : (isScheduled ? "Scheduled" : "Draft saved")} successfully! <a href="#blog_mgr" onclick="location.hash='#blog_mgr';setTimeout(()=>route(),100)">View in Blog Manager →</a></div>`;
+    if (resultDiv) {
+      const bloggerMsg = bloggerResult ? `<div class="ai-success" style="margin-top:8px">📯 Blogger: ${bloggerResult.status === "DRAFT" ? "Draft created" : "Published"} • <a href="${esc(bloggerResult.url || "#")}" target="_blank" rel="noopener">View on Blogger</a></div>` : "";
+      resultDiv.innerHTML = `<div class="ai-success">✅ ${isPublished ? "Published" : (isScheduled ? "Scheduled" : "Draft saved")} successfully! <a href="#blog_mgr" onclick="location.hash='#blog_mgr';setTimeout(()=>route(),100)">View in Blog Manager →</a></div>${bloggerMsg}`;
+    }
     
     // Reset state
-    aiState = { step: 1, topic: "", focus_keyword: "", experience_notes: "", target_reader: "", language: "en", audience: "beginners", tone: "friendly", wordCount: "1500", model: DEFAULT_GROQ_MODEL, outline: "", refinedOutline: "", headings_json: "", article: "", title_options: [], selected_title_index: 0, slug: "", category: "Web Development", read_time: 5, cover_url: "", cover_alt: "", og_image: "", og_title: "", og_description: "", twitter_card: "summary_large_image", twitter_title: "", twitter_description: "", twitter_image: "", meta_title: "", meta_description: "", schema_type: "BlogPosting", tags: "", faq: "", facts_to_check: [], facts_checked: [], internal_links: [], related_posts: "", author_override: "", publish_at: "", published_at: "", status: "draft", hide_from_google: false, seo_score: 0, slug_unique: null, slug_checked_slug: "", facts_checked_ok: false, read_once: false, images_own: false, editingId: null, canonical_url: "", author: "Naina Jangra" };
+    aiState = { step: 1, topic: "", focus_keyword: "", experience_notes: "", target_reader: "", language: "en", audience: "beginners", tone: "friendly", wordCount: "1500", model: DEFAULT_GROQ_MODEL, outline: "", refinedOutline: "", headings_json: "", article: "", title_options: [], selected_title_index: 0, slug: "", category: "Web Development", read_time: 5, cover_url: "", cover_alt: "", og_image: "", og_title: "", og_description: "", twitter_card: "summary_large_image", twitter_title: "", twitter_description: "", twitter_image: "", meta_title: "", meta_description: "", schema_type: "BlogPosting", tags: "", faq: "", facts_to_check: [], facts_checked: [], internal_links: [], related_posts: "", author_override: "", publish_at: "", published_at: "", status: "draft", hide_from_google: false, seo_score: 0, slug_unique: null, slug_checked_slug: "", facts_checked_ok: false, read_once: false, images_own: false, editingId: null, canonical_url: "", author: "Naina Jangra", blogger_publish: false, blogger_post_id: "", blogger_status: "", blogger_connected: null };
     
     setTimeout(() => { aiState.step = 1; renderAiStep(); }, 1500);
     return { success: true, slug: payload.slug, title: payload.title };
@@ -341,7 +365,11 @@ let aiState = {
   author: "Naina Jangra",
   schema_type: "BlogPosting",
   related_posts: "",
-  editingId: null
+  editingId: null,
+  blogger_publish: false,
+  blogger_post_id: "",
+  blogger_status: "",
+  blogger_connected: null
 };
 
 async function aiBlog() {
@@ -1583,6 +1611,8 @@ function renderStep6_MediaLinks(c) {
         <div class="ai-error" id="coverError" style="display:none"></div>
         <div id="coverPreview" class="ai-preview"></div>
         <div class="hint">Upload recommended. WhatsApp/LinkedIn preview works better with uploaded images. External links are not downloaded or stored.</div>
+        <button type="button" class="btn sec" onclick="aiFetchOpenverseImage()" style="margin-top:8px">🖼 Auto-fetch Image from Openverse (Free CC Images)</button>
+        <div id="aiOpenverseStatus" style="margin-top:6px;font-size:.8rem;color:var(--mut)"></div>
       </fieldset>
       
       <fieldset style="border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px">
@@ -1647,6 +1677,55 @@ async function aiRegenerateInternalLinks() {
     toast("Internal links suggested!");
   } catch (e) { toast("Error: " + e.message); }
   finally { if (btn) { btn.disabled = false; btn.textContent = "🔄 Auto-suggest Internal Links"; } }
+}
+
+async function aiFetchOpenverseImage() {
+  const statusEl = document.getElementById("aiOpenverseStatus");
+  const coverUrlInput = document.getElementById("aiCoverUrl");
+  const coverAltInput = document.getElementById("aiCoverAlt6");
+  if (!aiState.topic) {
+    toast("Pehle topic likho (Step 1)");
+    return;
+  }
+  if (statusEl) statusEl.textContent = "Openverse se image khoja ja raha hai…";
+  try {
+    const query = encodeURIComponent(aiState.topic + " " + aiState.focus_keyword);
+    const res = await fetch(`/api/openverse?q=${query}&page_size=10&license_type=all`, {
+      headers: { "Accept": "application/json" },
+      signal: AbortSignal.timeout(15000)
+    });
+    if (!res.ok) throw new Error("Openverse API error (" + res.status + ")");
+    const data = await res.json();
+    const results = data.results || [];
+    if (!results.length) {
+      toast("Koi suitable image nahi mili Openverse par");
+      if (statusEl) statusEl.textContent = "Koi image nahi mili";
+      return;
+    }
+    // Pick the first landscape image with width >= 1000
+    let chosen = null;
+    for (const img of results) {
+      if (img.width >= 1000 && img.height >= 600) { chosen = img; break; }
+    }
+    if (!chosen) chosen = results[0];
+    const imageUrl = chosen.url || chosen.thumbnail;
+    const creator = chosen.creator || "Unknown";
+    const license = chosen.license || "CC";
+    const foreignUrl = chosen.foreign_landing_url || imageUrl;
+    coverUrlInput.value = imageUrl;
+    aiState.cover_url = imageUrl;
+    aiState.og_image = imageUrl;
+    // Auto alt text: 5-15 words descriptive
+    const altWords = [creator, aiState.topic, license, "image"];
+    aiState.cover_alt = altWords.filter(Boolean).join(" ").slice(0, 80);
+    coverAltInput.value = aiState.cover_alt;
+    previewCoverImage();
+    toast("Openverse image set: " + (chosen.title || "image"));
+    if (statusEl) statusEl.textContent = "✅ Image set from Openverse (" + license + ")";
+  } catch (e) {
+    toast("Openverse fetch failed: " + (e && e.message ? e.message : String(e)));
+    if (statusEl) statusEl.textContent = "❌ Fetch failed";
+  }
 }
 
 async function aiSaveStep6AndContinue() {
@@ -2068,6 +2147,11 @@ function renderStep8_Publish(c) {
         <p><strong>Slug:</strong> ${esc(aiState.slug)} ${aiState.editingId ? '<span class="badge" style="background:var(--p2);color:#000">LOCKED</span>' : ''}</p>
       </div>
       <label>Schedule Date <input type="datetime-local" id="aiPublishAt" value="${esc(aiState.publish_at || "")}"></label>
+      <label class="cb" style="display:flex;gap:8px;align-items:center;margin-top:10px">
+        <input type="checkbox" id="aiBloggerPublish" ${aiState.blogger_publish ? "checked" : ""} onchange="aiState.blogger_publish=this.checked">
+        <span>📯 Also create/push to Blogger (draft by default)</span>
+      </label>
+      <div id="aiBloggerStatus" style="margin-top:8px;font-size:.8rem;color:var(--mut)"></div>
       <div class="ai-actions">
         <button class="btn sec" onclick="aiState.step=7;renderAiStep()">← Back</button>
         <button class="btn" onclick="aiSaveDraft()">Save as Draft</button>
@@ -2088,6 +2172,8 @@ function renderStep8_Publish(c) {
 async function aiSaveDraft() {
   aiState.status = "draft";
   aiState.publish_at = "";
+  const bloggerCb = document.getElementById("aiBloggerPublish");
+  if (bloggerCb) aiState.blogger_publish = bloggerCb.checked;
   const payload = buildSavePayload(aiState, false, true);
   payload.editingId = aiState.editingId || null;
   await aiSavePost(payload, false);
@@ -2120,6 +2206,8 @@ async function aiUnpublish() {
 async function aiPublish() {
   if (!aiCanPublish()) { toast("Pehle saare facts tick karo aur Facts Checked box tick karo"); return; }
   aiState.status = "published";
+  const bloggerCb = document.getElementById("aiBloggerPublish");
+  if (bloggerCb) aiState.blogger_publish = bloggerCb.checked;
   console.log("[AI Agent] step:", aiState.step, "-> 8");
   aiState.step = 8;
   renderAiStep();
@@ -2134,6 +2222,8 @@ async function aiSchedule() {
   const el = $("#aiPublishAt");
   aiState.publish_at = el ? el.value : aiState.publish_at;
   if (!aiState.publish_at) { toast("Please select schedule date/time"); return; }
+  const bloggerCb = document.getElementById("aiBloggerPublish");
+  if (bloggerCb) aiState.blogger_publish = bloggerCb.checked;
   aiState.status = "scheduled";
   console.log("[AI Agent] step:", aiState.step, "-> 8");
   aiState.step = 8;
@@ -2240,6 +2330,57 @@ async function uploadToStorage(blob, folder) {
 async function validateImageUrl(url) {
   if (!window.ImageUpload) throw new Error("Image helper not loaded");
   return window.ImageUpload.validateImageUrl(url);
+}
+
+// ============================================================
+// BLOGGER INTEGRATION (draft-first, safe default)
+// ============================================================
+
+async function apiPostBlogger(action, body) {
+  const { data: { session } } = await sb.auth.getSession();
+  const res = await fetch("/api/blogger-api", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + ((session && session.access_token) || "")
+    },
+    body: JSON.stringify({ action, ...body })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.error || ("Blogger API error (" + res.status + ")"));
+  }
+  return data;
+}
+
+async function checkBloggerConfigured() {
+  try {
+    const r = await apiPostBlogger("status");
+    return r && r.configured === true;
+  } catch (e) {
+    return false;
+  }
+}
+
+async function publishToBlogger(title, contentHtml, labels, isDraft) {
+  const action = isDraft ? "create_draft" : "publish";
+  const result = await apiPostBlogger(action, {
+    title: title,
+    content: contentHtml,
+    labels: labels || [],
+    publish_date: null
+  });
+  return result.post || result;
+}
+
+async function getBloggerDrafts() {
+  const r = await apiPostBlogger("drafts");
+  return r && r.drafts ? r.drafts : [];
+}
+
+async function getBloggerLivePosts() {
+  const r = await apiPostBlogger("list");
+  return r && r.posts ? r.posts : [];
 }
 
 // ============================================================

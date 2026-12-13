@@ -33,3 +33,7 @@ venv/
 !blogger-agent/.env.example
 blogger-agent/blogs.json
 blogger-agent/client_secret.json
+blogger-agent/get_refresh_token.py
+blogger-agent/automation/state/
+blogger-agent/automation.db
+get_refresh_token.py

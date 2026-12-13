@@ -8,7 +8,10 @@
     "test": "echo \"No tests specified\""
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.58.0"
+    "@supabase/supabase-js": "^2.58.0",
+    "cloudinary": "^2.11.0",
+    "googleapis": "^134.0.0",
+    "vercel": "^69.0.0"
   },
   "engines": {
     "node": ">=18.0.0"

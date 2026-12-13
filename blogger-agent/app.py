@@ -1256,6 +1256,12 @@ def main() -> None:
 
     handle_pending()
 
+    try:
+        from automation_ui import render_automation_panel
+        render_automation_panel()
+    except Exception:
+        pass
+
     tab_blog, tab_check, tab_saved = st.tabs(
         ["âœï¸ New Blog", "ðŸ” Check My Blog", "ðŸ“š Saved Blogs"]
     )
