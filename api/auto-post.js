@@ -84,11 +84,34 @@ async function fetchTopic() {
 }
 
 // ---------- PART 1 continued: Duplicate title check ----------
+function normalizeTitle(title) {
+  return String(title || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+function titlesAreSimilar(t1, t2) {
+  const a = normalizeTitle(t1).split(/\s+/).filter(Boolean);
+  const b = normalizeTitle(t2).split(/\s+/).filter(Boolean);
+  if (!a.length || !b.length) return false;
+  const common = a.filter(w => b.includes(w)).length;
+  return common / Math.max(a.length, b.length) >= 0.6;
+}
+
 async function isTitleUnique(title) {
   const existing = await listLivePosts(100);
-  const titles = (existing || []).map(p => p.title || '');
-  const normalized = title.toLowerCase().trim();
-  return !titles.some(t => t.toLowerCase().trim() === normalized);
+  const normalized = normalizeTitle(title);
+  for (const p of (existing || [])) {
+    if (titlesAreSimilar(title, p.title || '')) return false;
+  }
+  return true;
+}
+
+async function postedToday() {
+  const existing = await listLivePosts(100);
+  const today = new Date().toISOString().slice(0, 10); // YYYY-MM-DD UTC
+  return (existing || []).some(p => {
+    const pub = String(p.published || '');
+    return pub.startsWith(today);
+  });
 }
 
 // ---------- PART 2: Groq Article ----------
@@ -215,7 +238,19 @@ module.exports = async function handler(req, res) {
     return send(res, 405, { error: 'Sirf POST request allowed hai.' });
   }
 
-  const publishMode = process.env.PUBLISH_MODE || 'draft';
+  const publishMode = process.env.PUBLISH_MODE || 'live';
+
+  // Ek din me ek se zyada post na jaye
+  try {
+    const alreadyPosted = await postedToday();
+    if (alreadyPosted) {
+      log('cron', 'Skipped - post already published today');
+      return send(res, 200, { skipped: 'already_posted_today', message: 'Ek din me sirf ek post publish hoti hai.' });
+    }
+  } catch (e) {
+    log('cron', `Today-check failed: ${e.message}`);
+    return send(res, 500, { error: `Today-check failed: ${e.message}`, step: 'today_check' });
+  }
 
   try {
     // ---- PART 1: Topic from SerpAPI ----
@@ -260,6 +295,48 @@ module.exports = async function handler(req, res) {
     } catch (e) {
       log('article', `Title uniqueness check failed: ${e.message}`);
       return send(res, 500, { error: `Title uniqueness check failed: ${e.message}`, step: 'title_check', topic, article });
+    }
+
+    // ---- Quality Check: 500 words min, title present, image URL, labels 3-5 ----
+    function wordCount(html) {
+      return String(html || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+    }
+
+    function isValidUrl(url) {
+      try {
+        new URL(url);
+        return url.startsWith('http://') || url.startsWith('https://');
+      } catch (_) {
+        return false;
+      }
+    }
+
+    let articleRetries = 0;
+    while (articleRetries < 2) {
+      const wc = wordCount(article.htmlContent);
+      const titleOk = Boolean(article.title && article.title.trim());
+      const labelsOk = Array.isArray(article.labels) && article.labels.length >= 3 && article.labels.length <= 5;
+      const imageOk = Boolean(article.imageKeyword && article.imageKeyword.trim());
+
+      if (wc >= 500 && titleOk && labelsOk && imageOk) break;
+
+      articleRetries++;
+      log('article', `Quality check failed (attempt ${articleRetries}): words=${wc}, title=${titleOk}, labels=${labelsOk}, imageKeyword=${imageOk}`);
+      if (articleRetries >= 2) {
+        return send(res, 400, {
+          error: 'Article quality check failed after 2 retries',
+          step: 'quality_check',
+          topic,
+          article: { title: article.title, words: wc, labelsCount: article.labels?.length, imageKeyword: article.imageKeyword }
+        });
+      }
+      try {
+        article = await generateArticle(topic);
+        log('article', `Regenerated (attempt ${articleRetries}): ${article.title}`);
+      } catch (e) {
+        log('article', `Regenerate failed: ${e.message}`);
+        return send(res, 500, { error: `Article regenerate failed: ${e.message}`, step: 'article_retry', topic });
+      }
     }
 
     // ---- PART 3: Image from Pixabay + Cloudinary ----
