@@ -70,7 +70,10 @@ function mapError(what, err) {
     const reason = errors && Array.isArray(errors) && errors[0] && errors[0].reason;
     const message = errors && Array.isArray(errors) && errors[0] && errors[0].message;
 
-    if (status === 401 || status === 403 && reason === 'authError') {
+    if (reason === 'invalid_grant' || String(message).includes('invalid_grant')) {
+      e.kind = 'auth';
+      e.message = what + ': REFRESH TOKEN EXPIRED - naya token banao.';
+    } else if (status === 401 || status === 403 && reason === 'authError') {
       e.kind = 'auth';
       e.message = what + ': Google token expired or invalid. Refresh GOOGLE_REFRESH_TOKEN.';
     } else if (status === 403) {

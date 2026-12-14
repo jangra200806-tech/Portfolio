@@ -106,6 +106,13 @@ WORDS_PER_MINUTE = 200
 # Posts per day warning
 DAILY_PUBLISH_ADVICE = 1  # warn when more than this many go out in one day
 
+# ------------------------------------------------------------------ #
+# Auto-publish (safety flag)
+# ------------------------------------------------------------------ #
+# When True, clicking "Save Draft" will publish immediately if ALL 33 SEO
+# checks pass AND there are no facts-to-check. Default False = draft only.
+AUTO_PUBLISH = os.getenv("AUTO_PUBLISH", "false").lower() == "true"
+
 # Words that should not appear in a slug
 STOP_WORDS = {
     "a", "an", "the", "of", "to", "in", "on", "for", "and", "or", "with",

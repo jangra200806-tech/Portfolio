@@ -26,6 +26,7 @@ import store
 from ai_client import AIError
 from config import (
     AUTHOR_NAME,
+    AUTO_PUBLISH,
     CATEGORIES,
     CONTENT_MAX_WORDS,
     DAILY_PUBLISH_ADVICE,
@@ -396,8 +397,17 @@ def handle_pending() -> None:
             flash(f"{field.replace('_', ' ').title()} regenerated.")
 
         elif name == "save_draft":
-            result = do_save_draft()
-            flash(f"Draft saved in Blogger: {result['url']}")
+            result = do_save_draft(auto_publish=True)
+            if result.get("auto_published"):
+                flash(f"Auto-published: {result['url']}")
+            elif result.get("skipped_reason") == "facts_present":
+                flash("Auto-publish skipped: facts-to-check present. Post kept as draft for review.", "warn")
+            elif result.get("skipped_reason") == "seo_checks":
+                failed = result.get("failed_checks", [])
+                detail = "; ".join(f"{c['group']}: {c['label']}" for c in failed[:5])
+                flash(f"Auto-publish blocked: {detail}", "warn")
+            else:
+                flash(f"Draft saved in Blogger: {result['url']}")
 
         elif name == "publish":
             result = do_publish()
@@ -437,7 +447,13 @@ def outline_to_text(outline: dict) -> str:
 # ------------------------------------------------------------------ #
 
 
-def do_save_draft() -> dict:
+def do_save_draft(auto_publish: bool = False) -> dict:
+    """Save a draft to Blogger.
+
+    If ``auto_publish`` is True and ``AUTO_PUBLISH`` env is true, the post is
+    published immediately after the draft when ALL 33 SEO checks pass AND there
+    are no facts-to-check. Otherwise it stays a draft.
+    """
     blog = read_blog()
     if not blog["title"]:
         raise ValueError("Title is empty - nothing to save.")
@@ -473,7 +489,75 @@ def do_save_draft() -> dict:
     st.session_state["record_id"] = saved["id"]
     st.session_state["post_id"] = created.get("id", "")
     st.session_state["post_url"] = created.get("url", "")
-    return created
+
+    # ------------------------------------------------------------------ #
+    # Optional auto-publish (only when AUTO_PUBLISH=true)
+    # ------------------------------------------------------------------ #
+    if auto_publish and AUTO_PUBLISH:
+        flags = read_flags()
+        facts = flags.get("facts") or []
+
+        # Rule: never auto-publish when facts-to-check exist
+        if facts:
+            return {
+                "url": created.get("url", ""),
+                "id": created.get("id", ""),
+                "auto_published": False,
+                "skipped_reason": "facts_present",
+            }
+
+        # Rule: all 33 SEO checks must pass
+        checks = seo_checks.run_checks(
+            blog, flags, st.session_state.get("link_status"),
+            own_id=st.session_state.get("record_id"),
+        )
+        if not seo_checks.all_ok(checks):
+            return {
+                "url": created.get("url", ""),
+                "id": created.get("id", ""),
+                "auto_published": False,
+                "skipped_reason": "seo_checks",
+                "failed_checks": seo_checks.failures(checks),
+            }
+
+        # All clear → publish
+        publish_when = None
+        if st.session_state.get("pub_status") == STATUS_SCHEDULED:
+            day = st.session_state.get("pub_date") or (date.today() + timedelta(days=1))
+            clock = st.session_state.get("pub_time") or time(9, 0)
+            publish_when = datetime.combine(day, clock).astimezone()
+
+        post_id = created.get("id")
+        published = blogger_client.publish_post(post_id, publish_date=publish_when)
+        url = published.get("url") or created.get("url", "")
+
+        if record_id:
+            store.set_status(record_id, "published", url=url, post_id=post_id)
+        else:
+            saved = store.upsert_blog({
+                "title": blog["title"],
+                "slug": blog["slug"],
+                "keyword": blog["focus_keyword"],
+                "status": "published",
+                "url": url,
+                "post_id": post_id,
+                "published_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+            })
+            st.session_state["record_id"] = saved["id"]
+
+        st.session_state["post_url"] = url
+        st.session_state["pub_status"] = STATUS_PUBLISHED
+        return {
+            "url": url,
+            "id": post_id,
+            "auto_published": True,
+        }
+
+    return {
+        "url": created.get("url", ""),
+        "id": created.get("id", ""),
+        "auto_published": False,
+    }
 
 
 def do_publish() -> dict:
@@ -491,11 +575,11 @@ def do_publish() -> dict:
 
     post_id = st.session_state.get("post_id")
     if not post_id:
-        created = do_save_draft()
+        created = do_save_draft(auto_publish=False)
         post_id = created.get("id")
     else:
         # make sure the latest edits are on the post before publishing
-        do_save_draft()
+        do_save_draft(auto_publish=False)
 
     published = blogger_client.publish_post(post_id, publish_date=publish_when)
     url = published.get("url") or st.session_state.get("post_url", "")
@@ -1032,6 +1116,12 @@ def render_publish(checks: list[dict]) -> None:
     blog = read_blog()
     flags = read_flags()
     ready = seo_checks.all_ok(checks)
+
+    if AUTO_PUBLISH:
+        st.info(
+            "Auto-publish mode is ON. Clicking 'Save Draft to Blogger' will publish immediately "
+            "if all 33 SEO checks pass and there are no facts-to-check. Otherwise it stays a draft."
+        )
 
     st.radio(
         "Status",

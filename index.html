@@ -556,6 +556,36 @@ document.getElementById('wa').onclick=()=>{const d=data(),er=ok(d);if(er){m.text
 })();
 /* CV download is shown only when the file actually exists */
 fetch('assets/Naina-Jangra-CV.pdf',{method:'HEAD'}).then(function(r){var c=document.getElementById('cv');if(r.ok&&c){c.hidden=false;c.style.display=''}}).catch(function(){});
-</script>
+<!-- Floating WhatsApp Call Button -->
+<style>
+.floating-whatsapp {
+  position: fixed;
+  bottom: 30px;
+  right: 20px;
+  z-index: 1000;
+  width: 60px;
+  height: 60px;
+  background-color: #25d366;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+  animation: pulse 2s infinite;
+}
+.floating-whatsapp:hover {
+  transform: scale(1.1);
+  background-color: #128c7e;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+</style>
+<a href="https://wa.me/917082014381" class="floating-whatsapp" target="_blank" rel="noopener">📞</a>
 </body>
 </html>
