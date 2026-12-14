@@ -16,6 +16,9 @@
     { "source": "/404", "destination": "/404.html" }
   ],
   "functions": {
+    "api/auto-post.js": {
+      "maxDuration": 60
+    },
     "api/**/*.js": {
       "maxDuration": 55
     }
@@ -66,14 +69,6 @@
     {
       "path": "/api/scheduler",
       "schedule": "30 3 * * *"
-    },
-    {
-      "path": "/api/scheduler",
-      "schedule": "30 12 * * *"
-    },
-    {
-      "path": "/api/cron-publish",
-      "schedule": "0 0 * * *"
     }
   ]
 }
