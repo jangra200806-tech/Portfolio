@@ -235,8 +235,17 @@ Return JSON: {"title":"...","htmlContent":"...","labels":["tag1","tag2","tag3"],
 
   const data = await res.json();
   const content = data.choices?.[0]?.message?.content || '';
+  log('article', `Groq raw response (first 500 chars): ${content.substring(0, 500)}`);
   const clean = content.replace(/^```json\n?/, '').replace(/\n?```$/, '').trim();
-  return JSON.parse(clean);
+  const parsed = JSON.parse(clean);
+  
+  // Title validation: if title is empty/undefined, don't proceed
+  if (!parsed.title || !parsed.title.trim()) {
+    log('article', `ERROR: Title is empty in Groq response`);
+    throw new Error('TITLE EMPTY - Groq response check karo');
+  }
+  
+  return parsed;
 }
 
 // ---------- PART 3: Pixabay Image ----------
@@ -282,6 +291,12 @@ async function uploadImageToCloudinary(imageUrl) {
 async function publishToBlogger(article, imageUrl, publishMode) {
   const blogId = process.env.BLOGGER_BLOG_ID;
   if (!blogId) throw new Error('BLOGGER_BLOG_ID not configured');
+
+  // Safety: never publish with empty title
+  if (!article.title || !article.title.trim()) {
+    log('publish', 'ERROR: Title is empty - refusing to publish to Blogger');
+    throw new Error('TITLE EMPTY - Groq response check karo');
+  }
 
   // Safety: check if post with same title already exists on Blogger (draft or live)
   try {
