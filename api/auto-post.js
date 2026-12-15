@@ -18,7 +18,8 @@
  */
 
 const { google } = require('googleapis');
-const { createDraft, publishPost, listLivePosts } = require('./blogger.js');
+const { createClient } = require('@supabase/supabase-js');
+const { createDraft, publishPost, listLivePosts, listDrafts } = require('./blogger.js');
 const { uploadFromUrl } = require('./cloudinary.js');
 
 const NICHES = [
@@ -38,6 +39,85 @@ function send(res, status, body) {
 
 function log(step, message) {
   console.log(`[auto-post][${step}] ${message}`);
+}
+
+// ---------- Supabase client ----------
+function sb() {
+  return createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY, { auth: { persistSession: false } });
+}
+
+async function postedTodayInSupabase(client) {
+  const today = new Date().toISOString().slice(0, 10);
+  const { data } = await client
+    .from('blog_posts')
+    .select('id')
+    .gte('created_at', today + 'T00:00:00.000Z')
+    .lt('created_at', today + 'T23:59:59.999Z')
+    .limit(1);
+  return data && data.length > 0;
+}
+
+async function titleExistsInSupabase(client, title) {
+  const { data } = await client
+    .from('blog_posts')
+    .select('id')
+    .eq('title', title)
+    .limit(1);
+  return data && data.length > 0;
+}
+
+async function insertPostRecord(client, post) {
+  await client.from('blog_posts').insert({
+    title: post.title,
+    slug: post.slug || '',
+    keyword: post.focus_keyword || '',
+    status: post.status,
+    url: post.url || '',
+    post_id: post.post_id || '',
+    category: post.category || '',
+    tags: Array.isArray(post.tags) ? post.tags.join(', ') : (post.tags || ''),
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  });
+}
+
+// ---------- Validation-only mode ----------
+async function runValidation() {
+  const checks = [];
+  const envVars = ['GROQ_API_KEY', 'PIXABAY_API_KEY', 'SERPAPI_KEY', 'CLOUDINARY_URL', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'GOOGLE_REFRESH_TOKEN', 'BLOGGER_BLOG_ID', 'SUPABASE_URL', 'SUPABASE_SERVICE_KEY', 'CRON_SECRET'];
+  for (const v of envVars) {
+    checks.push({ name: v, ok: !!process.env[v] });
+  }
+
+  // Test Blogger OAuth
+  try {
+    if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET && process.env.GOOGLE_REFRESH_TOKEN) {
+      const auth = new google.auth.OAuth2(process.env.GOOGLE_CLIENT_ID, process.env.GOOGLE_CLIENT_SECRET, 'urn:ietf:wg:oauth:2.0:oob');
+      auth.setCredentials({ refresh_token: process.env.GOOGLE_REFRESH_TOKEN });
+      await auth.getAccessToken();
+      checks.push({ name: 'BLOGGER', ok: true });
+    } else {
+      checks.push({ name: 'BLOGGER', ok: false });
+    }
+  } catch (e) {
+    checks.push({ name: 'BLOGGER', ok: false });
+  }
+
+  // Test Supabase
+  try {
+    if (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY) {
+      const client = sb();
+      const { data, error } = await client.from('blog_posts').select('id').limit(1);
+      checks.push({ name: 'SUPABASE', ok: !error });
+    } else {
+      checks.push({ name: 'SUPABASE', ok: false });
+    }
+  } catch (e) {
+    checks.push({ name: 'SUPABASE', ok: false });
+  }
+
+  const allOk = checks.every(c => c.ok);
+  return { ok: allOk, checks };
 }
 
 // ---------- Security ----------
@@ -203,6 +283,25 @@ async function publishToBlogger(article, imageUrl, publishMode) {
   const blogId = process.env.BLOGGER_BLOG_ID;
   if (!blogId) throw new Error('BLOGGER_BLOG_ID not configured');
 
+  // Safety: check if post with same title already exists on Blogger (draft or live)
+  try {
+    const existing = await listLivePosts(100);
+    const alreadyExists = (existing || []).some(p => titlesAreSimilar(article.title, p.title || ''));
+    if (alreadyExists) {
+      log('publish', `Skipped - post already exists on Blogger: ${article.title}`);
+      return { status: 'exists', postId: '', url: '', title: article.title };
+    }
+    // Also check drafts
+    const drafts = await listDrafts(50);
+    const draftExists = (drafts || []).some(p => titlesAreSimilar(article.title, p.title || ''));
+    if (draftExists) {
+      log('publish', `Skipped - draft already exists on Blogger: ${article.title}`);
+      return { status: 'exists', postId: '', url: '', title: article.title };
+    }
+  } catch (e) {
+    log('publish', `Pre-check failed: ${e.message}`);
+  }
+
   const body = {
     title: article.title,
     content:
@@ -240,16 +339,23 @@ module.exports = async function handler(req, res) {
 
   const publishMode = process.env.PUBLISH_MODE || 'live';
 
-  // Ek din me ek se zyada post na jaye
+  // Validation-only mode: read-only checks, no publishing, no Supabase writes
+  if (req.query.action === 'validate' || (req.body && req.body.action === 'validate')) {
+    const result = await runValidation();
+    return send(res, result.ok ? 200 : 500, { ok: result.ok, checks: result.checks, message: result.ok ? 'All checks passed' : 'Some checks failed' });
+  }
+
+  // Ek din me ek se zyada post na jaye - check both Supabase and Blogger
   try {
-    const alreadyPosted = await postedToday();
+    const client = sb();
+    const alreadyPosted = await postedTodayInSupabase(client);
     if (alreadyPosted) {
-      log('cron', 'Skipped - post already published today');
+      log('cron', 'Skipped - post already published today (Supabase)');
       return send(res, 200, { skipped: 'already_posted_today', message: 'Ek din me sirf ek post publish hoti hai.' });
     }
   } catch (e) {
-    log('cron', `Today-check failed: ${e.message}`);
-    return send(res, 500, { error: `Today-check failed: ${e.message}`, step: 'today_check' });
+    log('cron', `Supabase today-check failed: ${e.message}`);
+    return send(res, 500, { error: `Supabase today-check failed: ${e.message}`, step: 'today_check' });
   }
 
   try {
@@ -295,6 +401,19 @@ module.exports = async function handler(req, res) {
     } catch (e) {
       log('article', `Title uniqueness check failed: ${e.message}`);
       return send(res, 500, { error: `Title uniqueness check failed: ${e.message}`, step: 'title_check', topic, article });
+    }
+
+    // Check title uniqueness in Supabase too
+    try {
+      const client = sb();
+      const titleExists = await titleExistsInSupabase(client, article.title);
+      if (titleExists) {
+        log('article', `Skipped - duplicate title in Supabase: ${article.title}`);
+        return send(res, 200, { skipped: 'duplicate_title_supabase', title: article.title, topic });
+      }
+    } catch (e) {
+      log('article', `Supabase title check failed: ${e.message}`);
+      return send(res, 500, { error: `Supabase title check failed: ${e.message}`, step: 'title_check_supabase', topic, article });
     }
 
     // ---- Quality Check: 500 words min, title present, image URL, labels 3-5 ----
@@ -356,7 +475,46 @@ module.exports = async function handler(req, res) {
       log('publish', `Result: ${publishResult.status} - ${publishResult.url}`);
     } catch (e) {
       log('publish', `FAILED: ${e.message}`);
+      // Safety: re-check if post already exists on Blogger before returning error
+      try {
+        const client = sb();
+        const titleExists = await titleExistsInSupabase(client, article.title);
+        if (titleExists) {
+          log('publish', `Skipped retry - post already exists in Supabase: ${article.title}`);
+          return send(res, 200, { skipped: 'already_exists', title: article.title, topic });
+        }
+      } catch (se) {
+        log('publish', `Supabase re-check failed: ${se.message}`);
+      }
+      try {
+        const existing = await listLivePosts(100);
+        const alreadyExists = (existing || []).some(p => titlesAreSimilar(article.title, p.title || ''));
+        if (alreadyExists) {
+          log('publish', `Skipped retry - post already exists on Blogger: ${article.title}`);
+          return send(res, 200, { skipped: 'already_exists_blogger', title: article.title, topic });
+        }
+      } catch (be) {
+        log('publish', `Blogger re-check failed: ${be.message}`);
+      }
       return send(res, 500, { error: `Publish step failed: ${e.message}`, step: 'publish', topic, article, imageUrl });
+    }
+
+    // Record post in Supabase
+    try {
+      const client = sb();
+      await insertPostRecord(client, {
+        title: article.title,
+        slug: publishResult.slug || '',
+        focus_keyword: article.title,
+        status: publishResult.status,
+        url: publishResult.url,
+        post_id: publishResult.postId,
+        category: '',
+        tags: article.labels || [],
+      });
+      log('publish', `Post record saved to Supabase: ${publishResult.postId}`);
+    } catch (se) {
+      log('publish', `Supabase record failed: ${se.message}`);
     }
 
     return send(res, 200, {

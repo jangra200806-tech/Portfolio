@@ -203,6 +203,8 @@ const page = (title, body, extraHead) => `<!doctype html><html lang="en"><head><
 
 const errorPage = () => page('Temporarily unavailable', '<div style="text-align:center;padding:80px 0"><h1 style="margin-bottom:12px">Page temporarily unavailable</h1><p class="lead" style="margin:0 auto 20px">Please try again in a minute.</p><a class="fl" href="/">← Back to Home</a></div>', '<meta name="robots" content="noindex">');
 
+const notFound = () => page('Post not found', '<div class="notfound"><h1>Post not found</h1><p>This post may have been moved or is not published yet.</p><a class="backlink" href="/blog">← Back to Blog</a></div>', '<meta name="robots" content="noindex">');
+
 async function rest(query) {
   const { url, key } = getSb(false);
   const r = await fetch(`${url}/rest/v1/blog_posts?${query}`, { headers: { apikey: key, Authorization: 'Bearer ' + key } });
@@ -211,7 +213,71 @@ async function rest(query) {
   return data;
 }
 
+async function restPost(query) {
+  const { url, key } = getSb(false);
+  const r = await fetch(`${url}/rest/v1/blog_posts?${query}`, { headers: { apikey: key, Authorization: 'Bearer ' + key } });
+  const data = await r.json();
+  if (!r.ok) throw new Error('Supabase ' + r.status + ': ' + (data.message || JSON.stringify(data)));
+  return data;
+}
+
+function postPage(p) {
+  const title = p.title || 'Untitled';
+  const baseMeta = (p.meta_title && String(p.meta_title).trim()) ? String(p.meta_title).trim() : (title + ' | Naina Jangra');
+  const metaTitle = baseMeta.length > 60 ? baseMeta.slice(0, 57).trimEnd() + '...' : baseMeta;
+  const metaDesc = p.meta_description || p.excerpt || title;
+  const cover = coverFor(p);
+  const coverAlt = p.cover_image_alt || p.cover_alt || title;
+  const canonical = p.canonical_url || `${BASE_URL}/blog/${p.slug}`;
+  const datePublished = p.published_at || p.created_at || new Date().toISOString();
+  const dateModified = p.updated_at || p.created_at || datePublished;
+  const author = p.author_name || p.author || 'Naina Jangra';
+  const raw0 = p.content || '';
+  const raw = raw0.replace(/<h1[^>]*>[\s\S]*?<\/h1>/gi, '').replace(/<h[4-6][^>]*>[\s\S]*?<\/h[4-6]>/gi, '');
+  const isAboutNaina = /about-naina|naina-jangra|about-me/i.test(p.slug);
+  const contentHtml = (isAboutNaina ? `<div class="about-naina" style="margin:28px 0;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--card)"><img src="/assets/images/blog/naina-portrait.webp" alt="Naina Jangra, web developer from Kaithal" loading="lazy" width="440" height="550" style="width:100%;max-width:440px;height:auto;border-radius:16px;display:block;margin:0 auto 20px"><h2>About Naina Jangra</h2><p>I'm <strong>Naina Jangra</strong>, a BCA student at MDU University and a web developer from Kaithal, Haryana. I build responsive websites, AI chatbots and games for local shops, salons and schools.</p><p>I'm also trained in AI-powered digital marketing and love turning ideas into real products that people can actually use.</p></div>` : '') + (/<(p|h2|h3|ul|ol|div|figure)[\s>]/i.test(raw) ? raw : raw.split(/\n{2,}/).map(t => '<p>' + esc(t) + '</p>').join(''));
+
+  const tagsHtml = [];
+  if (p.tags) {
+    let tags = [];
+    if (Array.isArray(p.tags)) tags = p.tags.map(t => String(t).trim()).filter(Boolean);
+    else if (typeof p.tags === 'string') {
+      const r0 = p.tags.trim();
+      if (r0.charAt(0) === '[') { try { const a = JSON.parse(r0); tags = Array.isArray(a) ? a.map(t => String(t).trim()).filter(Boolean) : []; } catch (e) {} }
+      if (!tags.length) tags = r0.split(',').map(t => t.trim()).filter(Boolean);
+    }
+    tagsHtml.push(`<div class="post-tags">${tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>`);
+  }
+
+  const head = `<meta name="description" content="${attr(metaDesc)}"><meta name="author" content="${attr(author)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="${attr(canonical)}"><meta property="og:type" content="article"><meta property="og:title" content="${attr(p.og_title || title)}"><meta property="og:description" content="${attr(p.og_description || metaDesc)}"><meta property="og:url" content="${attr(canonical)}"><meta property="og:site_name" content="Naina Jangra Portfolio">${(p.og_image || cover) ? `<meta property="og:image" content="${attr(p.og_image || cover)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">` : ''}`;
+
+  const body = `<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span><span>${esc(title)}</span></nav><article class="post-header">${p.category ? `<span class="cat">${esc(p.category)}</span>` : ''}<h1>${esc(title)}</h1><div class="post-meta"><span>📅 ${esc(fmtDate(datePublished))}</span><span>✍️ ${esc(author)}</span></div></article>${cover ? `<img class="post-cover" src="${attr(cover)}" alt="${attr(coverAlt)}" loading="eager" fetchpriority="high" width="1200" height="630">` : `<div class="post-cover" style="display:grid;place-items:center;background:linear-gradient(135deg,#ff5a2a,#ffb347);color:#fff;font-size:2rem;font-weight:800">N</div>`}<div class="post-content" id="postContent">${contentHtml}</div>${tagsHtml.join('')}<div class="share-box"><span class="share-label">Share:</span><a class="share-btn" href="https://wa.me/?text=${encodeURIComponent(title + ' ' + canonical)}" target="_blank" rel="noopener" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.454.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.472.099-.174.05-.371-.025-.52-.075-.149-.669-1.611-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.465 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg></a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonical)}" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a class="share-btn" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&amp;url=${encodeURIComponent(canonical)}" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 9.724h-3.308l-7.227-8.26-8.502 9.724h-3.308l7.227-8.26L.827 12.25h3.308l7.227 8.26L15.25 2.25h-3.308l-7.227 8.26L3.58 2.25h3.308Z"/></svg></a><a class="share-btn" id="shareCopy" href="#" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></a></div><div class="author-box"><img class="author-avatar" src="/assets/images/blog/naina-portrait.webp" alt="Naina Jangra" loading="lazy"><div class="author-info"><h4>${esc(author)}</h4><p>BCA student at MDU University &amp; web developer from Kaithal, Haryana. I build responsive websites, AI chatbots &amp; games for local shops, salons and schools.</p><div class="author-links"><a href="/">Portfolio</a><a href="/#projects">Projects</a><a href="https://www.linkedin.com/in/nainajangra/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/jangra200806-tech" target="_blank" rel="noopener">GitHub</a></div></div></div>`;
+
+  return `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>${head}<meta name="theme-color" content="#0c0c0c"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5a2a'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EN%3C/text%3E%3C/svg%3E"><script>try{var t=localStorage.theme||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Archivo+Black&family=Oswald:wght@600;700&display=swap" rel="stylesheet"><style>${STYLE}</style></head><body><main id="main"><section class="sec" style="padding-top:40px"><div class="wrap">${body}</div></section></main><footer><div class="fl2"><a href="/#about">About</a><a href="/#projects">Projects</a><a href="/#blog">Blog</a><a href="/#contact">Contact</a></div>© 2026 Naina Jangra. Made in Kaithal, Haryana.</footer><script>(function(){var mb=document.getElementById('mb'),lk=document.getElementById('lk');if(mb&&lk){mb.onclick=function(){lk.classList.toggle('open')};lk.querySelectorAll('a').forEach(function(a){a.onclick=function(){lk.classList.remove('open')}})}})();</script></body></html>`;
+}
+
 module.exports = async function handler(req, res) {
+  // Single post serving: if slug query param present, serve individual post
+  if (req.query && req.query.slug) {
+    try {
+      const slug = String(req.query.slug || '').toLowerCase().replace(/\.html$/, '').replace(/\/+$/, '').trim();
+      if (!slug) {
+        return res.status(400).setHeader('Content-Type', 'text/html; charset=utf-8').send(errorPage());
+      }
+      const rows = await restPost(`select=*&slug=eq.${encodeURIComponent(slug)}&limit=1`);
+      if (!Array.isArray(rows) || rows.length === 0 || !rows[0] || rows[0].published === false || (rows[0].status && rows[0].status !== 'published')) {
+        return res.status(404).setHeader('Content-Type', 'text/html; charset=utf-8').send(notFound());
+      }
+      const p = rows[0];
+      res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate=300');
+      return res.send(postPage(p));
+    } catch (e) {
+      console.error('blog single post error:', e && e.message);
+      return res.status(500).setHeader('Content-Type', 'text/html; charset=utf-8').send(errorPage());
+    }
+  }
+
   try {
     let rows = [];
     try { rows = await rest(`select=id,title,slug,excerpt,category,cover_url,cover_alt,read_time,cover_image_url,cover_image_alt,reading_time,created_at,updated_at,sort&published=eq.true&status=eq.published&order=created_at.desc`); }
