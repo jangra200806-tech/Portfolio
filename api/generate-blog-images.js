@@ -12,7 +12,7 @@ const {
   publishPost,
   listDrafts,
   blogId,
-} = require('./blogger.js');
+} = require('./_lib/blogger.js');
 
 function send(res, status, body) {
   res.setHeader('Access-Control-Allow-Origin', '*');

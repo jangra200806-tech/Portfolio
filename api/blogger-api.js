@@ -12,7 +12,7 @@ const {
   publishPost,
   listDrafts,
   verifyLink,
-} = require('./blogger.js');
+} = require('./_lib/blogger.js');
 
 function verifyAdmin(req) {
   const header = String(req.headers.authorization || '');

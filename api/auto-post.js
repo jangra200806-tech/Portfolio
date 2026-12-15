@@ -19,8 +19,8 @@
 
 const { google } = require('googleapis');
 const { createClient } = require('@supabase/supabase-js');
-const { createDraft, publishPost, listLivePosts, listDrafts } = require('./blogger.js');
-const { uploadFromUrl } = require('./cloudinary.js');
+const { createDraft, publishPost, listLivePosts, listDrafts } = require('./_lib/blogger.js');
+const { uploadFromUrl } = require('./_lib/cloudinary.js');
 
 const NICHES = [
   "digital marketing tips",

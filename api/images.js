@@ -9,7 +9,7 @@
  *   POST /api/images/upload       -> Upload image to Cloudinary (body: { image_url })
  */
 
-const { uploadFromUrl } = require('./cloudinary.js');
+const { uploadFromUrl } = require('./_lib/cloudinary.js');
 
 function send(res, status, body) {
   res.setHeader('Access-Control-Allow-Origin', '*');
