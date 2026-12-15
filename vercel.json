@@ -9,29 +9,13 @@
     { "source": "/admin/", "destination": "/admin/index.html" },
     { "source": "/blog", "destination": "/api/blog" },
     { "source": "/blog/", "destination": "/api/blog" },
-    { "source": "/blog/:slug", "destination": "/api/blog?slug=:slug" },
-    { "source": "/blog/:slug/", "destination": "/api/blog?slug=:slug" },
+    { "source": "/blog/:slug", "destination": "/api/blog-post?slug=:slug" },
+    { "source": "/blog/:slug/", "destination": "/api/blog-post?slug=:slug" },
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },
-    { "source": "/robots.txt", "destination": "/api/sitemap" },
-    { "source": "/404", "destination": "/404.html" },
-    { "source": "/api/blog-post", "destination": "/api/blog" },
-    { "source": "/api/scheduler", "destination": "/api/cron" },
-    { "source": "/api/cron-agent", "destination": "/api/cron" },
-    { "source": "/api/cron-publish", "destination": "/api/cron" },
-    { "source": "/api/agent-run", "destination": "/api/cron" },
-    { "source": "/api/openverse", "destination": "/api/images" },
-    { "source": "/api/cloudinary-upload", "destination": "/api/images" }
+    { "source": "/robots.txt", "destination": "/api/robots" },
+    { "source": "/404", "destination": "/404.html" }
   ],
   "functions": {
-    "api/auto-post.js": {
-      "maxDuration": 60
-    },
-    "api/cron.js": {
-      "maxDuration": 55
-    },
-    "api/images.js": {
-      "maxDuration": 55
-    },
     "api/**/*.js": {
       "maxDuration": 55
     }
@@ -80,8 +64,8 @@
   ],
   "crons": [
     {
-      "path": "/api/auto-post",
-      "schedule": "0 5 * * *"
+      "path": "/api/cron-publish",
+      "schedule": "0 0 * * *"
     }
   ]
 }

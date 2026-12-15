@@ -24,27 +24,6 @@ const staticPages = [
 ];
 
 export default async function handler(req, res) {
-  const originalUrl = req.headers['x-vercel-original-url'] || req.url || '';
-  const isRobots = originalUrl.includes('robots.txt');
-
-  if (isRobots) {
-    const robots = `User-agent: *
-Allow: /
-
-# Disallow admin and API routes
-Disallow: /admin/
-Disallow: /api/
-
-# Sitemap
-Sitemap: ${BASE_URL}/sitemap.xml
-
-# Host
-Host: ${BASE_URL.replace('https://', '')}`;
-    res.setHeader('Content-Type', 'text/plain');
-    res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800');
-    return res.status(200).send(robots);
-  }
-
   res.setHeader('Content-Type', 'application/xml');
   res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
 

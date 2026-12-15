@@ -121,10 +121,8 @@ textarea{min-height:90px;resize:vertical}
             <input type="url" id="cover_url" placeholder="https://..."></label>
           <div style="display:flex;gap:8px;margin-top:8px">
             <button class="btn" type="button" id="checkUrl">Check link</button>
-            <button class="btn" type="button" id="clearCover">Remove Image</button>
-            <button class="btn" type="button" id="fetchOpenverse">🖼 Fetch from Openverse</button>
+            <button class="btn" type="button" id="clearCover">Clear</button>
           </div>
-          <div id="openverseStatus" style="margin-top:6px;font-size:.78rem;color:var(--mut)"></div>
           <div class="cover-preview" id="coverPreview"><img id="coverImg" alt="cover preview"></div>
           <label>Cover Alt Text <span class="req">*</span><span class="hint">5–15 words, describe image</span>
             <input type="text" id="cover_alt" placeholder="Laptop showing dark-theme portfolio homepage"></label>
@@ -356,34 +354,6 @@ $('checkUrl').onclick=async()=>{
   catch(e){toast(e.message)}
 };
 $('clearCover').onclick=()=>{$('cover_url').value='';$('coverPreview').style.display='none';updateAuto()};
-$('fetchOpenverse').onclick=async()=>{
-  const title=$('title').value.trim()||$('focus_keyword').value.trim();
-  const keyword=$('focus_keyword').value.trim();
-  if(!title){toast("Pehle title ya focus keyword likho");return}
-  const btn=$('fetchOpenverse');const status=$('openverseStatus');
-  btn.disabled=true;btn.textContent="Fetching…";
-  try{
-    const query=encodeURIComponent(title+" "+keyword);
-    const res=await fetch(`/api/openverse?q=${query}&page_size=10&license_type=all`,{headers:{"Accept":"application/json"},signal:AbortSignal.timeout(15000)});
-    if(!res.ok)throw new Error("Openverse API error ("+res.status+")");
-    const data=await res.json();
-    const results=data.results||[];
-    if(!results.length){toast("Koi suitable image nahi mili");status.textContent="No image found";return}
-    let chosen=null;
-    for(const img of results){if(img.width>=1000&&img.height>=600){chosen=img;break}}
-    if(!chosen)chosen=results[0];
-    const imageUrl=chosen.url||chosen.thumbnail;
-    const creator=chosen.creator||"Unknown";
-    const license=chosen.license||"CC";
-    $('cover_url').value=imageUrl;
-    $('cover_alt').value=(creator+" "+title+" "+license+" image").slice(0,80);
-    showCover(imageUrl);
-    updateAuto();
-    toast("Openverse image set ("+license+")");
-    status.textContent="✅ Image from Openverse";
-  }catch(e){toast("Fetch failed: "+(e&&e.message?e.message:String(e)));status.textContent="❌ Failed";}
-  finally{btn.disabled=false;btn.textContent="🖼 Fetch from Openverse";}
-};
 $('saveDraft').onclick=()=>save('draft');
 $('publishBtn').onclick=()=>{if(!$('facts_checked').checked){toast('Pehle Facts Checked tick karo');return}save('published')};
 $('scheduleBtn').onclick=()=>{if(!$('facts_checked').checked){toast('Pehle Facts Checked tick karo');return}save('scheduled')};
@@ -398,13 +368,6 @@ $('internal_links').onchange=function(){
 // theme
 const th=$('themeBtn');const setT=x=>{document.documentElement.dataset.theme=x;th.textContent=x==='light'?'☀':'☾';try{localStorage.theme=x}catch(e){}};
 th.textContent=document.documentElement.dataset.theme==='light'?'☀':'☾';th.onclick=()=>setT(document.documentElement.dataset.theme==='light'?'dark':'light');
-
-// Auto-load post when opened with ?id= parameter (from blog list edit)
-(function(){
-  const params=new URLSearchParams(window.location.search);
-  const id=params.get('id');
-  if(id){editPost(id);}
-})();
 
 loadPosts();updateAuto();
 </script>
