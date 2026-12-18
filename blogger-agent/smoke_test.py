@@ -69,6 +69,8 @@ def good_content() -> str:
                  "this starter post</a> explains the first step.</p>")
     parts.append("<p>Another useful read is <a href=\"https://example.blogspot.com/p/more\">"
                  "this follow-up</a> with practical examples.</p>")
+    parts.append("<p>For official steps, see <a href=\"https://support.google.com/blogger/\">"
+                 "Blogger Help</a> before changing settings.</p>")
     parts.append("<h2>Check on mobile</h2>")
     parts.append("<p>" + FILLER * 6 + "</p>")
     parts.append("<h2>Publish and review</h2>")
@@ -170,7 +172,8 @@ def test_seo_checks() -> None:
     tmp = tempfile.mkdtemp()
     store.DATA_FILE = Path(tmp) / "blogs.json"
     blog = good_blog()
-    status = {url: 200 for url in blog["internal_links"]}
+    external = seo_checks.external_links(blog["content_html"])
+    status = {url: 200 for url in list(blog["internal_links"]) + external}
     checks = seo_checks.run_checks(blog, good_flags(), status)
     failed = seo_checks.failures(checks)
     for item in failed:
@@ -181,7 +184,7 @@ def test_seo_checks() -> None:
     broken["meta_description"] = "too short"
     broken["slug"] = "a-of-the"
     broken["title"] = "Short"
-    bad_checks = seo_checks.run_checks(broken, good_flags(), {url: 200 for url in blog["internal_links"]})
+    bad_checks = seo_checks.run_checks(broken, good_flags(), status)
     ok(not seo_checks.all_ok(bad_checks), "a broken blog fails the checklist")
 
     labels = {f"{c['group']}|{c['label']}" for c in seo_checks.failures(bad_checks)}

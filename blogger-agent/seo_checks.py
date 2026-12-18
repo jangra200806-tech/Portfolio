@@ -9,12 +9,16 @@ from __future__ import annotations
 
 import re
 from typing import Any
+from urllib.parse import urlparse
 
 import content_html as ch
 import store
 from config import (
     CONTENT_MIN_WORDS,
     EXCERPT_MAX,
+    EXTERNAL_LINK_MAX,
+    EXTERNAL_LINK_MIN,
+    EXTERNAL_REFERENCE_DOMAINS,
     FAQ_MAX,
     FAQ_MIN,
     H2_MAX,
@@ -24,6 +28,7 @@ from config import (
     META_DESC_MAX,
     META_DESC_MIN,
     META_TITLE_MAX,
+    SITE_URL,
     SLUG_MAX_WORDS,
     SLUG_MIN_WORDS,
     STOP_WORDS,
@@ -179,6 +184,37 @@ def _image_checks(blog: dict) -> list[dict]:
     ]
 
 
+def _is_owned_link(url: str) -> bool:
+    """Blogger post or portfolio URL (counts as an internal link)."""
+    if not url:
+        return False
+    host = urlparse(url).netloc.lower()
+    if host == urlparse(SITE_URL).netloc.lower():
+        return True
+    return (
+        host == "blogspot.com"
+        or host.endswith(".blogspot.com")
+        or host in {"blogger.com", "www.blogger.com"}
+    )
+
+
+def _is_allowed_external(url: str) -> bool:
+    host = urlparse(url).netloc.lower()
+    for domain in EXTERNAL_REFERENCE_DOMAINS:
+        if host == domain or host.endswith("." + domain):
+            return True
+    return False
+
+
+def external_links(html_value: str) -> list[str]:
+    """Outbound reference links in the body that are not blog/portfolio links."""
+    found: list[str] = []
+    for url in ch.extract_links(html_value or ""):
+        if url.startswith(("http://", "https://")) and not _is_owned_link(url) and url not in found:
+            found.append(url)
+    return found
+
+
 def _link_checks(blog: dict, link_status: dict[str, int]) -> list[dict]:
     links = [url for url in (blog.get("internal_links") or []) if url]
     count_ok = INTERNAL_LINK_MIN <= len(links) <= INTERNAL_LINK_MAX
@@ -188,7 +224,7 @@ def _link_checks(blog: dict, link_status: dict[str, int]) -> list[dict]:
     broken = {url: code for url, code in statuses.items() if code is not None and code != 200}
 
     if not links:
-        detail = "Add 2-3 links from your published posts."
+        detail = "Add 2-3 links: portfolio pages or your published posts."
     elif unchecked:
         detail = f"{len(unchecked)} link(s) not checked yet - click 'Check links'."
     elif broken:
@@ -201,10 +237,42 @@ def _link_checks(blog: dict, link_status: dict[str, int]) -> list[dict]:
               count_ok, f"Now {len(links)} links."),
         check("Links", "All internal links return HTTP 200",
               bool(links) and not unchecked and not broken, detail),
-        check("Links", "Links come from your published blogs",
-              all(("blogspot." in url or "blogger." in url or url.startswith("https://"))
-                  for url in links) if links else False,
-              "Only use URLs from the fetched published list."),
+        check("Links", "Links come from your blog or portfolio",
+              all(_is_owned_link(url) for url in links) if links else False,
+              "Only use URLs from the provided list (published posts + portfolio)."),
+    ]
+
+
+def _external_link_checks(blog: dict, link_status: dict[str, int]) -> list[dict]:
+    links = external_links(blog.get("content_html") or "")
+    count_ok = EXTERNAL_LINK_MIN <= len(links) <= EXTERNAL_LINK_MAX
+    allowed_ok = all(_is_allowed_external(url) for url in links)
+
+    statuses = {url: link_status.get(url) for url in links}
+    unchecked = [url for url, code in statuses.items() if code is None]
+    broken = {url: code for url, code in statuses.items() if code is not None and code != 200}
+
+    if len(links) < EXTERNAL_LINK_MIN:
+        detail = "Add 1-2 official reference links (docs/help pages)."
+    elif not allowed_ok:
+        detail = "Use only: " + ", ".join(EXTERNAL_REFERENCE_DOMAINS)
+    elif unchecked:
+        detail = f"{len(unchecked)} reference link(s) not checked yet - click 'Check links'."
+    elif broken:
+        detail = "; ".join(f"{url} -> {code}" for url, code in broken.items())
+    else:
+        detail = ""
+
+    return [
+        check("References", f"{EXTERNAL_LINK_MIN}-{EXTERNAL_LINK_MAX} external reference links",
+              count_ok, f"Now {len(links)} links."),
+        check("References", "References use official sources",
+              bool(links) and allowed_ok,
+              "" if allowed_ok else detail),
+        check("References", "All reference links return HTTP 200",
+              bool(links) and not unchecked and not broken,
+              "" if (links and not unchecked and not broken) else
+              (detail or "Add reference links first.")),
     ]
 
 
@@ -280,6 +348,7 @@ def run_checks(blog: dict, flags: dict | None = None,
     checks += _heading_checks(blog)
     checks += _image_checks(blog)
     checks += _link_checks(blog, link_status)
+    checks += _external_link_checks(blog, link_status)
     checks += _faq_checks(blog)
     checks += _fact_checks(blog, flags)
     return checks

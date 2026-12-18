@@ -28,18 +28,19 @@ async function generateSitemap() {
   
   const staticPages = [
     { url: '/', changefreq: 'weekly', priority: 1.0 },
-    { url: '/about/', changefreq: 'monthly', priority: 0.8 },
-    { url: '/services/', changefreq: 'monthly', priority: 0.8 },
-    { url: '/skills/', changefreq: 'monthly', priority: 0.8 },
-    { url: '/journey/', changefreq: 'monthly', priority: 0.8 },
-    { url: '/projects/', changefreq: 'weekly', priority: 0.9 },
-    { url: '/blog/', changefreq: 'daily', priority: 0.9 },
-    { url: '/contact/', changefreq: 'monthly', priority: 0.8 },
+    { url: '/about', changefreq: 'monthly', priority: 0.8 },
+    { url: '/services', changefreq: 'monthly', priority: 0.8 },
+    { url: '/skills', changefreq: 'monthly', priority: 0.8 },
+    { url: '/journey', changefreq: 'monthly', priority: 0.8 },
+    { url: '/projects', changefreq: 'weekly', priority: 0.9 },
+    { url: '/blog', changefreq: 'daily', priority: 0.9 },
+    { url: '/contact', changefreq: 'monthly', priority: 0.8 },
+    { url: '/privacy', changefreq: 'yearly', priority: 0.3 },
   ];
   
   const blogUrls = (posts || []).map(post => ({
     url: `/blog/${post.slug}`,
-    lastmod: post.updated_at || post.created_at,
+    lastmod: String(post.updated_at || post.published_at || post.created_at || '').split('T')[0] || undefined,
     changefreq: 'weekly',
     priority: 0.7
   }));
@@ -65,13 +66,38 @@ ${allUrls.map(page => `  <url>
   console.log(`Total URLs: ${allUrls.length}`);
   
   // Also generate robots.txt
-  const robots = `User-agent: *
+  const robots = `# Public portfolio and blog crawling
+User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
 
 Sitemap: ${BASE_URL}/sitemap.xml
-
-# Disallow admin
-Disallow: /admin/
 `;
   
   fs.writeFileSync(path.join(__dirname, '..', 'robots.txt'), robots);

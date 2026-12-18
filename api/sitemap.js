@@ -13,17 +13,67 @@ const RAW_BASE_URL = String(process.env.BASE_URL || '').trim().replace(/\/+$/, '
 const BASE_URL = /^https?:\/\/[^/\s]+/i.test(RAW_BASE_URL) ? RAW_BASE_URL : 'https://naina-jangra.vercel.app';
 
 const staticPages = [
-  { url: '/', lastmod: new Date().toISOString().split('T')[0], changefreq: 'weekly', priority: '1.0' },
-  { url: '/about', lastmod: new Date().toISOString().split('T')[0], changefreq: 'monthly', priority: '0.8' },
-  { url: '/services', lastmod: new Date().toISOString().split('T')[0], changefreq: 'monthly', priority: '0.8' },
-  { url: '/skills', lastmod: new Date().toISOString().split('T')[0], changefreq: 'monthly', priority: '0.8' },
-  { url: '/journey', lastmod: new Date().toISOString().split('T')[0], changefreq: 'monthly', priority: '0.8' },
-  { url: '/projects', lastmod: new Date().toISOString().split('T')[0], changefreq: 'weekly', priority: '0.9' },
-  { url: '/blog', lastmod: new Date().toISOString().split('T')[0], changefreq: 'daily', priority: '0.9' },
-  { url: '/contact', lastmod: new Date().toISOString().split('T')[0], changefreq: 'monthly', priority: '0.8' },
+  { url: '/', changefreq: 'weekly', priority: '1.0' },
+  { url: '/about', changefreq: 'monthly', priority: '0.8' },
+  { url: '/services', changefreq: 'monthly', priority: '0.8' },
+  { url: '/skills', changefreq: 'monthly', priority: '0.8' },
+  { url: '/journey', changefreq: 'monthly', priority: '0.8' },
+  { url: '/projects', changefreq: 'weekly', priority: '0.9' },
+  { url: '/blog', changefreq: 'daily', priority: '0.9' },
+  { url: '/contact', changefreq: 'monthly', priority: '0.8' },
+  { url: '/privacy', changefreq: 'yearly', priority: '0.3' },
 ];
 
+// Static pages carry no reliable per-file modification date, so omit lastmod
+// instead of claiming every page changed today.
+const renderUrl = page => `  <url>
+    <loc>${BASE_URL}${page.url}</loc>${page.lastmod ? `\n    <lastmod>${page.lastmod}</lastmod>` : ''}
+    <changefreq>${page.changefreq}</changefreq>
+    <priority>${page.priority}</priority>
+  </url>`;
+
 export default async function handler(req, res) {
+  const originalUrl = req.headers['x-vercel-original-url'] || req.url || '';
+  const isRobots = originalUrl.includes('robots.txt');
+
+  if (isRobots) {
+    const robots = `# Public portfolio and blog crawling
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: ${BASE_URL}/sitemap.xml`;
+    res.setHeader('Content-Type', 'text/plain');
+    res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800');
+    return res.status(200).send(robots);
+  }
+
   res.setHeader('Content-Type', 'application/xml');
   res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
 
@@ -31,7 +81,7 @@ export default async function handler(req, res) {
     if (!sb) throw new Error('SUPABASE_URL ya Supabase key missing hai');
     const { data: posts, error } = await sb
       .from('blog_posts')
-      .select('slug, updated_at, created_at, published_at, hide_from_google')
+      .select('slug, updated_at, created_at, published_at, hide_from_google, noindex')
       .eq('published', true)
       .eq('status', 'published')
       .order('created_at', { ascending: false });
@@ -39,10 +89,10 @@ export default async function handler(req, res) {
     if (error) throw error;
 
     const blogUrls = (posts || [])
-      .filter(post => !post.hide_from_google)
+      .filter(post => post.slug && !post.hide_from_google && !post.noindex)
       .map(post => ({
         url: `/blog/${post.slug}`,
-        lastmod: (post.published_at || post.updated_at || post.created_at).split('T')[0],
+        lastmod: String(post.updated_at || post.published_at || post.created_at || '').split('T')[0] || undefined,
         changefreq: 'weekly',
         priority: '0.7'
       }));
@@ -52,12 +102,7 @@ export default async function handler(req, res) {
     const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${allUrls.map(page => `  <url>
-    <loc>${BASE_URL}${page.url}</loc>
-    <lastmod>${page.lastmod}</lastmod>
-    <changefreq>${page.changefreq}</changefreq>
-    <priority>${page.priority}</priority>
-  </url>`).join('\n')}
+${allUrls.map(renderUrl).join('\n')}
 </urlset>`;
 
     return res.status(200).send(sitemap);
@@ -66,12 +111,7 @@ ${allUrls.map(page => `  <url>
     // Return minimal sitemap on error
     const minimal = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${staticPages.map(page => `  <url>
-    <loc>${BASE_URL}${page.url}</loc>
-    <lastmod>${page.lastmod}</lastmod>
-    <changefreq>${page.changefreq}</changefreq>
-    <priority>${page.priority}</priority>
-  </url>`).join('\n')}
+${staticPages.map(renderUrl).join('\n')}
 </urlset>`;
     return res.status(200).send(minimal);
   }

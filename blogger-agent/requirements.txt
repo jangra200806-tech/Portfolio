@@ -9,3 +9,4 @@ bleach>=6.1
 Pillow>=10.3
 cloudinary>=1.40
 pandas>=2.0
+tzdata>=2024.1

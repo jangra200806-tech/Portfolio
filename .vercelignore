@@ -11,3 +11,22 @@ client_secret.json
 
 # Local-only history / notes
 blogs.json
+
+# Backup, duplicate and scratch files that would otherwise be publicly served
+# (duplicate content / junk URLs). Not linked from the site.
+index.old.html
+index.html.bak
+admin-backup.html
+backup-static/
+extracted/
+admin-panel/
+vercel-cli-temp/
+.kilo/
+blog-backup.json
+*.zip
+*.sql
+*.docx
+get_refresh_token.py
+inspect_tmp.js
+projects/admin-updated*
+projects/env*

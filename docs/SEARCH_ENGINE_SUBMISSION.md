@@ -1,0 +1,60 @@
+# Search engine submission preparation
+
+Official domain: **https://naina-jangra.vercel.app/**  
+Canonical policy: every canonical, Open Graph URL, sitemap URL and schema URL uses this production domain. Never use temporary Vercel preview deployment URLs as canonical URLs.
+
+## 1. Google Search Console
+
+1. Open Google Search Console for `https://naina-jangra.vercel.app/`.
+2. The homepage already contains the existing Google verification meta tag (`google-site-verification`). Keep using the verified property; do not add a duplicate verification tag.
+3. Submit `https://naina-jangra.vercel.app/sitemap.xml`.
+4. Use **URL Inspection** for:
+   - `/`
+   - `/about` (comprehensive profile and FAQ)
+   - `/projects`
+   - `/blog`
+   - each current `/blog/<slug>` article
+5. Monitor **Pages**, **Sitemaps**, **Core Web Vitals** and **Enhancements** (Breadcrumbs, Article) after deployment.
+
+## 2. Bing Webmaster Tools / Microsoft Copilot
+
+1. Add site `https://naina-jangra.vercel.app/` in Bing Webmaster Tools.
+2. Verify via DNS/import from Google Search Console, or add the Bing verification meta tag only after a real token is issued.
+3. Submit `https://naina-jangra.vercel.app/sitemap.xml`.
+4. `robots.txt` explicitly allows `Bingbot` and does not block CSS, JavaScript or images.
+5. Track indexing and crawl errors in Bing Webmaster Tools after deployment.
+
+## 3. XML sitemap
+
+- Live endpoint: `https://naina-jangra.vercel.app/sitemap.xml` (rewrites to `api/sitemap.js`).
+- Includes all public static routes (`/`, `/about`, `/services`, `/skills`, `/journey`, `/projects`, `/blog`, `/contact`, `/privacy`) and published, indexable blog posts.
+- Static routes omit `lastmod` because there is no reliable per-file timestamp; blog posts use their real `updated_at` / `published_at` / `created_at` date.
+- Manual regeneration helper: `scripts/generate-sitemap.js` (requires Supabase credentials; keep its static route list and robots output in sync with `api/sitemap.js` and `robots.txt`).
+
+## 4. URL inspection checklist
+
+- Confirm `<link rel="canonical">` is self-referencing and absolute on every page.
+- Confirm `og:url` equals canonical.
+- Confirm page is indexable (`robots: index,follow...`) except `/admin`, `/404` and filtered/search empty states.
+- Confirm structured data is detected: Person/ProfilePage/WebSite/WebPage/BreadcrumbList/FAQPage on About, and BlogPosting/BreadcrumbList on articles.
+
+## 5. Indexing monitoring
+
+- Review Google Search Console and Bing Webmaster Tools weekly after deployment.
+- Watch for 404/soft-404 spikes, canonical conflicts, robots exclusions and structured-data warnings.
+- Run the live SEO test after deployment: `BASE_URL=https://naina-jangra.vercel.app node scripts/test-seo.js` (requires the reviewed blog content migration to be applied for content-depth checks).
+- Run the offline GEO audit before every deployment: `npm run build` (runs `node scripts/geo-audit.js`).
+
+## 6. IndexNow (prepared, requires a real key)
+
+1. In Bing Webmaster Tools generate an IndexNow key (or create your own key, 8–128 alphanumeric characters).
+2. Host the key at `https://naina-jangra.vercel.app/<your-key>.txt` containing only the key. The static root of this project is the deployment root, so place `<your-key>.txt` there.
+3. Set `INDEXNOW_KEY` in the environment and run:
+
+```bash
+node scripts/indexnow-submit.js --dry-run
+node scripts/indexnow-submit.js
+```
+
+4. Submit only production URLs (`https://naina-jangra.vercel.app/...`) and only when the key file is live.
+5. Re-run submission when an article is published or materially updated.

@@ -18,6 +18,9 @@ from config import (
     CONTENT_MAX_WORDS,
     CONTENT_MIN_WORDS,
     EXCERPT_MAX,
+    EXTERNAL_LINK_MAX,
+    EXTERNAL_LINK_MIN,
+    EXTERNAL_REFERENCE_DOMAINS,
     FAQ_MAX,
     FAQ_MIN,
     H2_MAX,
@@ -54,11 +57,16 @@ AI, prompts, outlines or this form.
 7. Follow all length and structure rules exactly.
 8. The focus keyword must appear in the title, the slug, the first 2-3 lines, at least \
 one H2, and the meta description. Do not overuse it - no keyword stuffing.
-9. Internal links may come ONLY from the provided published-posts list. Never invent \
-or guess a URL. If the list is empty, return an empty list.
+9. Internal links may come ONLY from the provided internal-links list (your \
+published posts and portfolio pages). Never invent or guess a URL. If the list is \
+empty, return an empty list.
 10. No clickbait, no false promises, no guarantees of earnings or rankings.
 11. Show the outline first. Write the full blog only after the outline is approved.
 12. Always save as a draft. You must never publish anything.
+13. Include {EXTERNAL_LINK_MIN}-{EXTERNAL_LINK_MAX} relevant external reference links \
+to official documentation or help pages, using ONLY these domains: \
+{", ".join(EXTERNAL_REFERENCE_DOMAINS)}. Link to a page you are sure exists; if you \
+are not sure of the exact URL, do not add a link. Never invent URLs.
 
 STYLE RULES:
 - Language: write only in the language the user selects (English, Hindi or Hinglish). \
@@ -114,7 +122,7 @@ def outline_prompt(brief: dict, internal_links: list[dict], existing_titles: lis
 BRIEF
 {_json_block(brief)}
 
-PUBLISHED POSTS AVAILABLE FOR INTERNAL LINKS (only these URLs are allowed)
+INTERNAL LINK OPTIONS - published posts + portfolio pages (only these URLs are allowed)
 {_json_block(internal_links)}
 
 EXISTING BLOG TITLES (do not repeat these angles)
@@ -155,7 +163,7 @@ APPROVED OUTLINE
 APPROVED OUTLINE AS TEXT
 {approved_outline_text}
 
-PUBLISHED POSTS FOR INTERNAL LINKS (use only these exact URLs)
+INTERNAL LINK OPTIONS - published posts + portfolio pages (use only these exact URLs)
 {_json_block(internal_links)}
 
 EXISTING TAGS (reuse when they fit)
@@ -180,7 +188,11 @@ Extra requirements:
 strong, em, a tags.
 - Use the experience notes in at least 2 different sections.
 - Put the internal links inside paragraphs with natural anchor text, using ONLY the \
-exact URLs provided.
+exact URLs provided (mix portfolio pages and published posts where relevant).
+- Include {EXTERNAL_LINK_MIN}-{EXTERNAL_LINK_MAX} relevant external reference links to \
+official documentation or help pages from these domains only: \
+{", ".join(EXTERNAL_REFERENCE_DOMAINS)}. Use descriptive anchor text and a real page; \
+if you are not sure of the exact URL, omit the external link. Never invent URLs.
 - facts_to_check must be complete and specific, e.g. "₹499 price of X", "3 months", \
 "Google algorithm update date". Max 15 items, each one short.
 - word_count is the real word count of content_html (strip tags before counting).

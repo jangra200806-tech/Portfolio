@@ -38,6 +38,28 @@ AUTHOR_ROLE = os.getenv("AUTHOR_ROLE", "Web Developer & Blogger")
 AUTHOR_LOCATION = "Kaithal, Haryana"
 SITE_URL = os.getenv("SITE_URL", "https://naina-jangra.vercel.app").rstrip("/")
 
+# Verified portfolio pages that posts can link to naturally. Homepage anchors
+# are used so links keep working even if a standalone section page is retired.
+PORTFOLIO_LINKS = [
+    {"title": "About Naina Jangra", "url": f"{SITE_URL}/#about"},
+    {"title": "Web development services", "url": f"{SITE_URL}/#services"},
+    {"title": "Skills and tools", "url": f"{SITE_URL}/#skills"},
+    {"title": "Projects", "url": f"{SITE_URL}/#projects"},
+    {"title": "Contact Naina Jangra", "url": f"{SITE_URL}/#contact"},
+]
+
+# External reference links in posts must point to one of these official domains.
+EXTERNAL_REFERENCE_DOMAINS = (
+    "support.google.com",
+    "developers.google.com",
+    "developer.mozilla.org",
+    "web.dev",
+    "schema.org",
+    "www.w3.org",
+)
+EXTERNAL_LINK_MIN = 1
+EXTERNAL_LINK_MAX = 2
+
 AUTHOR_BIO = (
     f"{AUTHOR_NAME} is a web developer and blogger based in {AUTHOR_LOCATION}. "
     "She writes simple, practical guides about websites, SEO and small business "
@@ -105,6 +127,13 @@ WORDS_PER_MINUTE = 200
 
 # Posts per day warning
 DAILY_PUBLISH_ADVICE = 1  # warn when more than this many go out in one day
+
+# ------------------------------------------------------------------ #
+# Auto-publish (safety flag)
+# ------------------------------------------------------------------ #
+# When True, clicking "Save Draft" will publish immediately if ALL SEO
+# checks pass AND there are no facts-to-check. Default False = draft only.
+AUTO_PUBLISH = os.getenv("AUTO_PUBLISH", "false").lower() == "true"
 
 # Words that should not appear in a slug
 STOP_WORDS = {

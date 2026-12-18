@@ -3,30 +3,49 @@ One-time helper: get a Google OAuth refresh token for the Blogger API.
 
 Usage
 -----
-1. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to .env
-   (Google Cloud Console -> APIs & Services -> Credentials ->
-    Create credentials -> OAuth client ID -> Desktop app)
-2. In Google Cloud Console, add this Authorised redirect URI:
+1. Google Cloud Console -> APIs & Services -> Library -> enable Blogger API v3.
+2. Credentials -> Create credentials -> OAuth client ID -> Desktop app.
+3. Either:
+     a) put GOOGLE_CLIENT_ID + GOOGLE_CLIENT_SECRET in .env, or
+     b) download the OAuth client JSON and drop it in this folder
+        (any file named client_secret*.json / credentials.json works).
+4. Add this Authorised redirect URI to the OAuth client:
        http://localhost:8080/
-3. Run:
+5. Run:
        python get_refresh_token.py
-4. Copy the printed refresh token into .env as GOOGLE_REFRESH_TOKEN
 
-The token is printed to the console only. It is never written to disk
-and never logged anywhere else.
+The local callback server listens on both IPv4 and IPv6, so the browser can
+reach http://localhost:8080/ no matter which address "localhost" resolves to.
+
+The refresh token is written straight into .env (never printed in full by
+default) and is never sent to the browser or the frontend.
+
+Use --print only if you really need to see the raw token yourself.
 """
 
 from __future__ import annotations
 
+import argparse
 import os
+import socket
+import socketserver
 import sys
+import threading
+import webbrowser
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent
+ENV_FILE = BASE_DIR / ".env"
 SCOPE = "https://www.googleapis.com/auth/blogger"
 REDIRECT_PORT = 8080
+REDIRECT_URI = f"http://localhost:{REDIRECT_PORT}/"
+WAIT_SECONDS = 900
+
+SECRET_PATTERNS = ("client_secret*.json", "credentials.json", "oauth_client*.json")
 
 
 def _looks_placeholder(value: str) -> bool:
@@ -35,84 +54,252 @@ def _looks_placeholder(value: str) -> bool:
     return (not v) or "xxx" in v or v.startswith("0000000") or "your-" in v
 
 
-def _client_config() -> dict:
-    load_dotenv(BASE_DIR / ".env")
+def _find_client_secret_file() -> Path | None:
+    """Newest downloaded OAuth client JSON in this folder, if any."""
+    found: list[Path] = []
+    for pattern in SECRET_PATTERNS:
+        found.extend(BASE_DIR.glob(pattern))
+    files = [p for p in found if p.is_file()]
+    if not files:
+        return None
+    files.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+    return files[0]
 
+
+def _resolve_credentials() -> tuple[str, object]:
+    """Return ("env", client_config) or ("file", path)."""
+    load_dotenv(ENV_FILE)
     client_id = os.getenv("GOOGLE_CLIENT_ID", "").strip()
     client_secret = os.getenv("GOOGLE_CLIENT_SECRET", "").strip()
 
-    if client_id or client_secret:
-        if _looks_placeholder(client_id) or _looks_placeholder(client_secret):
-            print("ERROR: GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET still look like")
-            print("placeholders. Open blogger-agent/.env and paste the real values from")
-            print("Google Cloud Console -> APIs & Services -> Credentials ->")
-            print("OAuth client ID -> Desktop app.")
-            print("")
-            print("No browser was opened and nothing was changed.")
-            sys.exit(1)
+    env_ok = bool(client_id and client_secret) and not (
+        _looks_placeholder(client_id) or _looks_placeholder(client_secret)
+    )
 
+    if env_ok:
         if not client_id.endswith(".apps.googleusercontent.com"):
             print("WARNING: GOOGLE_CLIENT_ID usually ends with .apps.googleusercontent.com")
             print("         Double-check that you copied the full client id.")
-
-    if client_id and client_secret:
-        return {
+        return "env", {
             "installed": {
                 "client_id": client_id,
                 "client_secret": client_secret,
                 "auth_uri": "https://accounts.google.com/o/oauth2/auth",
                 "token_uri": "https://oauth2.googleapis.com/token",
                 "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
-                "redirect_uris": [f"http://localhost:{REDIRECT_PORT}/"],
+                "redirect_uris": [REDIRECT_URI],
             }
         }
 
-    # fall back to a downloaded client_secret.json
-    secret_file = BASE_DIR / "client_secret.json"
-    if secret_file.exists():
-        return None  # signal: use file
+    secret_file = _find_client_secret_file()
+    if secret_file:
+        return "file", secret_file
 
-    print("ERROR: GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET missing.")
-    print("Add them to blogger-agent/.env, or place client_secret.json next to this script.")
+    print("ERROR: no Google OAuth credentials found.")
+    print("")
+    print("Do one of these, then run this script again:")
+    print("  1) put GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in blogger-agent/.env")
+    print("  2) download the OAuth client JSON from Google Cloud Console and save it")
+    print("     in this folder as client_secret.json (Desktop app -> Download JSON)")
+    print("")
+    print("They still look like placeholders or are missing. No browser was opened")
+    print("and nothing was changed.")
     sys.exit(1)
 
 
+def _mask(token: str) -> str:
+    if len(token) <= 16:
+        return "***"
+    return f"{token[:8]}...{token[-4:]}"
+
+
+def _save_to_env(token: str) -> None:
+    """Write GOOGLE_REFRESH_TOKEN into .env atomically (never print it)."""
+    lines: list[str] = []
+    if ENV_FILE.exists():
+        lines = ENV_FILE.read_text(encoding="utf-8").splitlines()
+
+    out: list[str] = []
+    replaced = False
+    for line in lines:
+        if line.strip().startswith("GOOGLE_REFRESH_TOKEN="):
+            out.append(f"GOOGLE_REFRESH_TOKEN={token}")
+            replaced = True
+        else:
+            out.append(line)
+
+    if not replaced:
+        if out and out[-1].strip():
+            out.append("")
+        out.append("# Generated by get_refresh_token.py")
+        out.append(f"GOOGLE_REFRESH_TOKEN={token}")
+
+    tmp = ENV_FILE.parent / (ENV_FILE.name + ".tmp")
+    try:
+        tmp.write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
+        os.replace(tmp, ENV_FILE)
+    finally:
+        if tmp.exists():
+            try:
+                tmp.unlink()
+            except OSError:
+                pass
+
+
+class _CallbackHandler(BaseHTTPRequestHandler):
+    """Handles the single redirect from Google and ignores stray requests."""
+
+    def do_GET(self) -> None:  # noqa: N802 (http.server naming)
+        params = parse_qs(urlparse(self.path).query)
+
+        if "code" in params:
+            self.server.auth_code = params["code"][0]
+        elif "error" in params:
+            self.server.auth_error = params.get("error", ["unknown"])[0]
+        else:
+            # Favicon, manual visit, health check, ... keep waiting.
+            self.send_response(204)
+            self.end_headers()
+            return
+
+        body = (
+            b"<!doctype html><html><body style='font-family:system-ui;padding:40px'>"
+            b"<h2>Authorization complete</h2>"
+            b"<p>Token received. You can close this tab and return to the terminal.</p>"
+            b"</body></html>"
+        )
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+        self.server.done.set()
+
+    def log_message(self, fmt: str, *args: object) -> None:
+        pass  # keep the terminal quiet
+
+
+class _CallbackServer(HTTPServer):
+    """Local HTTP server that accepts both IPv4 and IPv6 clients."""
+
+    address_family = socket.AF_INET6
+    allow_reuse_address = True
+    daemon_threads = True
+
+    def __init__(self, server_address: tuple[str, int], handler_cls: type) -> None:
+        self.auth_code: str | None = None
+        self.auth_error: str | None = None
+        self.done = threading.Event()
+        super().__init__(server_address, handler_cls)
+
+    def server_bind(self) -> None:
+        # Dual-stack: one socket serves 127.0.0.1 and ::1.
+        try:
+            self.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)
+        except OSError:
+            pass
+        socketserver.TCPServer.server_bind(self)
+        self.server_name = "localhost"
+        self.server_port = self.server_address[1]
+
+
+class _CallbackServerV4(_CallbackServer):
+    address_family = socket.AF_INET
+
+
+def _start_callback_server() -> _CallbackServer:
+    try:
+        return _CallbackServer(("::", REDIRECT_PORT), _CallbackHandler)
+    except OSError as exc6:
+        try:
+            return _CallbackServerV4(("127.0.0.1", REDIRECT_PORT), _CallbackHandler)
+        except OSError as exc4:
+            print(f"ERROR: could not listen on port {REDIRECT_PORT}.")
+            print(f"  IPv6: {exc6}")
+            print(f"  IPv4: {exc4}")
+            print("Close whatever is using that port and run this script again.")
+            sys.exit(1)
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Get a Blogger API refresh token.")
+    parser.add_argument(
+        "--print",
+        dest="show_token",
+        action="store_true",
+        help="also print the raw refresh token (avoid on shared screens)",
+    )
+    args = parser.parse_args()
+
     from google_auth_oauthlib.flow import InstalledAppFlow
 
-    config = _client_config()
-    secret_file = BASE_DIR / "client_secret.json"
-
-    if config is None:
-        flow = InstalledAppFlow.from_client_secrets_file(str(secret_file), [SCOPE])
+    mode, data = _resolve_credentials()
+    if mode == "env":
+        flow = InstalledAppFlow.from_client_config(data, [SCOPE])
+        print("Using OAuth client from .env", flush=True)
     else:
-        flow = InstalledAppFlow.from_client_config(config, [SCOPE])
+        flow = InstalledAppFlow.from_client_secrets_file(str(data), [SCOPE])
+        print(f"Using OAuth client file: {Path(data).name}", flush=True)
 
-    print("Opening the browser for Google sign-in...")
-    print("If it does not open, visit the URL shown in the terminal.")
-    print(f"Make sure http://localhost:{REDIRECT_PORT}/ is an authorised redirect URI.\n")
-
-    credentials = flow.run_local_server(
-        port=REDIRECT_PORT,
-        access_type="offline",
-        prompt="consent",
-        authorization_prompt_message="Sign in with the Google account that owns the blog.",
-        success_message="Done. You can close this tab and return to the terminal.",
+    server = _start_callback_server()
+    thread = threading.Thread(
+        target=server.serve_forever, kwargs={"poll_interval": 0.2}, daemon=True
     )
+    thread.start()
 
-    refresh_token = getattr(credentials, "refresh_token", None)
+    try:
+        flow.redirect_uri = REDIRECT_URI
+        auth_url, _ = flow.authorization_url(
+            access_type="offline",
+            prompt="consent",
+            include_granted_scopes="true",
+        )
+
+        print("", flush=True)
+        print("Open this URL if the browser did not open automatically:", flush=True)
+        print(auth_url, flush=True)
+        print("", flush=True)
+
+        webbrowser.open(auth_url, new=2)
+
+        print(f"Waiting for the Google callback on {REDIRECT_URI} ...", flush=True)
+        print(f"(the server stays up for {WAIT_SECONDS // 60} minutes)", flush=True)
+
+        if not server.done.wait(WAIT_SECONDS):
+            print("\nTimed out waiting for authorization. Run the script again.", flush=True)
+            sys.exit(1)
+    finally:
+        server.shutdown()
+        server.server_close()
+
+    if server.auth_error:
+        print(f"\nGoogle returned an error: {server.auth_error}", flush=True)
+        sys.exit(1)
+
+    if not server.auth_code:
+        print("\nNo authorization code was received. Run the script again.", flush=True)
+        sys.exit(1)
+
+    print("Authorization received. Exchanging the code for tokens ...", flush=True)
+    flow.fetch_token(code=server.auth_code)
+
+    refresh_token = getattr(flow.credentials, "refresh_token", None)
     if not refresh_token:
         print("\nNo refresh token was returned.")
         print("Remove the app's access at https://myaccount.google.com/permissions")
         print("and run this script again (Google only sends it on first consent).")
         sys.exit(1)
 
+    _save_to_env(refresh_token)
+
     print("\n" + "=" * 62)
-    print("GOOGLE_REFRESH_TOKEN")
+    print("SUCCESS - refresh token saved to blogger-agent/.env")
+    print(f"GOOGLE_REFRESH_TOKEN={_mask(refresh_token)}  (masked)")
     print("=" * 62)
-    print(refresh_token)
-    print("=" * 62)
-    print("Paste the line above into blogger-agent/.env and keep it secret.")
+    print("The token is not printed in full and is never exposed to the frontend.")
+    if args.show_token:
+        print("\nRaw token (you asked for it with --print):")
+        print(refresh_token)
 
 
 if __name__ == "__main__":

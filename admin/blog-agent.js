@@ -4,13 +4,77 @@
 
   const CATEGORIES = ["AI", "Digital Marketing", "Vibe Coding", "About Me", "Small Business"];
   const LENGTHS = { short: "~500 words", medium: "~900 words", long: "~1500 words" };
+  const COVER_MAP = [
+    [/about naina|naina jangra|portrait|about me/i, "/assets/images/blog/naina-portrait.webp"],
+    [/kaithal|local shop|small business|\bshop\b|business/i, "/assets/images/blog/kaithal-shop.jpg"],
+    [/prompt/i, "/assets/images/blog/prompt-engineering.jpg"],
+    [/chatbot|chat bot|\bbot\b/i, "/assets/images/blog/chatbot-code.jpg"],
+    [/youtube|algorithm|video app/i, "/assets/images/blog/youtube-algorithm.jpg"],
+    [/chatgpt|chat gpt|artificial intelligence|\bai\b/i, "/assets/images/blog/chatgpt-ai.jpg"],
+    [/\bseo\b|search engine/i, "/assets/images/blog/seo.jpg"],
+    [/without coding|no-code|no code/i, "/assets/images/blog/no-code-website.jpg"],
+    [/vibe coding|school website/i, "/assets/images/blog/vibe-coding.jpg"],
+    [/marketing|social media|analytics|digital/i, "/assets/images/blog/digital-marketing.jpg"],
+    [/website|web development|laptop|code/i, "/assets/images/blog/no-code-website.jpg"]
+  ];
+  const CATEGORY_COVER = {
+    "AI": "/assets/images/blog/chatgpt-ai.jpg",
+    "Digital Marketing": "/assets/images/blog/digital-marketing.jpg",
+    "Vibe Coding": "/assets/images/blog/vibe-coding.jpg",
+    "About Me": "/assets/images/blog/naina-portrait.webp",
+    "Small Business": "/assets/images/blog/kaithal-shop.jpg"
+  };
+  function fallbackCoverFor(title, category) {
+    const row = COVER_MAP.find(([re]) => re.test(String(title || "")));
+    if (row) return row[1];
+    return CATEGORY_COVER[category] || "/assets/images/blog/blog-og.jpg";
+  }
+  function faqsToText(faqs) {
+    if (!Array.isArray(faqs)) return "";
+    return faqs.map(x => x && (x.question || x.q) && (x.answer || x.a)
+      ? "Q: " + String(x.question || x.q).trim() + "\nA: " + String(x.answer || x.a).trim()
+      : "").filter(Boolean).join("\n\n");
+  }
+  function faqsFromText(text) {
+    const out = [];
+    const blocks = String(text || "").split(/\n\s*\n/);
+    for (const block of blocks) {
+      const qm = /(?:^|\n)\s*Q\s*:\s*([\s\S]*?)(?:\n\s*A\s*:|$)/i.exec(block);
+      const am = /(?:^|\n)\s*A\s*:\s*([\s\S]*)$/i.exec(block);
+      const question = qm ? qm[1].replace(/\s+/g, " ").trim() : "";
+      const answer = am ? am[1].replace(/\s+/g, " ").trim() : "";
+      if (question && answer) out.push({ question: clamp(question, 200), answer: clamp(answer, 800) });
+    }
+    return out.slice(0, 6);
+  }
+  function imageLoads(src, timeoutMs) {
+    return new Promise(resolve => {
+      const url = String(src || "").trim();
+      if (!url) return resolve(false);
+      let settled = false;
+      const finish = ok => { if (!settled) { settled = true; resolve(ok); } };
+      const timer = setTimeout(() => finish(false), timeoutMs || 9000);
+      try {
+        const im = new Image();
+        im.onload = () => { clearTimeout(timer); finish(true); };
+        im.onerror = () => { clearTimeout(timer); finish(false); };
+        im.src = url;
+      } catch (e) { clearTimeout(timer); finish(false); }
+    });
+  }
   const state = {
     fab: null,
     modal: null,
     busy: false,
     coverFile: null,
+    coverSuggested: "",
+    coverWidth: null,
+    coverHeight: null,
     coverPreviewUrl: "",
+    existingPosts: [],
     existingTitles: [],
+    existingSlugs: [],
+    existingMetaTitles: [],
     topics: [],
     lastSlug: "",
     resultVisible: false
@@ -33,7 +97,30 @@
     .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 90);
   const clamp = (s, n) => String(s == null ? "" : s).trim().slice(0, n);
-  const wordCount = s => String(s || "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+  const smartClamp = (s, n) => {
+    const text = String(s == null ? "" : s).replace(/\s+/g, " ").trim();
+    if (text.length <= n) return text;
+    let cut = text.slice(0, n);
+    const sp = cut.lastIndexOf(" ");
+    if (sp > Math.floor(n * 0.55)) cut = cut.slice(0, sp);
+    return cut.replace(/[\s,;:.\-–—]+$/g, "");
+  };
+  const wordCount = s => String(s || "").replace(/^\s*#{1,6}\s+/gm, " ").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+  const TITLE_STOPWORDS = new Set(["a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "how", "in", "is", "it", "of", "on", "or", "that", "the", "this", "to", "what", "when", "where", "which", "who", "why", "with", "your", "you"]);
+  function titleTokens(value) {
+    return new Set(normTitle(value).split(/\s+/).filter(t => t && !TITLE_STOPWORDS.has(t)));
+  }
+  function titleSimilarity(a, b) {
+    const ka = normTitle(a), kb = normTitle(b);
+    if (!ka || !kb) return 0;
+    if (ka === kb) return 1;
+    const ta = titleTokens(a), tb = titleTokens(b);
+    if (!ta.size || !tb.size) return 0;
+    let inter = 0;
+    for (const t of ta) if (tb.has(t)) inter++;
+    const union = ta.size + tb.size - inter;
+    return union ? inter / union : 0;
+  }
 
   function getDb() {
     try {
@@ -217,25 +304,34 @@
           <label>Category
             <select id="aibCategoryResult">${CATEGORIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("")}</select>
           </label>
+          <label>Meta title (SEO, max 60; unique)
+            <input id="aibMetaTitle" maxlength="60">
+          </label>
           <label>Excerpt (max 160)
             <textarea id="aibExcerpt" maxlength="160" style="min-height:74px"></textarea>
           </label>
-          <label>Meta description (max 160)
+          <label>Meta description (max 160; unique)
             <textarea id="aibMeta" maxlength="160" style="min-height:74px"></textarea>
           </label>
           <label>Read time (minutes)
-            <input id="aibRead" type="number" min="1" max="30" step="1">
+            <input id="aibRead" type="number" min="1" max="60" step="1">
           </label>
           <label>Keywords (comma separated)
             <input id="aibKeywords" maxlength="300" placeholder="AI, SEO, small business">
           </label>
-          <label class="aib-span-2">Content (blank line = new paragraph)
+          <label>Cover alt text (max 140)
+            <input id="aibCoverAlt" maxlength="140" placeholder="Describe the featured image">
+          </label>
+          <label class="aib-span-2">Content (blank line = new paragraph; ## = section heading; ### = subheading)
             <textarea id="aibContent"></textarea>
+          </label>
+          <label class="aib-span-2">FAQs (optional — Q: question, next line A: answer; blank line between FAQs)
+            <textarea id="aibFaqs" placeholder="Q: How does this work?&#10;A: A simple explanation for readers." style="min-height:96px"></textarea>
           </label>
         </div>
 
         <div class="aib-cover-row">
-          <label>Cover image (optional)
+          <label>Cover image (optional — an appropriate image is preselected)
             <input type="file" id="aibCover" accept="image/png,image/jpeg,image/webp,image/gif">
           </label>
           <div id="aibCoverPreview" class="aib-cover-preview">No image</div>
@@ -247,6 +343,11 @@
           </label>
           <button type="button" class="btn sec" id="aibImprove">Improve</button>
         </div>
+
+        <label class="aib-review" for="aibReview">
+          <input type="checkbox" id="aibReview">
+          <span><b>Human review required before publishing.</b> I checked the title, meta title/description, facts, links, image and alt text.</span>
+        </label>
 
         <div class="aib-savebar">
           <button type="button" class="btn sec" id="aibRegenerate">Regenerate</button>
@@ -272,6 +373,11 @@
     $("#aibDraft").addEventListener("click", () => saveArticle(false));
     $("#aibPublish").addEventListener("click", () => saveArticle(true));
     $("#aibCover").addEventListener("change", onCoverChange);
+    const altInput = $("#aibCoverAlt");
+    if (altInput) altInput.addEventListener("input", () => {
+      const im = $("#aibCoverPreview img");
+      if (im) im.alt = altInput.value || "Cover preview";
+    });
   }
 
   function syncFab() {
@@ -311,14 +417,28 @@
   async function loadExistingTitles() {
     try {
       const db = getDb();
-      const { data, error } = await db.from("blog_posts").select("title").order("created_at", { ascending: false }).limit(500);
+      const { data, error } = await db.from("blog_posts").select("id,title,slug,meta_title,excerpt,content").order("created_at", { ascending: false }).limit(500);
       if (error) throw error;
-      state.existingTitles = (data || []).map(x => x && x.title).filter(Boolean);
+      state.existingPosts = Array.isArray(data) ? data : [];
+      state.existingTitles = state.existingPosts.map(x => x && x.title).filter(Boolean);
+      state.existingSlugs = state.existingPosts.map(x => x && x.slug).filter(Boolean);
+      state.existingMetaTitles = state.existingPosts.map(x => x && x.meta_title).filter(Boolean);
     } catch (e) {
-      console.warn("AI blog agent: existing titles load nahi hue", e && e.message);
+      console.warn("AI blog agent: existing posts load nahi hue", e && e.message);
+      state.existingPosts = [];
       state.existingTitles = [];
+      state.existingSlugs = [];
+      state.existingMetaTitles = [];
     }
     return state.existingTitles;
+  }
+
+  function existingPayload() {
+    return {
+      existingTitles: state.existingTitles,
+      existingSlugs: state.existingSlugs,
+      existingMetaTitles: state.existingMetaTitles
+    };
   }
 
   function renderTopics(topics) {
@@ -359,7 +479,7 @@
       const data = await callApi({
         action: "topics",
         ...settings,
-        existingTitles: state.existingTitles
+        ...existingPayload()
       });
       const existing = new Set(state.existingTitles.map(normTitle));
       const seen = new Set();
@@ -387,24 +507,76 @@
     }
   }
 
+  function revokeCoverPreview() {
+    if (state.coverPreviewUrl) {
+      try { URL.revokeObjectURL(state.coverPreviewUrl); } catch (e) {}
+      state.coverPreviewUrl = "";
+    }
+  }
+
+  function renderSuggestedCover() {
+    const box = $("#aibCoverPreview");
+    revokeCoverPreview();
+    state.coverWidth = null;
+    state.coverHeight = null;
+    if (!box) return;
+    const url = state.coverSuggested;
+    if (!url) {
+      box.textContent = "No image";
+      return;
+    }
+    box.innerHTML = '<img src="' + esc(url) + '" alt="' + esc(val("aibCoverAlt") || "Cover preview") + '">';
+    const previewImg = box.querySelector("img");
+    if (previewImg) previewImg.onerror = function () {
+      if (state.coverFile) return;
+      const fb = fallbackCoverFor(val("aibTitle"), val("aibCategoryResult"));
+      if (fb && state.coverSuggested !== fb) {
+        state.coverSuggested = fb;
+        renderSuggestedCover();
+      }
+    };
+    try {
+      const probe = new Image();
+      probe.onload = function () {
+        if (!state.coverFile && state.coverSuggested === url) {
+          state.coverWidth = probe.naturalWidth;
+          state.coverHeight = probe.naturalHeight;
+        }
+      };
+      probe.src = url;
+    } catch (e) {}
+  }
+
   function applyArticle(a) {
     if (!a || typeof a !== "object") throw new Error("AI ne article nahi diya. Dobara try karo.");
     if (!a.title && !a.content) throw new Error("AI ka jawab khali tha. Dobara try karo.");
     const category = CATEGORIES.includes(a.category) ? a.category : (val("aibCategory") || CATEGORIES[0]);
     const keywords = Array.isArray(a.keywords) ? a.keywords.join(", ") : String(a.keywords || "");
     const words = wordCount(a.content || "");
-    setVal("aibTitle", clamp(a.title || "", 120));
+    const title = clamp(a.title || "", 120);
+    const metaTitle = smartClamp(a.meta_title || (title.length + 14 <= 60 ? title + " | Naina Jangra" : title), 60);
+    setVal("aibTitle", title);
     setVal("aibSlug", slugify(a.slug || a.title || ""));
     setVal("aibCategoryResult", category);
-    setVal("aibExcerpt", clamp(a.excerpt || "", 160));
-    setVal("aibMeta", clamp(a.meta_description || a.excerpt || "", 160));
-    setVal("aibRead", Math.max(1, Math.min(30, Number(a.read_time) || Math.max(1, Math.ceil(words / 200)))));
+    setVal("aibExcerpt", smartClamp(a.excerpt || "", 160));
+    setVal("aibMetaTitle", metaTitle);
+    setVal("aibMeta", smartClamp(a.meta_description || a.excerpt || "", 160));
+    setVal("aibRead", Math.max(1, Math.min(60, Number(a.read_time) || Math.max(1, Math.ceil(words / 200)))));
     setVal("aibKeywords", clamp(keywords, 300));
+    setVal("aibCoverAlt", smartClamp(a.cover_alt || ((title || "Article") + " — featured image"), 140));
     setVal("aibContent", String(a.content || "").trim());
+    setVal("aibFaqs", faqsToText(a.faqs));
+    state.coverSuggested = /^(\/|https?:\/\/)/i.test(String(a.cover_url || "")) ? String(a.cover_url) : fallbackCoverFor(title, category);
+    state.coverFile = null;
+    const coverInput = $("#aibCover");
+    if (coverInput) coverInput.value = "";
+    const review = $("#aibReview");
+    if (review) review.checked = false;
     $("#aibResult").hidden = false;
     state.resultVisible = true;
     $("#aibLive").className = "aib-live";
     $("#aibLive").textContent = "";
+    renderSuggestedCover();
     const result = $("#aibResult");
     if (result) setTimeout(() => result.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
   }
@@ -423,7 +595,7 @@
       const data = await callApi({
         action: "generate",
         ...settings,
-        existingTitles: state.existingTitles
+        ...existingPayload()
       });
       applyArticle(data.article);
       setBusy(false, "Article ready. Fields edit karke Save as draft ya Publish dabao.");
@@ -439,15 +611,23 @@
     const slug = slugify(val("aibSlug") || title);
     const keywords = val("aibKeywords").split(",").map(x => x.trim()).filter(Boolean);
     const words = wordCount(content);
+    const metaTitle = smartClamp(val("aibMetaTitle") || (title.length + 14 <= 60 ? title + " | Naina Jangra" : title), 60);
+    const metaDescription = smartClamp(val("aibMeta") || val("aibExcerpt") || content.replace(/^\s*#{1,6}\s+/gm, ""), 160);
+    const excerpt = smartClamp(val("aibExcerpt") || content.replace(/^\s*#{1,6}\s+/gm, ""), 160);
+    const coverAlt = smartClamp(val("aibCoverAlt") || ((title || "Article") + " — featured image"), 140);
     return {
       title: clamp(title, 120),
       slug,
       category: val("aibCategoryResult") || val("aibCategory") || CATEGORIES[0],
-      excerpt: clamp(val("aibExcerpt"), 160),
-      meta_description: clamp(val("aibMeta"), 160),
+      excerpt,
+      meta_title: metaTitle,
+      meta_description: metaDescription,
       keywords,
-      read_time: Math.max(1, Math.min(30, Number(val("aibRead")) || Math.max(1, Math.ceil(words / 200)))),
-      content
+      cover_alt: coverAlt,
+      read_time: Math.max(1, Math.min(60, Number(val("aibRead")) || Math.max(1, Math.ceil(words / 200)))),
+      content,
+      faqs: faqsFromText(val("aibFaqs")),
+      image_query: ""
     };
   }
 
@@ -486,16 +666,42 @@
 
   async function findDuplicate(article) {
     const db = getDb();
-    if (article.slug) {
-      const { data, error } = await db.from("blog_posts").select("id,title,slug").eq("slug", article.slug).limit(1);
-      if (error) throw new Error("Duplicate slug check failed: " + error.message);
-      if (data && data.length) return "Yeh slug pehle se use ho raha hai: /blog/" + article.slug;
+    const { data, error } = await db.from("blog_posts").select("id,title,slug,meta_title,excerpt,content").limit(500);
+    if (error) throw new Error("Duplicate check failed: " + error.message);
+    const rows = Array.isArray(data) ? data : [];
+    state.existingPosts = rows;
+    state.existingTitles = rows.map(x => x && x.title).filter(Boolean);
+    state.existingSlugs = rows.map(x => x && x.slug).filter(Boolean);
+    state.existingMetaTitles = rows.map(x => x && x.meta_title).filter(Boolean);
+    const slug = slugify(article.slug);
+    const titleKey = normTitle(article.title);
+    const metaKey = normTitle(article.meta_title);
+    const excerptKey = normTitle(article.excerpt);
+    const contentKey = normTitle(article.content).slice(0, 1800);
+    for (const row of rows) {
+      if (slug && slugify(row.slug) === slug) return "Yeh slug pehle se use ho raha hai: /blog/" + row.slug;
     }
-    if (article.title) {
-      const safeTitle = article.title.replace(/[%_]/g, "\\$&");
-      const { data, error } = await db.from("blog_posts").select("id,title,slug").ilike("title", safeTitle).limit(1);
-      if (error) throw new Error("Duplicate title check failed: " + error.message);
-      if (data && data.length) return "Yeh title pehle se hai: " + data[0].title;
+    for (const row of rows) {
+      if (titleKey && normTitle(row.title) === titleKey) return "Yeh title pehle se hai: " + row.title;
+      if (metaKey && normTitle(row.meta_title) === metaKey) return "Yeh meta title pehle se use ho raha hai: " + row.meta_title;
+      if (metaKey && normTitle(row.title) === metaKey) return "Yeh meta title doosre post ke title se milta hai: " + row.title;
+      if (article.title && row.title && titleSimilarity(row.title, article.title) >= 0.85) return "Yeh title pehle se maujood article se bahut milta-julta hai: " + row.title;
+    }
+    if (excerptKey.length > 25) {
+      for (const row of rows) {
+        if (!row.excerpt) continue;
+        if (normTitle(row.excerpt) === excerptKey) return "Yeh excerpt/summary pehle se doosre post mein hai: " + row.title;
+        if (titleSimilarity(row.excerpt, article.excerpt) >= 0.9) return "Content summary doosre post se bahut milta-julta hai: " + row.title;
+      }
+    }
+    if (contentKey.length > 180) {
+      for (const row of rows) {
+        if (!row.content) continue;
+        const rowKey = normTitle(row.content).slice(0, 1800);
+        if (rowKey.length > 180 && (rowKey === contentKey || titleSimilarity(rowKey, contentKey) >= 0.94)) {
+          return "Yeh content pehle se doosre post mein hai: " + (row.title || row.slug);
+        }
+      }
     }
     return "";
   }
@@ -503,29 +709,54 @@
   function onCoverChange() {
     const input = $("#aibCover");
     const file = input && input.files && input.files[0];
-    state.coverFile = file || null;
     const box = $("#aibCoverPreview");
-    if (!box) return;
-    if (state.coverPreviewUrl) URL.revokeObjectURL(state.coverPreviewUrl);
-    state.coverPreviewUrl = "";
+    revokeCoverPreview();
+    state.coverWidth = null;
+    state.coverHeight = null;
     if (!file) {
-      box.innerHTML = "No image";
+      state.coverFile = null;
+      renderSuggestedCover();
       return;
     }
     if (!/^image\//i.test(file.type)) {
       state.coverFile = null;
-      box.innerHTML = "Image only";
+      if (box) box.innerHTML = "Image only";
       showStatus("Cover ke liye image file select karo.", "err");
       return;
     }
     if (file.size > 5 * 1024 * 1024) {
       state.coverFile = null;
-      box.innerHTML = "Max 5MB";
+      if (box) box.innerHTML = "Max 5MB";
       showStatus("Cover image 5MB se choti honi chahiye.", "err");
       return;
     }
+    state.coverFile = file;
     state.coverPreviewUrl = URL.createObjectURL(file);
-    box.innerHTML = '<img src="' + esc(state.coverPreviewUrl) + '" alt="Cover preview">';
+    if (box) box.innerHTML = '<img src="' + esc(state.coverPreviewUrl) + '" alt="' + esc(val("aibCoverAlt") || "Cover preview") + '">';
+    try {
+      const probe = new Image();
+      probe.onload = function () {
+        if (state.coverFile === file) {
+          state.coverWidth = probe.naturalWidth;
+          state.coverHeight = probe.naturalHeight;
+        }
+      };
+      probe.src = state.coverPreviewUrl;
+    } catch (e) {}
+  }
+
+  function measureImage(src) {
+    return new Promise(resolve => {
+      let settled = false;
+      const finish = value => { if (!settled) { settled = true; resolve(value); } };
+      const timer = setTimeout(() => finish(null), 8000);
+      try {
+        const im = new Image();
+        im.onload = () => { clearTimeout(timer); finish({ width: im.naturalWidth, height: im.naturalHeight }); };
+        im.onerror = () => { clearTimeout(timer); finish(null); };
+        im.src = src;
+      } catch (e) { clearTimeout(timer); finish(null); }
+    });
   }
 
   async function uploadCover() {
@@ -534,7 +765,7 @@
     if (file.size > 5 * 1024 * 1024) throw new Error("Cover image 5MB se choti honi chahiye.");
     const db = getDb();
     const safeName = file.name.replace(/[^\w.-]/g, "_").slice(-80) || "cover.jpg";
-    const path = "blog-agent/" + Date.now() + "-" + safeName;
+    const path = "blog/" + Date.now() + "-" + safeName;
     const { error } = await db.storage.from("media").upload(path, file, { upsert: true, contentType: file.type || "image/jpeg" });
     if (error) throw new Error("Cover upload nahi hua: " + error.message);
     return db.storage.from("media").getPublicUrl(path).data.publicUrl;
@@ -559,29 +790,86 @@
       showStatus("Slug nahi ban raha. Title badal kar try karo.", "err");
       return;
     }
+    if (published) {
+      const reviewBox = $("#aibReview");
+      if (!reviewBox || !reviewBox.checked) {
+        showStatus("Publish se pehle human review checkbox tick karo: facts, links, image aur SEO fields check karo.", "err");
+        if (reviewBox) { reviewBox.focus(); try { reviewBox.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }
+        return;
+      }
+      const words = wordCount(article.content);
+      if (words < 280) {
+        showStatus("Publish ke liye article kam se kam 280 words ka hona chahiye (abhi " + words + " words). Pehle content complete karo.", "err");
+        const contentBox = $("#aibContent");
+        if (contentBox) contentBox.focus();
+        return;
+      }
+    }
     setBusy(true, published ? "Post publish ho rahi hai..." : "Draft save ho raha hai...");
     try {
       const dup = await findDuplicate(article);
-      if (dup) throw new Error(dup + " — title ya slug badal kar dobara save karo.");
+      if (dup) throw new Error(dup + " — title, slug ya meta title badal kar dobara save karo.");
       const coverUrl = await uploadCover();
+      let finalCover = coverUrl || state.coverSuggested || "";
+      let usedFallback = false;
+      if (finalCover && !/^\/assets\/images\/blog\/.+\.(?:jpe?g|png|webp)$/i.test(finalCover)) {
+        const ok = await imageLoads(finalCover, 9000);
+        if (!ok) {
+          finalCover = fallbackCoverFor(article.title, article.category);
+          usedFallback = true;
+        }
+      }
+      if (!finalCover) {
+        finalCover = fallbackCoverFor(article.title, article.category);
+        usedFallback = true;
+      }
+      let dims = null;
+      if (coverUrl && !usedFallback) {
+        dims = (state.coverWidth && state.coverHeight)
+          ? { width: state.coverWidth, height: state.coverHeight }
+          : await measureImage(state.coverPreviewUrl || coverUrl);
+      } else if (!usedFallback && state.coverWidth && state.coverHeight) {
+        dims = { width: state.coverWidth, height: state.coverHeight };
+      } else {
+        dims = await measureImage(finalCover);
+      }
+      if ((!dims || !dims.width || !dims.height) && /naina-portrait\.webp$/i.test(finalCover)) {
+        dims = { width: 600, height: 600 };
+      } else if (!dims || !dims.width || !dims.height) {
+        dims = { width: 1200, height: 630 };
+      }
+      if (usedFallback) state.coverSuggested = finalCover;
       const db = getDb();
+      const settings = readSettings();
       const row = {
         title: article.title,
         slug: article.slug,
         category: article.category,
         excerpt: article.excerpt,
         content: article.content,
-        cover_url: coverUrl || "",
+        cover_url: finalCover,
+        cover_image_url: finalCover,
+        cover_alt: article.cover_alt,
+        cover_image_alt: article.cover_alt,
         read_time: article.read_time,
+        reading_time: article.read_time,
         published: !!published,
         status: published ? "published" : "draft",
+        meta_title: article.meta_title,
         meta_description: article.meta_description,
         tags: article.keywords.join(", "),
-        author_name: "Naina Jangra"
+        author_name: "Naina Jangra",
+        language: settings.language === "hinglish" ? "hinglish" : "en"
       };
+      if (Array.isArray(article.faqs) && article.faqs.length) row.faqs = article.faqs;
+      if (dims && dims.width && dims.height) {
+        row.cover_image_width = dims.width;
+        row.cover_image_height = dims.height;
+      }
+      if (settings.focusKeyword) row.focus_keyword = clamp(settings.focusKeyword, 90);
       if (published) row.published_at = new Date().toISOString();
       let lastError = null;
-      for (let attempt = 0; attempt < 10; attempt++) {
+      for (let attempt = 0; attempt < 16; attempt++) {
         const { error } = await db.from("blog_posts").insert(row);
         if (!error) { lastError = null; break; }
         lastError = error;
@@ -605,10 +893,14 @@
       state.lastSlug = article.slug;
       setBusy(false, "");
       state.coverFile = null;
-      if (state.coverPreviewUrl) URL.revokeObjectURL(state.coverPreviewUrl);
-      state.coverPreviewUrl = "";
+      state.coverSuggested = "";
+      state.coverWidth = null;
+      state.coverHeight = null;
+      revokeCoverPreview();
       const coverInput = $("#aibCover");
       if (coverInput) coverInput.value = "";
+      const reviewBox = $("#aibReview");
+      if (reviewBox) reviewBox.checked = false;
       closeModal();
       appToast(published ? "Post publish ho gayi ✅" : "Draft save ho gaya ✅");
       showLiveLink(article.slug, published);
