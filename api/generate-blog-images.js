@@ -1,4 +1,3 @@
-const { createClient } = require('@supabase/supabase-js');
 const {
   BloggerError,
   envStatus,
@@ -13,6 +12,7 @@ const {
   listDrafts,
   blogId,
 } = require('./_lib/blogger.js');
+const { uploadFromUrl } = require('./_lib/cloudinary.js');
 
 function send(res, status, body) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -113,8 +113,8 @@ async function fetchOpenverseImage(query) {
       `https://api.openverse.org/v1/images/?q=${q}&page_size=10&license_type=all`,
       { headers: { 'Accept': 'application/json' }, signal: AbortSignal.timeout(15000) }
     );
-    if (!ovRes.ok) return null;
-    const data = await ovRes.json();
+    if (!response.ok) return null;
+    const data = await response.json();
     const results = data.results || [];
     if (!results.length) return null;
     let chosen = null;
@@ -133,25 +133,20 @@ async function fetchOpenverseImage(query) {
 }
 
 async function uploadToCloudinary(imageUrl) {
+  if (!process.env.CLOUDINARY_URL) return null;
   try {
-    const res = await fetch('/api/cloudinary-upload', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ image_url: imageUrl }),
+    const result = await uploadFromUrl(imageUrl, {
+      folder: 'blog-covers',
+      public_id: `cover-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     });
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.error || 'Cloudinary upload failed');
-    }
-    const data = await res.json();
-    return data.url || null;
+    return result && result.secure_url ? result.secure_url : null;
   } catch (e) {
     console.error('Cloudinary upload error:', e.message);
     return null;
   }
 }
 
-async function slugify(text) {
+function slugify(text) {
   return String(text || '')
     .toLowerCase()
     .trim()
@@ -212,20 +207,26 @@ module.exports = async function handler(req, res) {
       }
     }
 
-    const generated = [];
-    const errors = [];
+    const results = [];
+    let processed = 0;
+    let skipped = 0;
+    let failed = 0;
 
     for (const topic of topics) {
+      const topicTitle = String((topic && topic.title) || '').trim();
+      const category = String((topic && topic.category) || 'AI').trim() || 'AI';
       try {
-        const normalizedTitle = topic.title.toLowerCase().trim();
+        const normalizedTitle = topicTitle.toLowerCase();
+        if (!topicTitle) throw new Error('Topic title is missing');
         if (existingTitles.includes(normalizedTitle)) {
-          results.push({ id: null, title: topic.title, status: 'skipped', reason: 'Duplicate title' });
+          skipped++;
+          results.push({ id: null, title: topicTitle, status: 'skipped', reason: 'Duplicate title' });
           continue;
         }
 
         const articlePrompt = `Write a complete, original, helpful blog article for Naina Jangra's blog.
-Topic: "${topic.title}"
-Category: ${topic.category}
+Topic: "${topicTitle}"
+Category: ${category}
 Audience: beginners in India
 Requirements:
 - Output ONLY HTML (h2, h3, p, ul, ol, strong, em, blockquote)
@@ -243,52 +244,48 @@ Return JSON: {"title":"...","content_html":"...","meta_description":"...","excer
           throw new Error(`Failed to parse article JSON: ${e.message}`);
         }
 
-        const title = articleData.title || topic.title;
-        const slug = await slugify(articleData.slug || title);
+        const title = String(articleData.title || topicTitle).trim();
         const contentHtml = articleData.content_html || '';
-        const metaDescription = articleData.meta_description || title;
-        const excerpt = articleData.excerpt || '';
-        const tags = articleData.tags || [];
-        const factsToCheck = articleData.facts_to_check || [];
+        if (!contentHtml) throw new Error('AI response did not include content_html');
+        const tags = Array.isArray(articleData.tags) ? articleData.tags : [];
 
         let imageUrl = '';
         try {
           const imageUrlResult = await fetchOpenverseImage(`${title} ${category}`);
+          imageUrl = imageUrlResult || '';
           if (imageUrl) {
             const cloudResult = await uploadToCloudinary(imageUrl);
-            if (cloudResult) {
-              imageUrl = cloudResult;
-            } else {
-              imageUrl = imageUrl;
-            }
+            if (cloudResult) imageUrl = cloudResult;
           }
         } catch (e) {
           console.error('Image fetch/upload error:', e.message);
         }
 
-        const labels = (tags || []).concat([category, 'AI-generated']);
+        const labels = [...new Set([...tags, category, 'AI-generated']
+          .map(label => String(label || '').trim())
+          .filter(Boolean))];
         const created = await createDraft(title, contentHtml, labels, null);
 
         results.push({
-          id: post.id,
-          title: post.title,
-          status: 'success',
-          bloggerPostId: created.id,
-          bloggerUrl: created.url,
+          id: created.id || null,
+          title,
+          status: 'draft',
+          bloggerPostId: created.id || null,
+          bloggerUrl: created.url || '',
           imageUrl: imageUrl || '',
         });
         processed++;
       } catch (err) {
         failed++;
-        results.push({ id: post.id, title: post.title, status: 'failed', reason: err.message });
-        console.error(`Failed to process post "${post.title}":`, err.message);
+        results.push({ id: null, title: topicTitle, status: 'failed', reason: err.message });
+        console.error(`Failed to process topic "${topicTitle}":`, err.message);
       }
     }
 
     return send(res, 200, {
       ok: true,
-      message: `Processed ${posts.length} posts: ${processed} generated, ${skipped} skipped, ${failed} failed`,
-      total: posts.length,
+      message: `Processed ${topics.length} topics: ${processed} drafts created, ${skipped} skipped, ${failed} failed`,
+      total: topics.length,
       processed,
       skipped,
       failed,
@@ -299,12 +296,3 @@ Return JSON: {"title":"...","content_html":"...","meta_description":"...","excer
     return send(res, 500, { ok: false, error: e.message || 'Internal server error' });
   }
 };
-
-function slugify(text) {
-  return String(text || '')
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 60);
-}

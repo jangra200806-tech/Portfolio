@@ -112,7 +112,7 @@ Validated locally on all 8 static pages and wired consistently in `api/blog.js`:
 
 ### Passed locally
 
-- `npm run build` (`scripts/geo-audit.js`): **500 passed, 0 failed, 0 warnings**
+- `npm run audit:geo` (`scripts/geo-audit.js`): **500 passed, 0 failed, 0 warnings**
 - `node scripts/test-blog-agent-upgrade.js`: **72 passed, 0 failed**
 - Inline JavaScript syntax check: all static pages OK
 - `node --check` on `api/blog.js`, `api/blog-agent.js`, `admin/blog-agent.js`, audit/IndexNow/test scripts: OK

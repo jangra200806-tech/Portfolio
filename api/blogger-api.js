@@ -14,7 +14,7 @@ const {
   verifyLink,
 } = require('./_lib/blogger.js');
 
-function verifyAdmin(req) {
+async function verifyAdmin(req) {
   const header = String(req.headers.authorization || '');
   const match = /^Bearer\s+(.+)$/i.exec(header);
   if (!match) return { status: 401, error: 'Login token missing hai.' };

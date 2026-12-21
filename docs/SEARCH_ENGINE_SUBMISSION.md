@@ -43,13 +43,16 @@ Canonical policy: every canonical, Open Graph URL, sitemap URL and schema URL us
 - Review Google Search Console and Bing Webmaster Tools weekly after deployment.
 - Watch for 404/soft-404 spikes, canonical conflicts, robots exclusions and structured-data warnings.
 - Run the live SEO test after deployment: `BASE_URL=https://naina-jangra.vercel.app node scripts/test-seo.js` (requires the reviewed blog content migration to be applied for content-depth checks).
-- Run the offline GEO audit before every deployment: `npm run build` (runs `node scripts/geo-audit.js`).
+- Run the offline GEO audit before every deployment: `npm run audit:geo` (runs `node scripts/geo-audit.js`).
 
-## 6. IndexNow (prepared, requires a real key)
+## 6. IndexNow
 
-1. In Bing Webmaster Tools generate an IndexNow key (or create your own key, 8–128 alphanumeric characters).
-2. Host the key at `https://naina-jangra.vercel.app/<your-key>.txt` containing only the key. The static root of this project is the deployment root, so place `<your-key>.txt` there.
-3. Set `INDEXNOW_KEY` in the environment and run:
+Key generated for this project: `519f88de21587556cfb3f75d1f36825f`.
+
+1. The public key file is in the project root at `519f88de21587556cfb3f75d1f36825f.txt` (this repo's Vercel static root is the project root, not a `public/` folder).
+2. After an approved deployment, verify:
+   - `https://naina-jangra.vercel.app/519f88de21587556cfb3f75d1f36825f.txt` returns only the key.
+3. Set `INDEXNOW_KEY=519f88de21587556cfb3f75d1f36825f` in the environment (or `.env.local`), then run:
 
 ```bash
 node scripts/indexnow-submit.js --dry-run

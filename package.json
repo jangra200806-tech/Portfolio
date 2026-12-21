@@ -4,7 +4,6 @@
   "description": "Naina Jangra Portfolio with Blog System",
   "private": true,
   "scripts": {
-    "build": "node scripts/geo-audit.js",
     "test": "node scripts/geo-audit.js",
     "audit:geo": "node scripts/geo-audit.js",
     "sitemap": "node scripts/generate-sitemap.js",

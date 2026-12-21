@@ -146,7 +146,21 @@ gtag('js',new Date());
 var _gaCfg={anonymize_ip:true};if(location.search.indexOf('ga_debug=1')!==-1)_gaCfg.debug_mode=true;
 gtag('config','${GA_ID}',_gaCfg);
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
+<script>
+(function(){
+  var loaded=false;
+  function loadGtag(){
+    if(loaded)return;loaded=true;
+    var s=document.createElement('script');
+    s.async=true;
+    s.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';
+    document.head.appendChild(s);
+  }
+  if(document.readyState==='complete'){setTimeout(loadGtag,1800);}
+  else{window.addEventListener('load',function(){setTimeout(loadGtag,1800);},{once:true});}
+  ['pointerdown','keydown','touchstart'].forEach(function(ev){window.addEventListener(ev,loadGtag,{once:true,passive:true});});
+})();
+</script>
 <script defer src="/assets/js/analytics-events.js"></script>`;
 
 const FAVICON = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%238b7cf6'/%3E%3Ctext x='32' y='43' font-size='32' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EN%3C/text%3E%3C/svg%3E`;

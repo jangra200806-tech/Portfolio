@@ -1,6 +1,6 @@
 const { createClient } = require('@supabase/supabase-js');
 
-function verifyAdmin(req) {
+async function verifyAdmin(req) {
   const header = String(req.headers.authorization || '');
   const match = /^Bearer\s+(.+)$/i.exec(header);
   if (!match) return { status: 401, error: 'Login token missing hai.' };
@@ -160,7 +160,7 @@ module.exports = async function handler(req, res) {
   const auth = await verifyAdmin(req);
   if (auth.status) return send(res, auth.status, { error: auth.error });
 
-  const client = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY, { auth: { persistSession: false } });
+  const client = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
 
   const action = String(req.query.action || (req.body && req.body.action) || '');
 

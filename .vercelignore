@@ -11,6 +11,7 @@ client_secret.json
 
 # Local-only history / notes
 blogs.json
+review/
 
 # Backup, duplicate and scratch files that would otherwise be publicly served
 # (duplicate content / junk URLs). Not linked from the site.

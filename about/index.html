@@ -11,7 +11,21 @@ gtag('js',new Date());
 var _gaCfg={anonymize_ip:true};if(location.search.indexOf('ga_debug=1')!==-1)_gaCfg.debug_mode=true;
 gtag('config','G-30218HJZ7N',_gaCfg);
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-30218HJZ7N"></script>
+<script>
+(function(){
+  var loaded=false;
+  function loadGtag(){
+    if(loaded)return;loaded=true;
+    var s=document.createElement('script');
+    s.async=true;
+    s.src='https://www.googletagmanager.com/gtag/js?id=G-30218HJZ7N';
+    document.head.appendChild(s);
+  }
+  if(document.readyState==='complete'){setTimeout(loadGtag,1800);}
+  else{window.addEventListener('load',function(){setTimeout(loadGtag,1800);},{once:true});}
+  ['pointerdown','keydown','touchstart'].forEach(function(ev){window.addEventListener(ev,loadGtag,{once:true,passive:true});});
+})();
+</script>
 <script defer src="/assets/js/analytics-events.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -253,6 +267,9 @@ footer{text-align:center;padding:30px 0 40px;color:var(--mut);font-size:.82rem}
 .geo-cta p{margin:0;color:var(--mut)}
 @media(max-width:640px){.geo-sec{padding:52px 0}.geo-project img{height:180px}}
 </style>
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
+<meta property="og:image:type" content="image/webp">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a><canvas id="bg"></canvas><div id="fx" aria-hidden="true"><div class="aw"><i class="au au1"></i><i class="au au2"></i><i class="au au3"></i></div><i class="gd"></i><div class="fl" id="fl"></div></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div id="prog"></div><div id="glow"></div><div id="dot"></div>
