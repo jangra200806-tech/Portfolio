@@ -59,6 +59,7 @@ const TOPICS = [
   t('Web Development', 'Website Launch Checklist for Beginners', 'website launch checklist', 'website launch on laptop', 'checklist on notebook'),
 
   // Personal Branding
+  t('Personal Branding', 'From Student to Freelancer: Build a Personal Brand That Gets You Noticed', 'personal branding for students', 'student freelancer laptop', 'student portfolio workspace'),
   t('Personal Branding', 'How to Write a Clear Personal Bio for Your Website', 'personal bio', 'person writing at desk', 'personal website on laptop'),
   t('Personal Branding', 'How to Build a Personal Brand as a Student', 'personal brand for students', 'student working on laptop', 'student portfolio notebook'),
   t('Personal Branding', 'Why a Portfolio Matters for New Freelancers', 'portfolio for freelancers', 'freelancer workspace laptop', 'designer portfolio on screen'),
