@@ -1,0 +1,1093 @@
+{
+  "/": {
+    "title": "Naina Devi (Naina Jangra) | Web Developer & AI Creator",
+    "lang": "en-IN",
+    "navLinks": [
+      "/privacy-policy"
+    ],
+    "allInternalCount": 13,
+    "heads": [
+      "H1:Hi, I'm Naina Jangra",
+      "H2:Who is Naina Jangra?",
+      "H3:Aspiring Web Developer | AI Enthusiast | Digital Creator",
+      "H3:BCA",
+      "H3:Digital Marketing with AI",
+      "H3:10th and 12th, CBSE",
+      "H2:Building Today, Creating Tomorrow",
+      "H3:Web Development",
+      "H3:Artificial Intelligence",
+      "H3:Digital Marketing",
+      "H3:Creative Technology",
+      "H3:Professional Growth",
+      "H2:My Services",
+      "H3:Website Development",
+      "H3:AI Chatbots and Games",
+      "H3:Digital Marketing and SEO",
+      "H3:AI Tools and Prompts",
+      "H3:Content and Video",
+      "H2:Certificates",
+      "H3:Certificate coming soon",
+      "H3:Digital Marketing with AI",
+      "H2:My Capabilities",
+      "H3:HTML",
+      "H3:CSS",
+      "H3:JavaScript",
+      "H3:React",
+      "H3:GitHub",
+      "H3:VS Code",
+      "H2:Tools & Technologies I Work With",
+      "H3:Social Media Management",
+      "H3:Digital Marketing",
+      "H3:Web Development",
+      "H3:Artificial Intelligence",
+      "H3:Prompt Engineering",
+      "H3:AI Video Creation",
+      "H3:Graphic Designing",
+      "H3:SEO & Branding",
+      "H3:Website Development",
+      "H2:My Learning Path",
+      "H3:BCA",
+      "H3:Digital Marketing with AI",
+      "H3:12th, CBSE",
+      "H3:10th, CBSE",
+      "H2:My Projects",
+      "H3:Maa Mansa Devi Glass Works",
+      "H3:Exotic Hair and Beauty Salon",
+      "H3:Quizzy Class",
+      "H3:Next project",
+      "H2:Client Feedback",
+      "H3:Your feedback can be here",
+      "H2:Blog",
+      "H3:What Is Prompt Engineering? A Simple Guide",
+      "H3:How to Make a Website Without Coding",
+      "H3:What Is SEO and How Does It Work: A Simple Guide",
+      "H3:What Is ChatGPT and How Does It Actually Work?",
+      "H3:What Is the YouTube Algorithm and How It Works",
+      "H3:How to Make Your Own Chatbot With AI",
+      "H3:What Is Digital Marketing? A Simple Guide for Beginners",
+      "H3:Why Small Businesses in Kaithal Need a Website",
+      "H3:About Naina Jangra: Website Builder & Social Media Manager in Kaithal",
+      "H2:What I Believe",
+      "H2:Questions, Answered",
+      "H2:Let's Build Something Together"
+    ],
+    "h1": [
+      "Hi, I'm\nNaina Jangra"
+    ],
+    "imgs": [
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/hero-1100-8434d135.webp",
+        "alt": "Naina Devi (Naina Jangra), aspiring web developer, AI enthusiast and digital creator from Kaithal, Haryana",
+        "nw": 710,
+        "nh": 668,
+        "cw": 710,
+        "ch": 1058,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/icon-html-8ceb051b.svg",
+        "alt": "HTML icon",
+        "nw": 0,
+        "nh": 0,
+        "cw": 34,
+        "ch": 34,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/icon-css-3436fdf9.svg",
+        "alt": "CSS icon",
+        "nw": 0,
+        "nh": 0,
+        "cw": 34,
+        "ch": 34,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/icon-javascript-9e8320f7.svg",
+        "alt": "JavaScript icon",
+        "nw": 0,
+        "nh": 0,
+        "cw": 34,
+        "ch": 34,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/icon-react-5fbe1cb3.svg",
+        "alt": "React icon",
+        "nw": 0,
+        "nh": 0,
+        "cw": 34,
+        "ch": 34,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/icon-github-f36a5b2c.svg",
+        "alt": "GitHub icon",
+        "nw": 0,
+        "nh": 0,
+        "cw": 34,
+        "ch": 34,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/icon-vscode-29d5dd9c.svg",
+        "alt": "VS Code icon",
+        "nw": 0,
+        "nh": 0,
+        "cw": 34,
+        "ch": 34,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/social-media-management-2d1662dc.jpg",
+        "alt": "Social Media Management",
+        "nw": 0,
+        "nh": 0,
+        "cw": 323,
+        "ch": 170,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/digital-marketing-fce25b52.jpg",
+        "alt": "Digital Marketing",
+        "nw": 0,
+        "nh": 0,
+        "cw": 323,
+        "ch": 170,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/web-development-c6521885.jpg",
+        "alt": "Web Development",
+        "nw": 0,
+        "nh": 0,
+        "cw": 323,
+        "ch": 170,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/artificial-intelligence-95335f5c.jpg",
+        "alt": "Artificial Intelligence",
+        "nw": 0,
+        "nh": 0,
+        "cw": 323,
+        "ch": 170,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/prompt-engineering-54cfa340.jpg",
+        "alt": "Prompt Engineering",
+        "nw": 0,
+        "nh": 0,
+        "cw": 323,
+        "ch": 170,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/ai-video-creation-eb7d65a4.jpg",
+        "alt": "AI Video Creation",
+        "nw": 0,
+        "nh": 0,
+        "cw": 323,
+        "ch": 170,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/graphic-designing-409a14ed.jpg",
+        "alt": "Graphic Designing",
+        "nw": 0,
+        "nh": 0,
+        "cw": 323,
+        "ch": 170,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/seo-branding-44a224cc.jpg",
+        "alt": "SEO & Branding",
+        "nw": 0,
+        "nh": 0,
+        "cw": 323,
+        "ch": 170,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/website-development-342a4607.jpg",
+        "alt": "Website Development",
+        "nw": 0,
+        "nh": 0,
+        "cw": 323,
+        "ch": 170,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/project-maa-mansa-1-daeed12c.jpg",
+        "alt": "Maa Mansa Devi Glass Works home page with windows and doors slider",
+        "nw": 0,
+        "nh": 0,
+        "cw": 327,
+        "ch": 213,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/project-maa-mansa-2-26a56384.jpg",
+        "alt": "Glass partition, shower enclosure and railing projects gallery",
+        "nw": 0,
+        "nh": 0,
+        "cw": 322,
+        "ch": 210,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/project-maa-mansa-3-3f062e27.jpg",
+        "alt": "About Maa Mansa Devi Glass Works company section",
+        "nw": 0,
+        "nh": 0,
+        "cw": 322,
+        "ch": 210,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/project-maa-mansa-4-50cba303.jpg",
+        "alt": "Services: glass partition, windows and doors, steel fabrication, ACP cladding",
+        "nw": 0,
+        "nh": 0,
+        "cw": 322,
+        "ch": 210,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/projects/proj_4.webp",
+        "alt": "Exotic Hair and Beauty Salon website preview",
+        "nw": 0,
+        "nh": 0,
+        "cw": 322,
+        "ch": 190,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/projects/proj_8.webp",
+        "alt": "Quizzy Class game preview",
+        "nw": 0,
+        "nh": 0,
+        "cw": 322,
+        "ch": 190,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/prompt-engineering-54cfa340.jpg",
+        "alt": "What Is Prompt Engineering? A Simple Guide",
+        "nw": 0,
+        "nh": 0,
+        "cw": 323,
+        "ch": 170,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/web-development-c6521885.jpg",
+        "alt": "How to Make a Website Without Coding",
+        "nw": 0,
+        "nh": 0,
+        "cw": 323,
+        "ch": 170,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/seo-branding-44a224cc.jpg",
+        "alt": "What Is SEO and How Does It Work: A Simple Guide",
+        "nw": 0,
+        "nh": 0,
+        "cw": 323,
+        "ch": 170,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/artificial-intelligence-95335f5c.jpg",
+        "alt": "What Is ChatGPT and How Does It Actually Work?",
+        "nw": 0,
+        "nh": 0,
+        "cw": 323,
+        "ch": 170,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/ai-video-creation-eb7d65a4.jpg",
+        "alt": "What Is the YouTube Algorithm and How It Works",
+        "nw": 0,
+        "nh": 0,
+        "cw": 323,
+        "ch": 170,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/graphic-designing-409a14ed.jpg",
+        "alt": "How to Make Your Own Chatbot With AI",
+        "nw": 0,
+        "nh": 0,
+        "cw": 323,
+        "ch": 170,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/digital-marketing-fce25b52.jpg",
+        "alt": "What Is Digital Marketing? A Simple Guide for Beginners",
+        "nw": 0,
+        "nh": 0,
+        "cw": 323,
+        "ch": 170,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/website-development-342a4607.jpg",
+        "alt": "Why Small Businesses in Kaithal Need a Website",
+        "nw": 0,
+        "nh": 0,
+        "cw": 323,
+        "ch": 170,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/naina-portrait-e085159d.jpg",
+        "alt": "About Naina Jangra: Website Builder & Social Media Manager in Kaithal",
+        "nw": 0,
+        "nh": 0,
+        "cw": 323,
+        "ch": 170,
+        "broken": false
+      }
+    ],
+    "brokenImgs": 0,
+    "textLen": 7662,
+    "entity": {
+      "nainaDevi": 0,
+      "nainaJangra": 8,
+      "both": 0,
+      "kaithal": 16,
+      "mdu": 3,
+      "zedgen": 0,
+      "webDeveloper": 5,
+      "digitalMarketer": 1,
+      "aiEnthusiast": 4,
+      "socialMediaManager": 1,
+      "websiteBuilder": 1
+    },
+    "rawUrlLinks": [],
+    "footerText": "Aspiring Web Developer | AI Enthusiast | Digital Creator. GitHub LinkedIn Instagram Email Privacy Policy © 2026 Naina Jangra. Aspiring Web Developer, AI Enthusiast & Digital Creator · Kaithal, Haryana, India.",
+    "scrollW": 1366,
+    "clientW": 1366,
+    "loadMs": 1172,
+    "consoleErrors": [],
+    "failed": []
+  },
+  "/about": {
+    "title": "About Naina Devi (Naina Jangra) | Web Developer & AI",
+    "lang": "en-IN",
+    "navLinks": [
+      "/",
+      "/about",
+      "/services",
+      "/skills",
+      "/journey",
+      "/projects",
+      "/blog",
+      "/contact",
+      "/privacy-policy"
+    ],
+    "allInternalCount": 10,
+    "heads": [
+      "H1:About Naina Jangra",
+      "H2:Turning ideas into digital reality",
+      "H2:My Goals",
+      "H2:Who is Naina Jangra?",
+      "H3:Location",
+      "H3:Education",
+      "H3:Currently learning",
+      "H3:Professional headline",
+      "H2:Education and learning journey",
+      "H3:BCA at MDU University",
+      "H3:School education",
+      "H3:Digital marketing with AI",
+      "H3:Hands-on learning",
+      "H2:Skills and areas of interest",
+      "H2:Verified projects",
+      "H3:Maa Mansa Devi Glass Works",
+      "H3:Exotic Hair and Beauty Salon",
+      "H3:Quizzy Class",
+      "H2:Official profiles",
+      "H2:Frequently asked questions about Naina Jangra",
+      "H3:Who is Naina Jangra?",
+      "H3:What is Naina Jangra studying?",
+      "H3:What does Naina Jangra do?",
+      "H3:What are Naina's skills?",
+      "H3:What projects has Naina created?",
+      "H3:What is Naina's educational background?",
+      "H3:Where is Naina Jangra from?",
+      "H3:Where can I see Naina's portfolio?",
+      "H2:"
+    ],
+    "h1": [
+      "About Naina Jangra"
+    ],
+    "imgs": [
+      {
+        "src": "data:image/webp;base64,UklGRv4hAQBXRUJQVlA4IPIhAQCQzAOdASpYAlgCPok6l0elIyIhK/JeGKARCU1GKUr",
+        "alt": "Naina Devi (Naina Jangra), aspiring web developer and AI enthusiast from Kaithal, Haryana",
+        "nw": 0,
+        "nh": 0,
+        "cw": 355,
+        "ch": 355,
+        "broken": true
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/perf/project-maa-mansa-1-daeed12c.jpg",
+        "alt": "Maa Mansa Devi Glass Works home page with windows and doors slider",
+        "nw": 0,
+        "nh": 0,
+        "cw": 295,
+        "ch": 200,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/projects/proj_4.webp",
+        "alt": "Exotic Hair and Beauty Salon website preview",
+        "nw": 0,
+        "nh": 0,
+        "cw": 295,
+        "ch": 200,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/projects/proj_8.webp",
+        "alt": "Quizzy Class game preview",
+        "nw": 0,
+        "nh": 0,
+        "cw": 295,
+        "ch": 200,
+        "broken": false
+      }
+    ],
+    "brokenImgs": 1,
+    "textLen": 6466,
+    "entity": {
+      "nainaDevi": 0,
+      "nainaJangra": 16,
+      "both": 0,
+      "kaithal": 12,
+      "mdu": 9,
+      "zedgen": 0,
+      "webDeveloper": 6,
+      "digitalMarketer": 0,
+      "aiEnthusiast": 6,
+      "socialMediaManager": 0,
+      "websiteBuilder": 0
+    },
+    "rawUrlLinks": [
+      "https://naina-jangra.vercel.app/",
+      "https://naina-jangra.vercel.app/"
+    ],
+    "footerText": "AboutProjectsBlogContactPrivacy Policy © 2026 Naina Jangra. Aspiring Web Developer, AI Enthusiast & Digital Creator · Kaithal, Haryana, India.",
+    "scrollW": 1366,
+    "clientW": 1366,
+    "loadMs": 1008,
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_INVALID_URL"
+    ],
+    "failed": [
+      "data:image/webp;base64,UklGRv4hAQBXRUJQVlA4IPIhAQCQzAOdASpYAlgCPok6l0elIyIhK/JeGKARCU1GKUr2OvLYxa17bVJkEuDcz/hqiVF9j/chG net::ERR_INVALID_URL"
+    ]
+  },
+  "/services": {
+    "title": "Services | Naina Devi (Naina Jangra) - Web & AI",
+    "lang": "en-IN",
+    "navLinks": [
+      "/",
+      "/about",
+      "/services",
+      "/skills",
+      "/journey",
+      "/projects",
+      "/blog",
+      "/contact",
+      "/privacy-policy"
+    ],
+    "allInternalCount": 9,
+    "heads": [
+      "H1:Services I Offer",
+      "H3:Web Development",
+      "H3:AI Chatbots & Tools",
+      "H3:Digital Marketing & SEO",
+      "H3:Social Media Management",
+      "H3:Content Creation",
+      "H3:Training & Guidance",
+      "H2:"
+    ],
+    "h1": [
+      "Services I Offer"
+    ],
+    "imgs": [],
+    "brokenImgs": 0,
+    "textLen": 2299,
+    "entity": {
+      "nainaDevi": 0,
+      "nainaJangra": 1,
+      "both": 0,
+      "kaithal": 3,
+      "mdu": 0,
+      "zedgen": 0,
+      "webDeveloper": 1,
+      "digitalMarketer": 0,
+      "aiEnthusiast": 1,
+      "socialMediaManager": 0,
+      "websiteBuilder": 0
+    },
+    "rawUrlLinks": [],
+    "footerText": "AboutProjectsBlogContactPrivacy Policy © 2026 Naina Jangra. Aspiring Web Developer, AI Enthusiast & Digital Creator · Kaithal, Haryana, India.",
+    "scrollW": 1366,
+    "clientW": 1366,
+    "loadMs": 846,
+    "consoleErrors": [],
+    "failed": []
+  },
+  "/skills": {
+    "title": "Skills | Naina Devi (Naina Jangra) - Web, AI & SEO",
+    "lang": "en-IN",
+    "navLinks": [
+      "/",
+      "/about",
+      "/services",
+      "/skills",
+      "/journey",
+      "/projects",
+      "/blog",
+      "/contact",
+      "/privacy-policy"
+    ],
+    "allInternalCount": 9,
+    "heads": [
+      "H1:Technical Skills",
+      "H3:React.js",
+      "H3:HTML & CSS",
+      "H3:JavaScript",
+      "H3:Node.js",
+      "H3:AI & Prompting",
+      "H3:Git & GitHub",
+      "H2:"
+    ],
+    "h1": [
+      "Technical Skills"
+    ],
+    "imgs": [],
+    "brokenImgs": 0,
+    "textLen": 1620,
+    "entity": {
+      "nainaDevi": 0,
+      "nainaJangra": 1,
+      "both": 0,
+      "kaithal": 1,
+      "mdu": 0,
+      "zedgen": 0,
+      "webDeveloper": 1,
+      "digitalMarketer": 0,
+      "aiEnthusiast": 1,
+      "socialMediaManager": 0,
+      "websiteBuilder": 0
+    },
+    "rawUrlLinks": [],
+    "footerText": "AboutProjectsBlogContactPrivacy Policy © 2026 Naina Jangra. Aspiring Web Developer, AI Enthusiast & Digital Creator · Kaithal, Haryana, India.",
+    "scrollW": 1366,
+    "clientW": 1366,
+    "loadMs": 977,
+    "consoleErrors": [],
+    "failed": []
+  },
+  "/journey": {
+    "title": "Journey | Naina Devi (Naina Jangra) - Education & AI",
+    "lang": "en-IN",
+    "navLinks": [
+      "/",
+      "/about",
+      "/services",
+      "/skills",
+      "/journey",
+      "/projects",
+      "/blog",
+      "/contact",
+      "/privacy-policy"
+    ],
+    "allInternalCount": 9,
+    "heads": [
+      "H1:Education & Experience",
+      "H3:Bachelor of Computer Applications (BCA)",
+      "H3:12th Grade — Medical Stream (CBSE)",
+      "H3:10th Grade (CBSE)",
+      "H3:AI-Powered Digital Marketing Certification",
+      "H3:Freelance Web Developer & Digital Marketer",
+      "H3:Self-Directed Learning Journey",
+      "H2:Certificates & Achievements",
+      "H3:AI-Powered Digital Marketing",
+      "H3:10th Grade — 94% (CBSE)",
+      "H3:12th Grade — 90% (CBSE)",
+      "H3:Web Development Projects",
+      "H3:AI Chatbot Development",
+      "H3:Social Media Management",
+      "H2:"
+    ],
+    "h1": [
+      "Education & Experience"
+    ],
+    "imgs": [],
+    "brokenImgs": 0,
+    "textLen": 2653,
+    "entity": {
+      "nainaDevi": 0,
+      "nainaJangra": 1,
+      "both": 0,
+      "kaithal": 8,
+      "mdu": 1,
+      "zedgen": 0,
+      "webDeveloper": 2,
+      "digitalMarketer": 1,
+      "aiEnthusiast": 1,
+      "socialMediaManager": 0,
+      "websiteBuilder": 0
+    },
+    "rawUrlLinks": [],
+    "footerText": "AboutProjectsBlogContactPrivacy Policy © 2026 Naina Jangra. Aspiring Web Developer, AI Enthusiast & Digital Creator · Kaithal, Haryana, India.",
+    "scrollW": 1366,
+    "clientW": 1366,
+    "loadMs": 1060,
+    "consoleErrors": [],
+    "failed": []
+  },
+  "/projects": {
+    "title": "Projects | Naina Devi (Naina Jangra) - Web & AI",
+    "lang": "en-IN",
+    "navLinks": [
+      "/",
+      "/about",
+      "/services",
+      "/skills",
+      "/journey",
+      "/projects",
+      "/blog",
+      "/contact",
+      "/privacy-policy"
+    ],
+    "allInternalCount": 9,
+    "heads": [
+      "H1:My creative projects",
+      "H3:Maa Mansa Devi Glass Works",
+      "H3:Exotic Hair & Beauty Salon",
+      "H3:Quizzy Class",
+      "H2:"
+    ],
+    "h1": [
+      "My creative projects"
+    ],
+    "imgs": [
+      {
+        "src": "data:image/webp;base64,UklGRu6gAABXRUJQVlA4IOKgAABwHgOdASpMBA0CPm0wlUikIqIuIxLMGcANiWdubwR",
+        "alt": "Maa Mansa Devi Glass Works screenshot",
+        "nw": 0,
+        "nh": 0,
+        "cw": 342,
+        "ch": 26,
+        "broken": true
+      },
+      {
+        "src": "data:image/webp;base64,UklGRharAABXRUJQVlA4IAqrAABwlgOdASpMBPcBPm0wlUgkIquppPG78XANiWdu0at",
+        "alt": "Exotic Salon screenshot",
+        "nw": 0,
+        "nh": 0,
+        "cw": 204,
+        "ch": 26,
+        "broken": true
+      },
+      {
+        "src": "data:image/webp;base64,UklGRs5UAABXRUJQVlA4IMJUAACwsgGdASrBBHgCPkkkkEYioiWhIlO5ELAJCWVu+A8",
+        "alt": "Quizzy Class screenshot",
+        "nw": 0,
+        "nh": 0,
+        "cw": 207,
+        "ch": 26,
+        "broken": true
+      }
+    ],
+    "brokenImgs": 3,
+    "textLen": 1014,
+    "entity": {
+      "nainaDevi": 0,
+      "nainaJangra": 1,
+      "both": 0,
+      "kaithal": 1,
+      "mdu": 0,
+      "zedgen": 0,
+      "webDeveloper": 1,
+      "digitalMarketer": 0,
+      "aiEnthusiast": 1,
+      "socialMediaManager": 0,
+      "websiteBuilder": 0
+    },
+    "rawUrlLinks": [
+      "https://maa-mansa-devi-glass-works.vercel.app\nClick to open · maa-mansa-devi-glass-works.vercel.app",
+      "https://exotic-salon.vercel.app\nClick to open · exotic-salon.vercel.app",
+      "https://crosswordmaster.ai.studio\nClick to open · crosswordmaster.ai.studio"
+    ],
+    "footerText": "AboutProjectsBlogContactPrivacy Policy © 2026 Naina Jangra. Aspiring Web Developer, AI Enthusiast & Digital Creator · Kaithal, Haryana, India.",
+    "scrollW": 1366,
+    "clientW": 1366,
+    "loadMs": 964,
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_INVALID_URL",
+      "Failed to load resource: net::ERR_INVALID_URL",
+      "Failed to load resource: net::ERR_INVALID_URL"
+    ],
+    "failed": [
+      "data:image/webp;base64,UklGRu6gAABXRUJQVlA4IOKgAABwHgOdASpMBA0CPm0wlUikIqIuIxLMGcANiWdubwRle5B+Q2m3qn2FwJvPk24zdmg08g+PP net::ERR_INVALID_URL",
+      "data:image/webp;base64,UklGRharAABXRUJQVlA4IAqrAABwlgOdASpMBPcBPm0wlUgkIquppPG78XANiWdu0atpwPkcr+ANo0czOlZvoGzrNJ6gC/63r net::ERR_INVALID_URL",
+      "data:image/webp;base64,UklGRs5UAABXRUJQVlA4IMJUAACwsgGdASrBBHgCPkkkkEYioiWhIlO5ELAJCWVu+A8I6BSYZQFT2fl/y78lGOfLH4D/D/s// net::ERR_INVALID_URL"
+    ]
+  },
+  "/blog": {
+    "title": "Blog | Naina Jangra - Digital Marketer & Web Developer",
+    "lang": "en-IN",
+    "navLinks": [
+      "/#home",
+      "/#about",
+      "/#goals",
+      "/#services",
+      "/#skills",
+      "/#journey",
+      "/#projects",
+      "/blog",
+      "/#contact",
+      "/privacy-policy"
+    ],
+    "allInternalCount": 27,
+    "heads": [
+      "H1:Ideas, guides & honest lessons",
+      "H3:Simple ideas for building online.",
+      "H2:How I Built a School Website Using Vibe Coding",
+      "H2:Popular Posts",
+      "H2:Latest articles",
+      "H3:What Is Prompt Engineering? A Simple Guide",
+      "H3:How to Make a Website Without Coding",
+      "H3:What Is SEO and How Does It Work: A Simple Guide",
+      "H3:What Is ChatGPT and How Does It Actually Work?",
+      "H3:What Is the YouTube Algorithm and How It Works",
+      "H3:How to Make Your Own Chatbot With AI",
+      "H3:What Is Digital Marketing? A Simple Guide for Beginners",
+      "H3:Why Small Businesses in Kaithal Need a Website",
+      "H3:About Naina Jangra: Website Builder & Social Media Manager in Kaithal"
+    ],
+    "h1": [
+      "Ideas, guides & honest lessons"
+    ],
+    "imgs": [
+      {
+        "src": "https://ffughegviaujhdatcmtt.supabase.co/storage/v1/object/public/media/blog/1797084348918",
+        "alt": "How I Built a School Website Using Vibe Coding — featured image",
+        "nw": 605,
+        "nh": 330,
+        "cw": 348,
+        "ch": 433,
+        "broken": false
+      },
+      {
+        "src": "https://ffughegviaujhdatcmtt.supabase.co/storage/v1/object/public/media/blog/1797066905367",
+        "alt": "What Is Prompt Engineering? A Simple Guide — featured image",
+        "nw": 1200,
+        "nh": 628,
+        "cw": 370,
+        "ch": 208,
+        "broken": false
+      },
+      {
+        "src": "https://ffughegviaujhdatcmtt.supabase.co/storage/v1/object/public/media/blog/1797066888478",
+        "alt": "How to Make a Website Without Coding — featured image",
+        "nw": 596,
+        "nh": 335,
+        "cw": 370,
+        "ch": 208,
+        "broken": false
+      },
+      {
+        "src": "https://ffughegviaujhdatcmtt.supabase.co/storage/v1/object/public/media/blog/1797067044823",
+        "alt": "What Is SEO and How Does It Work: A Simple Guide — featured image",
+        "nw": 1774,
+        "nh": 887,
+        "cw": 370,
+        "ch": 208,
+        "broken": false
+      },
+      {
+        "src": "https://ffughegviaujhdatcmtt.supabase.co/storage/v1/object/public/media/blog/1797067382187",
+        "alt": "What Is ChatGPT and How Does It Actually Work? — featured image",
+        "nw": 738,
+        "nh": 414,
+        "cw": 370,
+        "ch": 208,
+        "broken": false
+      },
+      {
+        "src": "https://ffughegviaujhdatcmtt.supabase.co/storage/v1/object/public/media/blog/1797067270977",
+        "alt": "What Is the YouTube Algorithm and How It Works — featured image",
+        "nw": 1184,
+        "nh": 666,
+        "cw": 370,
+        "ch": 208,
+        "broken": false
+      },
+      {
+        "src": "https://ffughegviaujhdatcmtt.supabase.co/storage/v1/object/public/media/blog/1797067450466",
+        "alt": "How to Make Your Own Chatbot With AI — featured image",
+        "nw": 738,
+        "nh": 387,
+        "cw": 370,
+        "ch": 208,
+        "broken": false
+      },
+      {
+        "src": "https://ffughegviaujhdatcmtt.supabase.co/storage/v1/object/public/media/blog/1797067515389",
+        "alt": "What Is Digital Marketing? A Simple Guide for Beginners — featured image",
+        "nw": 0,
+        "nh": 0,
+        "cw": 370,
+        "ch": 208,
+        "broken": false
+      },
+      {
+        "src": "https://ffughegviaujhdatcmtt.supabase.co/storage/v1/object/public/media/blog/1797084146797",
+        "alt": "Why Small Businesses in Kaithal Need a Website — featured image",
+        "nw": 0,
+        "nh": 0,
+        "cw": 370,
+        "ch": 208,
+        "broken": false
+      },
+      {
+        "src": "https://ffughegviaujhdatcmtt.supabase.co/storage/v1/object/public/media/blog/1797084239391",
+        "alt": "About Naina Jangra: Website Builder & Social Media Manager in Kaithal — featured image",
+        "nw": 0,
+        "nh": 0,
+        "cw": 370,
+        "ch": 208,
+        "broken": false
+      }
+    ],
+    "brokenImgs": 0,
+    "textLen": 3429,
+    "entity": {
+      "nainaDevi": 0,
+      "nainaJangra": 14,
+      "both": 0,
+      "kaithal": 7,
+      "mdu": 0,
+      "zedgen": 0,
+      "webDeveloper": 1,
+      "digitalMarketer": 0,
+      "aiEnthusiast": 1,
+      "socialMediaManager": 2,
+      "websiteBuilder": 2
+    },
+    "rawUrlLinks": [],
+    "footerText": "About Projects Blog Contact Privacy Policy © 2026 Naina Jangra. Aspiring Web Developer, AI Enthusiast & Digital Creator · Kaithal, Haryana, India.",
+    "scrollW": 1366,
+    "clientW": 1366,
+    "loadMs": 1723,
+    "consoleErrors": [],
+    "failed": []
+  },
+  "/blog/what-is-seo-and-how-does-it-work-a-simple-guide": {
+    "title": "What Is SEO and How Does It Work: A Simple Guide",
+    "lang": "en-IN",
+    "navLinks": [
+      "/#home",
+      "/#about",
+      "/#goals",
+      "/#services",
+      "/#skills",
+      "/#journey",
+      "/#projects",
+      "/blog",
+      "/#contact",
+      "/privacy-policy"
+    ],
+    "allInternalCount": 17,
+    "heads": [
+      "H1:What Is SEO and How Does It Work: A Simple Guide",
+      "H3:Related Articles"
+    ],
+    "h1": [
+      "What Is SEO and How Does It Work: A Simple Guide"
+    ],
+    "imgs": [
+      {
+        "src": "https://ffughegviaujhdatcmtt.supabase.co/storage/v1/object/public/media/blog/1797067044823",
+        "alt": "What Is SEO and How Does It Work: A Simple Guide — featured image",
+        "nw": 1774,
+        "nh": 887,
+        "cw": 1080,
+        "ch": 630,
+        "broken": false
+      },
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/blog/naina-portrait.webp",
+        "alt": "Naina Devi (Naina Jangra), aspiring web developer and AI enthusiast",
+        "nw": 600,
+        "nh": 600,
+        "cw": 72,
+        "ch": 72,
+        "broken": false
+      },
+      {
+        "src": "https://ffughegviaujhdatcmtt.supabase.co/storage/v1/object/public/media/blog/1797067270977",
+        "alt": "What Is the YouTube Algorithm and How It Works — featured image",
+        "nw": 1184,
+        "nh": 666,
+        "cw": 343,
+        "ch": 193,
+        "broken": false
+      },
+      {
+        "src": "https://ffughegviaujhdatcmtt.supabase.co/storage/v1/object/public/media/blog/1797067515389",
+        "alt": "What Is Digital Marketing? A Simple Guide for Beginners — featured image",
+        "nw": 547,
+        "nh": 365,
+        "cw": 343,
+        "ch": 193,
+        "broken": false
+      }
+    ],
+    "brokenImgs": 0,
+    "textLen": 1483,
+    "entity": {
+      "nainaDevi": 0,
+      "nainaJangra": 5,
+      "both": 0,
+      "kaithal": 3,
+      "mdu": 1,
+      "zedgen": 0,
+      "webDeveloper": 2,
+      "digitalMarketer": 0,
+      "aiEnthusiast": 1,
+      "socialMediaManager": 0,
+      "websiteBuilder": 0
+    },
+    "rawUrlLinks": [],
+    "footerText": "About Projects Blog Contact Privacy Policy © 2026 Naina Jangra. Aspiring Web Developer, AI Enthusiast & Digital Creator · Kaithal, Haryana, India.",
+    "scrollW": 1366,
+    "clientW": 1366,
+    "loadMs": 1074,
+    "consoleErrors": [],
+    "failed": []
+  },
+  "/contact": {
+    "title": "Contact | Naina Devi (Naina Jangra)",
+    "lang": "en-IN",
+    "navLinks": [
+      "/",
+      "/about",
+      "/services",
+      "/skills",
+      "/journey",
+      "/projects",
+      "/blog",
+      "/contact",
+      "/privacy-policy"
+    ],
+    "allInternalCount": 9,
+    "heads": [
+      "H1:Let's get in contact",
+      "H3:Call",
+      "H3:WhatsApp",
+      "H3:GitHub",
+      "H3:LinkedIn",
+      "H3:Ask a question",
+      "H2:"
+    ],
+    "h1": [
+      "Let's get in contact"
+    ],
+    "imgs": [
+      {
+        "src": "https://naina-jangra.vercel.app/assets/images/contact.webp",
+        "alt": "Contact illustration",
+        "nw": 460,
+        "nh": 460,
+        "cw": 340,
+        "ch": 340,
+        "broken": false
+      }
+    ],
+    "brokenImgs": 0,
+    "textLen": 778,
+    "entity": {
+      "nainaDevi": 0,
+      "nainaJangra": 1,
+      "both": 0,
+      "kaithal": 1,
+      "mdu": 0,
+      "zedgen": 0,
+      "webDeveloper": 1,
+      "digitalMarketer": 0,
+      "aiEnthusiast": 1,
+      "socialMediaManager": 0,
+      "websiteBuilder": 0
+    },
+    "rawUrlLinks": [],
+    "footerText": "AboutProjectsBlogContactPrivacy Policy © 2026 Naina Jangra. Aspiring Web Developer, AI Enthusiast & Digital Creator · Kaithal, Haryana, India.",
+    "scrollW": 1366,
+    "clientW": 1366,
+    "loadMs": 745,
+    "consoleErrors": [],
+    "failed": []
+  },
+  "/privacy": {
+    "title": "Privacy Policy | Naina Devi (Naina Jangra)",
+    "lang": "en-IN",
+    "navLinks": [
+      "/",
+      "/about",
+      "/projects",
+      "/blog",
+      "/contact",
+      "/privacy",
+      "/privacy-policy"
+    ],
+    "allInternalCount": 7,
+    "heads": [
+      "H1:Privacy Policy",
+      "H2:Information We Collect",
+      "H2:How We Use Your Information",
+      "H2:Analytics & Cookies",
+      "H2:AI Blog Agent",
+      "H2:Contact"
+    ],
+    "h1": [
+      "Privacy Policy"
+    ],
+    "imgs": [],
+    "brokenImgs": 0,
+    "textLen": 2180,
+    "entity": {
+      "nainaDevi": 0,
+      "nainaJangra": 2,
+      "both": 0,
+      "kaithal": 2,
+      "mdu": 0,
+      "zedgen": 0,
+      "webDeveloper": 2,
+      "digitalMarketer": 0,
+      "aiEnthusiast": 2,
+      "socialMediaManager": 0,
+      "websiteBuilder": 0
+    },
+    "rawUrlLinks": [],
+    "footerText": "Aspiring Web Developer | AI Enthusiast | Digital Creator. About Projects Blog Contact Portfolio Privacy Privacy Policy © 2026 Naina Jangra. Aspiring Web Developer, AI Enthusiast & Digital Creator · Kaithal, Haryana, India.",
+    "scrollW": 1366,
+    "clientW": 1366,
+    "loadMs": 1072,
+    "consoleErrors": [],
+    "failed": []
+  }
+}

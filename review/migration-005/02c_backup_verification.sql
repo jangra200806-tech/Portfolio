@@ -319,3 +319,4 @@ WHERE table_schema = 'public'
   AND table_name = 'blog_posts_005_backup'
   AND grantee IN ('anon', 'authenticated')
 ORDER BY grantee, privilege_type;
+m

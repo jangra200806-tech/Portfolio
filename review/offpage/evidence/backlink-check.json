@@ -1,0 +1,64 @@
+{
+  "checkedAt": "2026-12-24T04:59:27.069Z",
+  "note": "HTTP 401/403/429/999 means automated access is blocked; it is not proof of a broken link. A 2xx profile page does not by itself prove the target link is present or followed. Verify profile-field links manually while logged in.",
+  "results": [
+    {
+      "websiteName": "GitHub — Profile",
+      "requestedUrl": "https://github.com/jangra200806-tech",
+      "status": 200,
+      "finalUrl": "https://github.com/jangra200806-tech",
+      "reachable": true,
+      "classification": "reachable",
+      "title": "jangra200806-tech (Naina) · GitHub",
+      "containsPortfolioDomain": true,
+      "length": 177923,
+      "ms": 834,
+      "error": null
+    },
+    {
+      "websiteName": "GitHub — Portfolio repository homepage",
+      "requestedUrl": "https://github.com/jangra200806-tech/Portfolio",
+      "status": 200,
+      "finalUrl": "https://github.com/jangra200806-tech/Portfolio",
+      "reachable": true,
+      "classification": "reachable",
+      "title": "GitHub - jangra200806-tech/Portfolio: PORTFOLIO · GitHub",
+      "containsPortfolioDomain": true,
+      "length": 338967,
+      "ms": 794,
+      "error": null
+    },
+    {
+      "websiteName": "Medium — Profile/About",
+      "requestedUrl": "https://medium.com/@jangra200806/about",
+      "status": 403,
+      "finalUrl": "https://medium.com/@jangra200806/about",
+      "reachable": false,
+      "classification": "manual verification required (anti-bot/access block)",
+      "title": "Attention Required! | Cloudflare",
+      "containsPortfolioDomain": false,
+      "length": 5572,
+      "ms": 68,
+      "error": null
+    },
+    {
+      "websiteName": "Hashnode — Profile",
+      "requestedUrl": "https://hashnode.com/@NainaJangra",
+      "status": 200,
+      "finalUrl": "https://hashnode.com/@NainaJangra",
+      "reachable": true,
+      "classification": "reachable",
+      "title": "Naina (@NainaJangra) | Hashnode",
+      "containsPortfolioDomain": true,
+      "length": 108035,
+      "ms": 656,
+      "error": null
+    }
+  ],
+  "summary": {
+    "urlsChecked": 4,
+    "reachable": 3,
+    "blockedManual": 1,
+    "brokenOrError": 0
+  }
+}

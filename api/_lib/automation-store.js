@@ -1,5 +1,5 @@
 /**
- * Durable history persistence for the daily Blogger automation.
+ * Durable history persistence for the scheduled Blogger automation.
  *
  * Preferred backend: Supabase public.site_settings row (id = 1), ai_agent field.
  * The field is written as JSONB or TEXT and verified by readback. When Supabase
@@ -129,9 +129,11 @@ function normalizeState(raw) {
     enabled: state.enabled !== undefined ? state.enabled : true,
     autopublish: true,
     per_day: 1,
+    per_week: 4,
+    publish_days_ist: ['Monday', 'Wednesday', 'Friday', 'Sunday'],
     timezone: 'Asia/Kolkata',
     time: '10:30',
-    cron_schedule_utc: '0 5 * * *',
+    cron_schedule_utc: '0 5 * * 1,3,5,0',
     history: history.slice(-HISTORY_LIMIT),
     logs: logs.slice(-LOG_LIMIT),
   };

@@ -1,0 +1,183 @@
+{
+  "home-mobile": {
+    "url": "https://naina-jangra.vercel.app/",
+    "fetchTime": "2026-12-24T15:03:44.808Z",
+    "categories": {
+      "performance": 85,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "FCP": "2.2 s",
+      "LCP": "2.4 s",
+      "TBT": "420 ms",
+      "CLS": "0.001",
+      "SI": "2.6 s",
+      "TTFB": "Root document took 40 ms"
+    },
+    "lcpElement": null,
+    "failures": [
+      "first-contentful-paint (0.77) 2.2 s",
+      "total-blocking-time (0.65) 420 ms",
+      "max-potential-fid (0.02) 700 ms",
+      "mainthread-work-breakdown (0) 3.4 s",
+      "cache-insight (0.5) Est savings of 0 KiB",
+      "network-dependency-tree-insight (0) "
+    ],
+    "opportunities": [],
+    "diagnostics": [
+      "total-byte-weight=Total size was 149 KiB",
+      "mainthread-work-breakdown=3.4 s",
+      "bootup-time=0.1 s"
+    ]
+  },
+  "blog-article-mobile": {
+    "url": "https://naina-jangra.vercel.app/blog/what-is-seo-and-how-does-it-work-a-simple-guide",
+    "fetchTime": "2026-12-24T15:04:02.831Z",
+    "categories": {
+      "performance": 66,
+      "accessibility": 94,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "FCP": "2.2 s",
+      "LCP": "9.7 s",
+      "TBT": "0 ms",
+      "CLS": "0",
+      "SI": "6.6 s",
+      "TTFB": "Root document took 630 ms"
+    },
+    "lcpElement": null,
+    "failures": [
+      "first-contentful-paint (0.77) 2.2 s",
+      "largest-contentful-paint (0) 9.7 s",
+      "speed-index (0.37) 6.6 s",
+      "server-response-time (0) Root document took 630 ms",
+      "interactive (0.28) 9.8 s",
+      "color-contrast (0) ",
+      "heading-order (0) ",
+      "cache-insight (0) Est savings of 1,205 KiB",
+      "document-latency-insight (0) Est savings of 530 ms",
+      "image-delivery-insight (0) Est savings of 1,390 KiB",
+      "lcp-breakdown-insight (0) ",
+      "network-dependency-tree-insight (0) ",
+      "render-blocking-insight (0) Est savings of 520 ms"
+    ],
+    "opportunities": [
+      "server-response-time: Reduce initial server response time — save 528ms / 0KB"
+    ],
+    "diagnostics": [
+      "total-byte-weight=Total size was 1,607 KiB",
+      "mainthread-work-breakdown=1.8 s",
+      "bootup-time=0.1 s"
+    ]
+  },
+  "blog-index-mobile": {
+    "url": "https://naina-jangra.vercel.app/blog",
+    "fetchTime": "2026-12-24T15:04:25.353Z",
+    "categories": {
+      "performance": 99,
+      "accessibility": 96,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "FCP": "1.8 s",
+      "LCP": "1.8 s",
+      "TBT": "0 ms",
+      "CLS": "0",
+      "SI": "1.9 s",
+      "TTFB": "Root document took 30 ms"
+    },
+    "lcpElement": null,
+    "failures": [
+      "color-contrast (0) ",
+      "unused-javascript (0.5) Est savings of 75 KiB",
+      "cache-insight (0.5) Est savings of 1,284 KiB",
+      "image-delivery-insight (0.5) Est savings of 1,430 KiB",
+      "network-dependency-tree-insight (0) ",
+      "render-blocking-insight (0) Est savings of 550 ms"
+    ],
+    "opportunities": [
+      "unused-javascript: Reduce unused JavaScript — save 0ms / 75KB"
+    ],
+    "diagnostics": [
+      "total-byte-weight=Total size was 1,680 KiB",
+      "mainthread-work-breakdown=2.0 s",
+      "bootup-time=0.1 s",
+      "unused-javascript=Est savings of 75 KiB"
+    ]
+  },
+  "about-mobile": {
+    "url": "https://naina-jangra.vercel.app/about",
+    "fetchTime": "2026-12-24T15:04:41.979Z",
+    "categories": {
+      "performance": 100,
+      "accessibility": 96,
+      "best-practices": 96,
+      "seo": 92
+    },
+    "metrics": {
+      "FCP": "1.3 s",
+      "LCP": "1.3 s",
+      "TBT": "70 ms",
+      "CLS": "0.03",
+      "SI": "1.3 s",
+      "TTFB": "Root document took 30 ms"
+    },
+    "lcpElement": null,
+    "failures": [
+      "max-potential-fid (0.29) 330 ms",
+      "errors-in-console (0) ",
+      "color-contrast (0) ",
+      "unused-javascript (0.5) Est savings of 75 KiB",
+      "link-text (0) 2 links found",
+      "cache-insight (0.5) Est savings of 0 KiB",
+      "network-dependency-tree-insight (0) "
+    ],
+    "opportunities": [
+      "unused-javascript: Reduce unused JavaScript — save 0ms / 75KB"
+    ],
+    "diagnostics": [
+      "total-byte-weight=Total size was 49 KiB",
+      "mainthread-work-breakdown=1.7 s",
+      "bootup-time=0.1 s",
+      "unused-javascript=Est savings of 75 KiB"
+    ]
+  },
+  "home-desktop": {
+    "url": "https://naina-jangra.vercel.app/",
+    "fetchTime": "2026-12-24T15:04:57.093Z",
+    "categories": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "FCP": "0.4 s",
+      "LCP": "0.5 s",
+      "TBT": "0 ms",
+      "CLS": "0.002",
+      "SI": "0.6 s",
+      "TTFB": "Root document took 40 ms"
+    },
+    "lcpElement": null,
+    "failures": [
+      "unused-javascript (0.5) Est savings of 75 KiB",
+      "cache-insight (0.5) Est savings of 0 KiB",
+      "network-dependency-tree-insight (0) "
+    ],
+    "opportunities": [
+      "unused-javascript: Reduce unused JavaScript — save 0ms / 75KB"
+    ],
+    "diagnostics": [
+      "total-byte-weight=Total size was 149 KiB",
+      "mainthread-work-breakdown=0.7 s",
+      "bootup-time=0.0 s",
+      "unused-javascript=Est savings of 75 KiB"
+    ]
+  }
+}

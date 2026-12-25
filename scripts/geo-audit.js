@@ -110,6 +110,7 @@ const PAGES = [
   { file: 'projects/index.html', url: `${BASE}/projects`, pageType: 'WebPage', breadcrumb: true },
   { file: 'contact/index.html', url: `${BASE}/contact`, pageType: 'WebPage', breadcrumb: true },
   { file: 'privacy.html', url: `${BASE}/privacy`, pageType: 'WebPage', breadcrumb: true },
+  { file: 'privacy-policy.html', url: `${BASE}/privacy-policy`, pageType: 'WebPage', breadcrumb: true },
 ];
 
 const EXPECTED_FAQ = [

@@ -1,0 +1,1690 @@
+{
+  "auditedAt": "2026-12-22T17:51:11.890Z",
+  "base": "https://naina-jangra.vercel.app",
+  "summary": {
+    "pagesChecked": 19,
+    "checksPassed": 162,
+    "checksFailed": 0,
+    "internalUrlsChecked": 63,
+    "brokenInternalUrls": 0,
+    "externalLinksFound": 42,
+    "sitemapUrlCount": 19
+  },
+  "checks": [
+    {
+      "name": "Sitemap returns 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "Robots returns 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "llms.txt returns 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "All sitemap URLs return 200",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Sitemap uses production domain only",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Robots declares production sitemap",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Robots disallows /admin and /api/",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "robots.txt includes core AI crawler groups",
+      "pass": true,
+      "detail": "Googlebot, Bingbot, OAI-SearchBot, GPTBot, PerplexityBot, ClaudeBot, Applebot"
+    },
+    {
+      "name": "/: 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/: self canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/ vs https://naina-jangra.vercel.app/"
+    },
+    {
+      "name": "/: og:url matches canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/ vs https://naina-jangra.vercel.app/"
+    },
+    {
+      "name": "/: title 10-65 chars",
+      "pass": true,
+      "detail": "54: Naina Devi (Naina Jangra) | Web Developer & AI Creator"
+    },
+    {
+      "name": "/: description 70-170 chars",
+      "pass": true,
+      "detail": "144"
+    },
+    {
+      "name": "/: indexable robots meta",
+      "pass": true,
+      "detail": "index,follow,max-image-preview:large"
+    },
+    {
+      "name": "/: has one h1",
+      "pass": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "/: valid JSON-LD present",
+      "pass": true,
+      "detail": "1 block(s)"
+    },
+    {
+      "name": "/about: 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/about: self canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/about vs https://naina-jangra.vercel.app/about"
+    },
+    {
+      "name": "/about: og:url matches canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/about vs https://naina-jangra.vercel.app/about"
+    },
+    {
+      "name": "/about: title 10-65 chars",
+      "pass": true,
+      "detail": "52: About Naina Devi (Naina Jangra) | Web Developer & AI"
+    },
+    {
+      "name": "/about: description 70-170 chars",
+      "pass": true,
+      "detail": "145"
+    },
+    {
+      "name": "/about: indexable robots meta",
+      "pass": true,
+      "detail": "index,follow,max-image-preview:large"
+    },
+    {
+      "name": "/about: has one h1",
+      "pass": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "/about: valid JSON-LD present",
+      "pass": true,
+      "detail": "1 block(s)"
+    },
+    {
+      "name": "/services: 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/services: self canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/services vs https://naina-jangra.vercel.app/services"
+    },
+    {
+      "name": "/services: og:url matches canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/services vs https://naina-jangra.vercel.app/services"
+    },
+    {
+      "name": "/services: title 10-65 chars",
+      "pass": true,
+      "detail": "47: Services | Naina Devi (Naina Jangra) - Web & AI"
+    },
+    {
+      "name": "/services: description 70-170 chars",
+      "pass": true,
+      "detail": "151"
+    },
+    {
+      "name": "/services: indexable robots meta",
+      "pass": true,
+      "detail": "index,follow,max-image-preview:large"
+    },
+    {
+      "name": "/services: has one h1",
+      "pass": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "/services: valid JSON-LD present",
+      "pass": true,
+      "detail": "1 block(s)"
+    },
+    {
+      "name": "/skills: 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/skills: self canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/skills vs https://naina-jangra.vercel.app/skills"
+    },
+    {
+      "name": "/skills: og:url matches canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/skills vs https://naina-jangra.vercel.app/skills"
+    },
+    {
+      "name": "/skills: title 10-65 chars",
+      "pass": true,
+      "detail": "50: Skills | Naina Devi (Naina Jangra) - Web, AI & SEO"
+    },
+    {
+      "name": "/skills: description 70-170 chars",
+      "pass": true,
+      "detail": "146"
+    },
+    {
+      "name": "/skills: indexable robots meta",
+      "pass": true,
+      "detail": "index,follow,max-image-preview:large"
+    },
+    {
+      "name": "/skills: has one h1",
+      "pass": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "/skills: valid JSON-LD present",
+      "pass": true,
+      "detail": "1 block(s)"
+    },
+    {
+      "name": "/journey: 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/journey: self canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/journey vs https://naina-jangra.vercel.app/journey"
+    },
+    {
+      "name": "/journey: og:url matches canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/journey vs https://naina-jangra.vercel.app/journey"
+    },
+    {
+      "name": "/journey: title 10-65 chars",
+      "pass": true,
+      "detail": "52: Journey | Naina Devi (Naina Jangra) - Education & AI"
+    },
+    {
+      "name": "/journey: description 70-170 chars",
+      "pass": true,
+      "detail": "151"
+    },
+    {
+      "name": "/journey: indexable robots meta",
+      "pass": true,
+      "detail": "index,follow,max-image-preview:large"
+    },
+    {
+      "name": "/journey: has one h1",
+      "pass": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "/journey: valid JSON-LD present",
+      "pass": true,
+      "detail": "1 block(s)"
+    },
+    {
+      "name": "/projects: 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/projects: self canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/projects vs https://naina-jangra.vercel.app/projects"
+    },
+    {
+      "name": "/projects: og:url matches canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/projects vs https://naina-jangra.vercel.app/projects"
+    },
+    {
+      "name": "/projects: title 10-65 chars",
+      "pass": true,
+      "detail": "47: Projects | Naina Devi (Naina Jangra) - Web & AI"
+    },
+    {
+      "name": "/projects: description 70-170 chars",
+      "pass": true,
+      "detail": "148"
+    },
+    {
+      "name": "/projects: indexable robots meta",
+      "pass": true,
+      "detail": "index,follow,max-image-preview:large"
+    },
+    {
+      "name": "/projects: has one h1",
+      "pass": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "/projects: valid JSON-LD present",
+      "pass": true,
+      "detail": "1 block(s)"
+    },
+    {
+      "name": "/blog: 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/blog: self canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/blog vs https://naina-jangra.vercel.app/blog"
+    },
+    {
+      "name": "/blog: og:url matches canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/blog vs https://naina-jangra.vercel.app/blog"
+    },
+    {
+      "name": "/blog: title 10-65 chars",
+      "pass": true,
+      "detail": "54: Blog | Naina Jangra - Digital Marketer & Web Developer"
+    },
+    {
+      "name": "/blog: description 70-170 chars",
+      "pass": true,
+      "detail": "135"
+    },
+    {
+      "name": "/blog: indexable robots meta",
+      "pass": true,
+      "detail": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+    },
+    {
+      "name": "/blog: has one h1",
+      "pass": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "/blog: valid JSON-LD present",
+      "pass": true,
+      "detail": "1 block(s)"
+    },
+    {
+      "name": "/contact: 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/contact: self canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/contact vs https://naina-jangra.vercel.app/contact"
+    },
+    {
+      "name": "/contact: og:url matches canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/contact vs https://naina-jangra.vercel.app/contact"
+    },
+    {
+      "name": "/contact: title 10-65 chars",
+      "pass": true,
+      "detail": "35: Contact | Naina Devi (Naina Jangra)"
+    },
+    {
+      "name": "/contact: description 70-170 chars",
+      "pass": true,
+      "detail": "152"
+    },
+    {
+      "name": "/contact: indexable robots meta",
+      "pass": true,
+      "detail": "index,follow,max-image-preview:large"
+    },
+    {
+      "name": "/contact: has one h1",
+      "pass": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "/contact: valid JSON-LD present",
+      "pass": true,
+      "detail": "1 block(s)"
+    },
+    {
+      "name": "/privacy: 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/privacy: self canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/privacy vs https://naina-jangra.vercel.app/privacy"
+    },
+    {
+      "name": "/privacy: og:url matches canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/privacy vs https://naina-jangra.vercel.app/privacy"
+    },
+    {
+      "name": "/privacy: title 10-65 chars",
+      "pass": true,
+      "detail": "42: Privacy Policy | Naina Devi (Naina Jangra)"
+    },
+    {
+      "name": "/privacy: description 70-170 chars",
+      "pass": true,
+      "detail": "155"
+    },
+    {
+      "name": "/privacy: indexable robots meta",
+      "pass": true,
+      "detail": "index,follow,max-image-preview:large"
+    },
+    {
+      "name": "/privacy: has one h1",
+      "pass": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "/privacy: valid JSON-LD present",
+      "pass": true,
+      "detail": "1 block(s)"
+    },
+    {
+      "name": "/blog/how-i-built-a-school-website-using-vibe-coding: 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/blog/how-i-built-a-school-website-using-vibe-coding: self canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/blog/how-i-built-a-school-website-using-vibe-coding vs https://naina-jangra.vercel.app/blog/how-i-built-a-school-website-using-vibe-coding"
+    },
+    {
+      "name": "/blog/how-i-built-a-school-website-using-vibe-coding: og:url matches canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/blog/how-i-built-a-school-website-using-vibe-coding vs https://naina-jangra.vercel.app/blog/how-i-built-a-school-website-using-vibe-coding"
+    },
+    {
+      "name": "/blog/how-i-built-a-school-website-using-vibe-coding: title 10-65 chars",
+      "pass": true,
+      "detail": "46: How I Built a School Website Using Vibe Coding"
+    },
+    {
+      "name": "/blog/how-i-built-a-school-website-using-vibe-coding: description 70-170 chars",
+      "pass": true,
+      "detail": "104"
+    },
+    {
+      "name": "/blog/how-i-built-a-school-website-using-vibe-coding: indexable robots meta",
+      "pass": true,
+      "detail": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+    },
+    {
+      "name": "/blog/how-i-built-a-school-website-using-vibe-coding: has one h1",
+      "pass": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "/blog/how-i-built-a-school-website-using-vibe-coding: valid JSON-LD present",
+      "pass": true,
+      "detail": "1 block(s)"
+    },
+    {
+      "name": "/blog/about-naina-jangra-website-builder-social-media-manager-in-kaithal: 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/blog/about-naina-jangra-website-builder-social-media-manager-in-kaithal: self canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/blog/about-naina-jangra-website-builder-social-media-manager-in-kaithal vs https://naina-jangra.vercel.app/blog/about-naina-jangra-website-builder-social-media-manager-in-kaithal"
+    },
+    {
+      "name": "/blog/about-naina-jangra-website-builder-social-media-manager-in-kaithal: og:url matches canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/blog/about-naina-jangra-website-builder-social-media-manager-in-kaithal vs https://naina-jangra.vercel.app/blog/about-naina-jangra-website-builder-social-media-manager-in-kaithal"
+    },
+    {
+      "name": "/blog/about-naina-jangra-website-builder-social-media-manager-in-kaithal: title 10-65 chars",
+      "pass": true,
+      "detail": "59: About Naina Jangra: Website Builder & Social Media Manager…"
+    },
+    {
+      "name": "/blog/about-naina-jangra-website-builder-social-media-manager-in-kaithal: description 70-170 chars",
+      "pass": true,
+      "detail": "89"
+    },
+    {
+      "name": "/blog/about-naina-jangra-website-builder-social-media-manager-in-kaithal: indexable robots meta",
+      "pass": true,
+      "detail": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+    },
+    {
+      "name": "/blog/about-naina-jangra-website-builder-social-media-manager-in-kaithal: has one h1",
+      "pass": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "/blog/about-naina-jangra-website-builder-social-media-manager-in-kaithal: valid JSON-LD present",
+      "pass": true,
+      "detail": "1 block(s)"
+    },
+    {
+      "name": "/blog/why-small-businesses-in-kaithal-need-a-website: 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/blog/why-small-businesses-in-kaithal-need-a-website: self canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/blog/why-small-businesses-in-kaithal-need-a-website vs https://naina-jangra.vercel.app/blog/why-small-businesses-in-kaithal-need-a-website"
+    },
+    {
+      "name": "/blog/why-small-businesses-in-kaithal-need-a-website: og:url matches canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/blog/why-small-businesses-in-kaithal-need-a-website vs https://naina-jangra.vercel.app/blog/why-small-businesses-in-kaithal-need-a-website"
+    },
+    {
+      "name": "/blog/why-small-businesses-in-kaithal-need-a-website: title 10-65 chars",
+      "pass": true,
+      "detail": "46: Why Small Businesses in Kaithal Need a Website"
+    },
+    {
+      "name": "/blog/why-small-businesses-in-kaithal-need-a-website: description 70-170 chars",
+      "pass": true,
+      "detail": "147"
+    },
+    {
+      "name": "/blog/why-small-businesses-in-kaithal-need-a-website: indexable robots meta",
+      "pass": true,
+      "detail": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+    },
+    {
+      "name": "/blog/why-small-businesses-in-kaithal-need-a-website: has one h1",
+      "pass": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "/blog/why-small-businesses-in-kaithal-need-a-website: valid JSON-LD present",
+      "pass": true,
+      "detail": "1 block(s)"
+    },
+    {
+      "name": "/blog/what-is-digital-marketing-a-simple-guide-for-beginners: 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/blog/what-is-digital-marketing-a-simple-guide-for-beginners: self canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/blog/what-is-digital-marketing-a-simple-guide-for-beginners vs https://naina-jangra.vercel.app/blog/what-is-digital-marketing-a-simple-guide-for-beginners"
+    },
+    {
+      "name": "/blog/what-is-digital-marketing-a-simple-guide-for-beginners: og:url matches canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/blog/what-is-digital-marketing-a-simple-guide-for-beginners vs https://naina-jangra.vercel.app/blog/what-is-digital-marketing-a-simple-guide-for-beginners"
+    },
+    {
+      "name": "/blog/what-is-digital-marketing-a-simple-guide-for-beginners: title 10-65 chars",
+      "pass": true,
+      "detail": "55: What Is Digital Marketing? A Simple Guide for Beginners"
+    },
+    {
+      "name": "/blog/what-is-digital-marketing-a-simple-guide-for-beginners: description 70-170 chars",
+      "pass": true,
+      "detail": "118"
+    },
+    {
+      "name": "/blog/what-is-digital-marketing-a-simple-guide-for-beginners: indexable robots meta",
+      "pass": true,
+      "detail": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+    },
+    {
+      "name": "/blog/what-is-digital-marketing-a-simple-guide-for-beginners: has one h1",
+      "pass": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "/blog/what-is-digital-marketing-a-simple-guide-for-beginners: valid JSON-LD present",
+      "pass": true,
+      "detail": "1 block(s)"
+    },
+    {
+      "name": "/blog/how-to-make-your-own-chatbot-with-ai: 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/blog/how-to-make-your-own-chatbot-with-ai: self canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/blog/how-to-make-your-own-chatbot-with-ai vs https://naina-jangra.vercel.app/blog/how-to-make-your-own-chatbot-with-ai"
+    },
+    {
+      "name": "/blog/how-to-make-your-own-chatbot-with-ai: og:url matches canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/blog/how-to-make-your-own-chatbot-with-ai vs https://naina-jangra.vercel.app/blog/how-to-make-your-own-chatbot-with-ai"
+    },
+    {
+      "name": "/blog/how-to-make-your-own-chatbot-with-ai: title 10-65 chars",
+      "pass": true,
+      "detail": "51: How to Make Your Own Chatbot With AI | Naina Jangra"
+    },
+    {
+      "name": "/blog/how-to-make-your-own-chatbot-with-ai: description 70-170 chars",
+      "pass": true,
+      "detail": "105"
+    },
+    {
+      "name": "/blog/how-to-make-your-own-chatbot-with-ai: indexable robots meta",
+      "pass": true,
+      "detail": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+    },
+    {
+      "name": "/blog/how-to-make-your-own-chatbot-with-ai: has one h1",
+      "pass": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "/blog/how-to-make-your-own-chatbot-with-ai: valid JSON-LD present",
+      "pass": true,
+      "detail": "1 block(s)"
+    },
+    {
+      "name": "/blog/what-is-the-youtube-algorithm-and-how-it-works: 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/blog/what-is-the-youtube-algorithm-and-how-it-works: self canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/blog/what-is-the-youtube-algorithm-and-how-it-works vs https://naina-jangra.vercel.app/blog/what-is-the-youtube-algorithm-and-how-it-works"
+    },
+    {
+      "name": "/blog/what-is-the-youtube-algorithm-and-how-it-works: og:url matches canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/blog/what-is-the-youtube-algorithm-and-how-it-works vs https://naina-jangra.vercel.app/blog/what-is-the-youtube-algorithm-and-how-it-works"
+    },
+    {
+      "name": "/blog/what-is-the-youtube-algorithm-and-how-it-works: title 10-65 chars",
+      "pass": true,
+      "detail": "46: What Is the YouTube Algorithm and How It Works"
+    },
+    {
+      "name": "/blog/what-is-the-youtube-algorithm-and-how-it-works: description 70-170 chars",
+      "pass": true,
+      "detail": "104"
+    },
+    {
+      "name": "/blog/what-is-the-youtube-algorithm-and-how-it-works: indexable robots meta",
+      "pass": true,
+      "detail": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+    },
+    {
+      "name": "/blog/what-is-the-youtube-algorithm-and-how-it-works: has one h1",
+      "pass": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "/blog/what-is-the-youtube-algorithm-and-how-it-works: valid JSON-LD present",
+      "pass": true,
+      "detail": "1 block(s)"
+    },
+    {
+      "name": "/blog/what-is-chatgpt-and-how-does-it-actually-work: 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/blog/what-is-chatgpt-and-how-does-it-actually-work: self canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/blog/what-is-chatgpt-and-how-does-it-actually-work vs https://naina-jangra.vercel.app/blog/what-is-chatgpt-and-how-does-it-actually-work"
+    },
+    {
+      "name": "/blog/what-is-chatgpt-and-how-does-it-actually-work: og:url matches canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/blog/what-is-chatgpt-and-how-does-it-actually-work vs https://naina-jangra.vercel.app/blog/what-is-chatgpt-and-how-does-it-actually-work"
+    },
+    {
+      "name": "/blog/what-is-chatgpt-and-how-does-it-actually-work: title 10-65 chars",
+      "pass": true,
+      "detail": "46: What Is ChatGPT and How Does It Actually Work?"
+    },
+    {
+      "name": "/blog/what-is-chatgpt-and-how-does-it-actually-work: description 70-170 chars",
+      "pass": true,
+      "detail": "133"
+    },
+    {
+      "name": "/blog/what-is-chatgpt-and-how-does-it-actually-work: indexable robots meta",
+      "pass": true,
+      "detail": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+    },
+    {
+      "name": "/blog/what-is-chatgpt-and-how-does-it-actually-work: has one h1",
+      "pass": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "/blog/what-is-chatgpt-and-how-does-it-actually-work: valid JSON-LD present",
+      "pass": true,
+      "detail": "1 block(s)"
+    },
+    {
+      "name": "/blog/what-is-seo-and-how-does-it-work-a-simple-guide: 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/blog/what-is-seo-and-how-does-it-work-a-simple-guide: self canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/blog/what-is-seo-and-how-does-it-work-a-simple-guide vs https://naina-jangra.vercel.app/blog/what-is-seo-and-how-does-it-work-a-simple-guide"
+    },
+    {
+      "name": "/blog/what-is-seo-and-how-does-it-work-a-simple-guide: og:url matches canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/blog/what-is-seo-and-how-does-it-work-a-simple-guide vs https://naina-jangra.vercel.app/blog/what-is-seo-and-how-does-it-work-a-simple-guide"
+    },
+    {
+      "name": "/blog/what-is-seo-and-how-does-it-work-a-simple-guide: title 10-65 chars",
+      "pass": true,
+      "detail": "48: What Is SEO and How Does It Work: A Simple Guide"
+    },
+    {
+      "name": "/blog/what-is-seo-and-how-does-it-work-a-simple-guide: description 70-170 chars",
+      "pass": true,
+      "detail": "116"
+    },
+    {
+      "name": "/blog/what-is-seo-and-how-does-it-work-a-simple-guide: indexable robots meta",
+      "pass": true,
+      "detail": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+    },
+    {
+      "name": "/blog/what-is-seo-and-how-does-it-work-a-simple-guide: has one h1",
+      "pass": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "/blog/what-is-seo-and-how-does-it-work-a-simple-guide: valid JSON-LD present",
+      "pass": true,
+      "detail": "1 block(s)"
+    },
+    {
+      "name": "/blog/how-to-make-a-website-without-coding: 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/blog/how-to-make-a-website-without-coding: self canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/blog/how-to-make-a-website-without-coding vs https://naina-jangra.vercel.app/blog/how-to-make-a-website-without-coding"
+    },
+    {
+      "name": "/blog/how-to-make-a-website-without-coding: og:url matches canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/blog/how-to-make-a-website-without-coding vs https://naina-jangra.vercel.app/blog/how-to-make-a-website-without-coding"
+    },
+    {
+      "name": "/blog/how-to-make-a-website-without-coding: title 10-65 chars",
+      "pass": true,
+      "detail": "51: How to Make a Website Without Coding | Naina Jangra"
+    },
+    {
+      "name": "/blog/how-to-make-a-website-without-coding: description 70-170 chars",
+      "pass": true,
+      "detail": "85"
+    },
+    {
+      "name": "/blog/how-to-make-a-website-without-coding: indexable robots meta",
+      "pass": true,
+      "detail": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+    },
+    {
+      "name": "/blog/how-to-make-a-website-without-coding: has one h1",
+      "pass": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "/blog/how-to-make-a-website-without-coding: valid JSON-LD present",
+      "pass": true,
+      "detail": "1 block(s)"
+    },
+    {
+      "name": "/blog/what-is-prompt-engineering-a-simple-guide: 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/blog/what-is-prompt-engineering-a-simple-guide: self canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/blog/what-is-prompt-engineering-a-simple-guide vs https://naina-jangra.vercel.app/blog/what-is-prompt-engineering-a-simple-guide"
+    },
+    {
+      "name": "/blog/what-is-prompt-engineering-a-simple-guide: og:url matches canonical",
+      "pass": true,
+      "detail": "https://naina-jangra.vercel.app/blog/what-is-prompt-engineering-a-simple-guide vs https://naina-jangra.vercel.app/blog/what-is-prompt-engineering-a-simple-guide"
+    },
+    {
+      "name": "/blog/what-is-prompt-engineering-a-simple-guide: title 10-65 chars",
+      "pass": true,
+      "detail": "57: What Is Prompt Engineering? A Simple Guide | Naina Jangra"
+    },
+    {
+      "name": "/blog/what-is-prompt-engineering-a-simple-guide: description 70-170 chars",
+      "pass": true,
+      "detail": "83"
+    },
+    {
+      "name": "/blog/what-is-prompt-engineering-a-simple-guide: indexable robots meta",
+      "pass": true,
+      "detail": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+    },
+    {
+      "name": "/blog/what-is-prompt-engineering-a-simple-guide: has one h1",
+      "pass": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "/blog/what-is-prompt-engineering-a-simple-guide: valid JSON-LD present",
+      "pass": true,
+      "detail": "1 block(s)"
+    },
+    {
+      "name": "No broken same-site links/assets",
+      "pass": true,
+      "detail": "0 broken of 63 checked"
+    },
+    {
+      "name": "No temporary/old preview URLs in live pages",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "failures": [],
+  "sitemapUrls": [
+    "https://naina-jangra.vercel.app/",
+    "https://naina-jangra.vercel.app/about",
+    "https://naina-jangra.vercel.app/services",
+    "https://naina-jangra.vercel.app/skills",
+    "https://naina-jangra.vercel.app/journey",
+    "https://naina-jangra.vercel.app/projects",
+    "https://naina-jangra.vercel.app/blog",
+    "https://naina-jangra.vercel.app/contact",
+    "https://naina-jangra.vercel.app/privacy",
+    "https://naina-jangra.vercel.app/blog/how-i-built-a-school-website-using-vibe-coding",
+    "https://naina-jangra.vercel.app/blog/about-naina-jangra-website-builder-social-media-manager-in-kaithal",
+    "https://naina-jangra.vercel.app/blog/why-small-businesses-in-kaithal-need-a-website",
+    "https://naina-jangra.vercel.app/blog/what-is-digital-marketing-a-simple-guide-for-beginners",
+    "https://naina-jangra.vercel.app/blog/how-to-make-your-own-chatbot-with-ai",
+    "https://naina-jangra.vercel.app/blog/what-is-the-youtube-algorithm-and-how-it-works",
+    "https://naina-jangra.vercel.app/blog/what-is-chatgpt-and-how-does-it-actually-work",
+    "https://naina-jangra.vercel.app/blog/what-is-seo-and-how-does-it-work-a-simple-guide",
+    "https://naina-jangra.vercel.app/blog/how-to-make-a-website-without-coding",
+    "https://naina-jangra.vercel.app/blog/what-is-prompt-engineering-a-simple-guide"
+  ],
+  "robots": {
+    "checks": {
+      "status": 200,
+      "sitemapDeclared": true,
+      "disallowsAdmin": true,
+      "disallowsApi": true,
+      "aiAgents": [
+        "Googlebot",
+        "Bingbot",
+        "OAI-SearchBot",
+        "GPTBot",
+        "PerplexityBot",
+        "ClaudeBot",
+        "Applebot"
+      ]
+    },
+    "text": "# Public portfolio and blog crawling\nUser-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nUser-agent: Googlebot\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nUser-agent: Google-Extended\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nUser-agent: Bingbot\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nUser-agent: GPTBot\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nUser-agent: ChatGPT-User\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nUser-agent: PerplexityBot\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nUser-agent: Perplexity-User\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nUser-agent: ClaudeBot\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nUser-agent: Claude-SearchBot\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nUser-agent: Claude-User\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nUser-agent: Applebot\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nUser-agent: Applebot-Extended\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: https://naina-jangra.vercel.app/sitemap.xml\n"
+  },
+  "llms": {
+    "status": 200,
+    "hasOfficialUrl": true,
+    "hasPrivacyLink": true,
+    "hasVerifiedProfiles": [
+      "github.com/jangra200806-tech",
+      "linkedin.com/in/nainajangra",
+      "instagram.com/nainajangra",
+      "nainajangra.blogspot.com"
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://naina-jangra.vercel.app/",
+      "status": 200,
+      "finalUrl": "https://naina-jangra.vercel.app/",
+      "ms": 215,
+      "title": "Naina Devi (Naina Jangra) | Web Developer & AI Creator",
+      "titleLength": 54,
+      "descriptionLength": 144,
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://naina-jangra.vercel.app/",
+      "selfCanonical": true,
+      "ogUrlMatchesCanonical": true,
+      "h1Count": 1,
+      "jsonLdCount": 1,
+      "jsonLdValid": true,
+      "jsonLdTypes": [
+        "WebSite",
+        "Person",
+        "WebPage"
+      ]
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/about",
+      "status": 200,
+      "finalUrl": "https://naina-jangra.vercel.app/about",
+      "ms": 364,
+      "title": "About Naina Devi (Naina Jangra) | Web Developer & AI",
+      "titleLength": 52,
+      "descriptionLength": 145,
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://naina-jangra.vercel.app/about",
+      "selfCanonical": true,
+      "ogUrlMatchesCanonical": true,
+      "h1Count": 1,
+      "jsonLdCount": 1,
+      "jsonLdValid": true,
+      "jsonLdTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "ProfilePage",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/services",
+      "status": 200,
+      "finalUrl": "https://naina-jangra.vercel.app/services",
+      "ms": 597,
+      "title": "Services | Naina Devi (Naina Jangra) - Web & AI",
+      "titleLength": 47,
+      "descriptionLength": 151,
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://naina-jangra.vercel.app/services",
+      "selfCanonical": true,
+      "ogUrlMatchesCanonical": true,
+      "h1Count": 1,
+      "jsonLdCount": 1,
+      "jsonLdValid": true,
+      "jsonLdTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ]
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/skills",
+      "status": 200,
+      "finalUrl": "https://naina-jangra.vercel.app/skills",
+      "ms": 585,
+      "title": "Skills | Naina Devi (Naina Jangra) - Web, AI & SEO",
+      "titleLength": 50,
+      "descriptionLength": 146,
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://naina-jangra.vercel.app/skills",
+      "selfCanonical": true,
+      "ogUrlMatchesCanonical": true,
+      "h1Count": 1,
+      "jsonLdCount": 1,
+      "jsonLdValid": true,
+      "jsonLdTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ]
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/journey",
+      "status": 200,
+      "finalUrl": "https://naina-jangra.vercel.app/journey",
+      "ms": 340,
+      "title": "Journey | Naina Devi (Naina Jangra) - Education & AI",
+      "titleLength": 52,
+      "descriptionLength": 151,
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://naina-jangra.vercel.app/journey",
+      "selfCanonical": true,
+      "ogUrlMatchesCanonical": true,
+      "h1Count": 1,
+      "jsonLdCount": 1,
+      "jsonLdValid": true,
+      "jsonLdTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ]
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/projects",
+      "status": 200,
+      "finalUrl": "https://naina-jangra.vercel.app/projects",
+      "ms": 44,
+      "title": "Projects | Naina Devi (Naina Jangra) - Web & AI",
+      "titleLength": 47,
+      "descriptionLength": 148,
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://naina-jangra.vercel.app/projects",
+      "selfCanonical": true,
+      "ogUrlMatchesCanonical": true,
+      "h1Count": 1,
+      "jsonLdCount": 1,
+      "jsonLdValid": true,
+      "jsonLdTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ]
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog",
+      "status": 200,
+      "finalUrl": "https://naina-jangra.vercel.app/blog",
+      "ms": 2286,
+      "title": "Blog | Naina Jangra - Digital Marketer & Web Developer",
+      "titleLength": 54,
+      "descriptionLength": 135,
+      "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      "canonical": "https://naina-jangra.vercel.app/blog",
+      "selfCanonical": true,
+      "ogUrlMatchesCanonical": true,
+      "h1Count": 1,
+      "jsonLdCount": 1,
+      "jsonLdValid": true,
+      "jsonLdTypes": [
+        "WebSite",
+        "Person",
+        "Blog",
+        "CollectionPage",
+        "ItemList",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/contact",
+      "status": 200,
+      "finalUrl": "https://naina-jangra.vercel.app/contact",
+      "ms": 71,
+      "title": "Contact | Naina Devi (Naina Jangra)",
+      "titleLength": 35,
+      "descriptionLength": 152,
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://naina-jangra.vercel.app/contact",
+      "selfCanonical": true,
+      "ogUrlMatchesCanonical": true,
+      "h1Count": 1,
+      "jsonLdCount": 1,
+      "jsonLdValid": true,
+      "jsonLdTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ]
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/privacy",
+      "status": 200,
+      "finalUrl": "https://naina-jangra.vercel.app/privacy",
+      "ms": 65,
+      "title": "Privacy Policy | Naina Devi (Naina Jangra)",
+      "titleLength": 42,
+      "descriptionLength": 155,
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://naina-jangra.vercel.app/privacy",
+      "selfCanonical": true,
+      "ogUrlMatchesCanonical": true,
+      "h1Count": 1,
+      "jsonLdCount": 1,
+      "jsonLdValid": true,
+      "jsonLdTypes": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage"
+      ]
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog/how-i-built-a-school-website-using-vibe-coding",
+      "status": 200,
+      "finalUrl": "https://naina-jangra.vercel.app/blog/how-i-built-a-school-website-using-vibe-coding",
+      "ms": 2776,
+      "title": "How I Built a School Website Using Vibe Coding",
+      "titleLength": 46,
+      "descriptionLength": 104,
+      "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      "canonical": "https://naina-jangra.vercel.app/blog/how-i-built-a-school-website-using-vibe-coding",
+      "selfCanonical": true,
+      "ogUrlMatchesCanonical": true,
+      "h1Count": 1,
+      "jsonLdCount": 1,
+      "jsonLdValid": true,
+      "jsonLdTypes": [
+        "WebSite",
+        "Person",
+        "Blog",
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog/about-naina-jangra-website-builder-social-media-manager-in-kaithal",
+      "status": 200,
+      "finalUrl": "https://naina-jangra.vercel.app/blog/about-naina-jangra-website-builder-social-media-manager-in-kaithal",
+      "ms": 2733,
+      "title": "About Naina Jangra: Website Builder & Social Media Manager…",
+      "titleLength": 59,
+      "descriptionLength": 89,
+      "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      "canonical": "https://naina-jangra.vercel.app/blog/about-naina-jangra-website-builder-social-media-manager-in-kaithal",
+      "selfCanonical": true,
+      "ogUrlMatchesCanonical": true,
+      "h1Count": 1,
+      "jsonLdCount": 1,
+      "jsonLdValid": true,
+      "jsonLdTypes": [
+        "WebSite",
+        "Person",
+        "Blog",
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog/why-small-businesses-in-kaithal-need-a-website",
+      "status": 200,
+      "finalUrl": "https://naina-jangra.vercel.app/blog/why-small-businesses-in-kaithal-need-a-website",
+      "ms": 2606,
+      "title": "Why Small Businesses in Kaithal Need a Website",
+      "titleLength": 46,
+      "descriptionLength": 147,
+      "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      "canonical": "https://naina-jangra.vercel.app/blog/why-small-businesses-in-kaithal-need-a-website",
+      "selfCanonical": true,
+      "ogUrlMatchesCanonical": true,
+      "h1Count": 1,
+      "jsonLdCount": 1,
+      "jsonLdValid": true,
+      "jsonLdTypes": [
+        "WebSite",
+        "Person",
+        "Blog",
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog/what-is-digital-marketing-a-simple-guide-for-beginners",
+      "status": 200,
+      "finalUrl": "https://naina-jangra.vercel.app/blog/what-is-digital-marketing-a-simple-guide-for-beginners",
+      "ms": 2557,
+      "title": "What Is Digital Marketing? A Simple Guide for Beginners",
+      "titleLength": 55,
+      "descriptionLength": 118,
+      "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      "canonical": "https://naina-jangra.vercel.app/blog/what-is-digital-marketing-a-simple-guide-for-beginners",
+      "selfCanonical": true,
+      "ogUrlMatchesCanonical": true,
+      "h1Count": 1,
+      "jsonLdCount": 1,
+      "jsonLdValid": true,
+      "jsonLdTypes": [
+        "WebSite",
+        "Person",
+        "Blog",
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog/how-to-make-your-own-chatbot-with-ai",
+      "status": 200,
+      "finalUrl": "https://naina-jangra.vercel.app/blog/how-to-make-your-own-chatbot-with-ai",
+      "ms": 1339,
+      "title": "How to Make Your Own Chatbot With AI | Naina Jangra",
+      "titleLength": 51,
+      "descriptionLength": 105,
+      "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      "canonical": "https://naina-jangra.vercel.app/blog/how-to-make-your-own-chatbot-with-ai",
+      "selfCanonical": true,
+      "ogUrlMatchesCanonical": true,
+      "h1Count": 1,
+      "jsonLdCount": 1,
+      "jsonLdValid": true,
+      "jsonLdTypes": [
+        "WebSite",
+        "Person",
+        "Blog",
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog/what-is-the-youtube-algorithm-and-how-it-works",
+      "status": 200,
+      "finalUrl": "https://naina-jangra.vercel.app/blog/what-is-the-youtube-algorithm-and-how-it-works",
+      "ms": 1732,
+      "title": "What Is the YouTube Algorithm and How It Works",
+      "titleLength": 46,
+      "descriptionLength": 104,
+      "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      "canonical": "https://naina-jangra.vercel.app/blog/what-is-the-youtube-algorithm-and-how-it-works",
+      "selfCanonical": true,
+      "ogUrlMatchesCanonical": true,
+      "h1Count": 1,
+      "jsonLdCount": 1,
+      "jsonLdValid": true,
+      "jsonLdTypes": [
+        "WebSite",
+        "Person",
+        "Blog",
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog/what-is-chatgpt-and-how-does-it-actually-work",
+      "status": 200,
+      "finalUrl": "https://naina-jangra.vercel.app/blog/what-is-chatgpt-and-how-does-it-actually-work",
+      "ms": 1736,
+      "title": "What Is ChatGPT and How Does It Actually Work?",
+      "titleLength": 46,
+      "descriptionLength": 133,
+      "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      "canonical": "https://naina-jangra.vercel.app/blog/what-is-chatgpt-and-how-does-it-actually-work",
+      "selfCanonical": true,
+      "ogUrlMatchesCanonical": true,
+      "h1Count": 1,
+      "jsonLdCount": 1,
+      "jsonLdValid": true,
+      "jsonLdTypes": [
+        "WebSite",
+        "Person",
+        "Blog",
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog/what-is-seo-and-how-does-it-work-a-simple-guide",
+      "status": 200,
+      "finalUrl": "https://naina-jangra.vercel.app/blog/what-is-seo-and-how-does-it-work-a-simple-guide",
+      "ms": 1143,
+      "title": "What Is SEO and How Does It Work: A Simple Guide",
+      "titleLength": 48,
+      "descriptionLength": 116,
+      "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      "canonical": "https://naina-jangra.vercel.app/blog/what-is-seo-and-how-does-it-work-a-simple-guide",
+      "selfCanonical": true,
+      "ogUrlMatchesCanonical": true,
+      "h1Count": 1,
+      "jsonLdCount": 1,
+      "jsonLdValid": true,
+      "jsonLdTypes": [
+        "WebSite",
+        "Person",
+        "Blog",
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog/how-to-make-a-website-without-coding",
+      "status": 200,
+      "finalUrl": "https://naina-jangra.vercel.app/blog/how-to-make-a-website-without-coding",
+      "ms": 1697,
+      "title": "How to Make a Website Without Coding | Naina Jangra",
+      "titleLength": 51,
+      "descriptionLength": 85,
+      "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      "canonical": "https://naina-jangra.vercel.app/blog/how-to-make-a-website-without-coding",
+      "selfCanonical": true,
+      "ogUrlMatchesCanonical": true,
+      "h1Count": 1,
+      "jsonLdCount": 1,
+      "jsonLdValid": true,
+      "jsonLdTypes": [
+        "WebSite",
+        "Person",
+        "Blog",
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog/what-is-prompt-engineering-a-simple-guide",
+      "status": 200,
+      "finalUrl": "https://naina-jangra.vercel.app/blog/what-is-prompt-engineering-a-simple-guide",
+      "ms": 919,
+      "title": "What Is Prompt Engineering? A Simple Guide | Naina Jangra",
+      "titleLength": 57,
+      "descriptionLength": 83,
+      "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      "canonical": "https://naina-jangra.vercel.app/blog/what-is-prompt-engineering-a-simple-guide",
+      "selfCanonical": true,
+      "ogUrlMatchesCanonical": true,
+      "h1Count": 1,
+      "jsonLdCount": 1,
+      "jsonLdValid": true,
+      "jsonLdTypes": [
+        "WebSite",
+        "Person",
+        "Blog",
+        "BlogPosting",
+        "BreadcrumbList"
+      ]
+    }
+  ],
+  "brokenInternal": [],
+  "internalUrls": [
+    {
+      "url": "https://naina-jangra.vercel.app/blog/what-is-prompt-engineering-a-simple-guide",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog/how-to-make-a-website-without-coding",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog/what-is-seo-and-how-does-it-work-a-simple-guide",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog/what-is-chatgpt-and-how-does-it-actually-work",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog/what-is-the-youtube-algorithm-and-how-it-works",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog/how-to-make-your-own-chatbot-with-ai",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog/what-is-digital-marketing-a-simple-guide-for-beginners",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog/why-small-businesses-in-kaithal-need-a-website",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog/about-naina-jangra-website-builder-social-media-manager-in-kaithal",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/admin",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/about",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog/",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/services",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/skills",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/journey",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/projects",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/contact",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog?category=AI",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog?category=Digital%20Marketing",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog?category=Vibe%20Coding",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog?category=About%20Me",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog?category=Small%20Business",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog/how-i-built-a-school-website-using-vibe-coding",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/blog?page=2",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/privacy",
+      "status": 200,
+      "asset": false
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/perf/hero-1100-8434d135.webp",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/js/analytics-events.js",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/perf/hero-ae163c72.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/perf/icon-html-8ceb051b.svg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/perf/icon-css-3436fdf9.svg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/perf/icon-javascript-9e8320f7.svg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/perf/icon-react-5fbe1cb3.svg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/perf/icon-github-f36a5b2c.svg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/perf/icon-vscode-29d5dd9c.svg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/perf/social-media-management-2d1662dc.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/perf/digital-marketing-fce25b52.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/perf/web-development-c6521885.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/perf/artificial-intelligence-95335f5c.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/perf/prompt-engineering-54cfa340.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/perf/ai-video-creation-eb7d65a4.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/perf/graphic-designing-409a14ed.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/perf/seo-branding-44a224cc.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/perf/website-development-342a4607.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/perf/project-maa-mansa-1-daeed12c.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/perf/project-maa-mansa-2-26a56384.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/perf/project-maa-mansa-3-3f062e27.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/perf/project-maa-mansa-4-50cba303.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/projects/proj_4.webp",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/projects/proj_8.webp",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/perf/naina-portrait-e085159d.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/blog/vibe-coding.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/blog/prompt-engineering.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/blog/no-code-website.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/blog/seo.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/blog/chatgpt-ai.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/blog/youtube-algorithm.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/blog/chatbot-code.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/blog/digital-marketing.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/blog/kaithal-shop.jpg",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/blog/naina-portrait.webp",
+      "status": 200,
+      "asset": true
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/assets/images/contact.webp",
+      "status": 200,
+      "asset": true
+    }
+  ],
+  "externalLinks": [
+    "https://maa-mansa-devi-glass-works.vercel.app/",
+    "https://exotic-salon.vercel.app/",
+    "https://crosswordmaster.ai.studio/",
+    "https://wa.me/917082014381?text=Hi%20Naina%2C%20here%20is%20my%20feedback%20about%20your%20work%3A%20",
+    "https://wa.me/917082014381",
+    "https://github.com/jangra200806-tech",
+    "https://www.linkedin.com/in/nainajangra/",
+    "https://wa.me/917082014381?text=Hi%20Naina%2C%20I%20have%20a%20quick%20question.",
+    "https://www.instagram.com/nainajangra",
+    "https://nainajangra.blogspot.com/",
+    "https://wa.me/917082014381?text=${encodeURIComponent(",
+    "https://tools.google.com/dlpage/gaoptout",
+    "https://wa.me/?text=How%20I%20Built%20a%20School%20Website%20Using%20Vibe%20Coding%20https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fhow-i-built-a-school-website-using-vibe-coding",
+    "https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fhow-i-built-a-school-website-using-vibe-coding",
+    "https://twitter.com/intent/tweet?text=How%20I%20Built%20a%20School%20Website%20Using%20Vibe%20Coding&url=https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fhow-i-built-a-school-website-using-vibe-coding",
+    "https://wa.me/?text=About%20Naina%20Jangra%3A%20Website%20Builder%20%26%20Social%20Media%20Manager%20in%20Kaithal%20https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fabout-naina-jangra-website-builder-social-media-manager-in-kaithal",
+    "https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fabout-naina-jangra-website-builder-social-media-manager-in-kaithal",
+    "https://twitter.com/intent/tweet?text=About%20Naina%20Jangra%3A%20Website%20Builder%20%26%20Social%20Media%20Manager%20in%20Kaithal&url=https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fabout-naina-jangra-website-builder-social-media-manager-in-kaithal",
+    "https://wa.me/?text=Why%20Small%20Businesses%20in%20Kaithal%20Need%20a%20Website%20https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fwhy-small-businesses-in-kaithal-need-a-website",
+    "https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fwhy-small-businesses-in-kaithal-need-a-website",
+    "https://twitter.com/intent/tweet?text=Why%20Small%20Businesses%20in%20Kaithal%20Need%20a%20Website&url=https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fwhy-small-businesses-in-kaithal-need-a-website",
+    "https://wa.me/?text=What%20Is%20Digital%20Marketing%3F%20A%20Simple%20Guide%20for%20Beginners%20https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fwhat-is-digital-marketing-a-simple-guide-for-beginners",
+    "https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fwhat-is-digital-marketing-a-simple-guide-for-beginners",
+    "https://twitter.com/intent/tweet?text=What%20Is%20Digital%20Marketing%3F%20A%20Simple%20Guide%20for%20Beginners&url=https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fwhat-is-digital-marketing-a-simple-guide-for-beginners",
+    "https://wa.me/?text=How%20to%20Make%20Your%20Own%20Chatbot%20With%20AI%20https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fhow-to-make-your-own-chatbot-with-ai",
+    "https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fhow-to-make-your-own-chatbot-with-ai",
+    "https://twitter.com/intent/tweet?text=How%20to%20Make%20Your%20Own%20Chatbot%20With%20AI&url=https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fhow-to-make-your-own-chatbot-with-ai",
+    "https://wa.me/?text=What%20Is%20the%20YouTube%20Algorithm%20and%20How%20It%20Works%20https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fwhat-is-the-youtube-algorithm-and-how-it-works",
+    "https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fwhat-is-the-youtube-algorithm-and-how-it-works",
+    "https://twitter.com/intent/tweet?text=What%20Is%20the%20YouTube%20Algorithm%20and%20How%20It%20Works&url=https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fwhat-is-the-youtube-algorithm-and-how-it-works",
+    "https://wa.me/?text=What%20Is%20ChatGPT%20and%20How%20Does%20It%20Actually%20Work%3F%20https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fwhat-is-chatgpt-and-how-does-it-actually-work",
+    "https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fwhat-is-chatgpt-and-how-does-it-actually-work",
+    "https://twitter.com/intent/tweet?text=What%20Is%20ChatGPT%20and%20How%20Does%20It%20Actually%20Work%3F&url=https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fwhat-is-chatgpt-and-how-does-it-actually-work",
+    "https://wa.me/?text=What%20Is%20SEO%20and%20How%20Does%20It%20Work%3A%20A%20Simple%20Guide%20https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fwhat-is-seo-and-how-does-it-work-a-simple-guide",
+    "https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fwhat-is-seo-and-how-does-it-work-a-simple-guide",
+    "https://twitter.com/intent/tweet?text=What%20Is%20SEO%20and%20How%20Does%20It%20Work%3A%20A%20Simple%20Guide&url=https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fwhat-is-seo-and-how-does-it-work-a-simple-guide",
+    "https://wa.me/?text=How%20to%20Make%20a%20Website%20Without%20Coding%20https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fhow-to-make-a-website-without-coding",
+    "https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fhow-to-make-a-website-without-coding",
+    "https://twitter.com/intent/tweet?text=How%20to%20Make%20a%20Website%20Without%20Coding&url=https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fhow-to-make-a-website-without-coding",
+    "https://wa.me/?text=What%20Is%20Prompt%20Engineering%3F%20A%20Simple%20Guide%20https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fwhat-is-prompt-engineering-a-simple-guide",
+    "https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fwhat-is-prompt-engineering-a-simple-guide",
+    "https://twitter.com/intent/tweet?text=What%20Is%20Prompt%20Engineering%3F%20A%20Simple%20Guide&url=https%3A%2F%2Fnaina-jangra.vercel.app%2Fblog%2Fwhat-is-prompt-engineering-a-simple-guide"
+  ],
+  "extraChecks": [
+    {
+      "url": "https://naina-jangra.vercel.app/privacy-policy",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://naina-jangra.vercel.app/privacy-policy"
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/this-page-should-return-404",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://naina-jangra.vercel.app/this-page-should-return-404"
+    },
+    {
+      "url": "https://naina-jangra.vercel.app/api/auto-post",
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "finalUrl": "https://naina-jangra.vercel.app/api/auto-post"
+    }
+  ]
+}

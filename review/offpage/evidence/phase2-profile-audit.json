@@ -1,0 +1,207 @@
+{
+  "auditDate": "2026-12-24",
+  "checkedAt": "2026-12-24T04:47:33.403Z",
+  "officialWebsite": "https://naina-jangra.vercel.app/",
+  "mode": "Read-only public HTTP checks only. No login, CAPTCHA bypass, edits, submissions or publication.",
+  "summary": {
+    "profilesChecked": 11,
+    "publicHtmlReturned": 7,
+    "blockedOrFailed": 4,
+    "confirmedAnchorProfilesFromObservedHtml": [
+      "GitHub",
+      "Hashnode"
+    ],
+    "note": "Profiles whose HTML was blocked/challenged are unverified, not link-free. Cross-reference 09_BACKLINK_PLACEMENT_AUDIT.md for Medium evidence obtained via public text/HTML fetch."
+  },
+  "profiles": [
+    {
+      "platform": "GitHub",
+      "role": "profile",
+      "url": "https://github.com/jangra200806-tech",
+      "httpStatus": 200,
+      "accessOk": true,
+      "error": null,
+      "finalUrl": "https://github.com/jangra200806-tech",
+      "title": "jangra200806-tech (Naina) · GitHub",
+      "officialDomainOccurrencesInPublicHtml": 5,
+      "officialDomainAnchorCount": 3,
+      "officialDomainAnchors": [
+        {
+          "href": "https://naina-jangra.vercel.app/",
+          "rel": "nofollow me",
+          "target": "",
+          "text": "https://naina-jangra.vercel.app/"
+        },
+        {
+          "href": "https://naina-jangra.vercel.app/",
+          "rel": "nofollow",
+          "target": "",
+          "text": "Portfolio"
+        },
+        {
+          "href": "https://naina-jangra.vercel.app/",
+          "rel": "nofollow",
+          "target": "",
+          "text": "naina-jangra.vercel.app"
+        }
+      ],
+      "limitation": "Anchor observed in raw public HTML; rel recorded where present."
+    },
+    {
+      "platform": "LinkedIn",
+      "role": "profile",
+      "url": "https://www.linkedin.com/in/nainajangra/",
+      "httpStatus": 999,
+      "accessOk": false,
+      "error": null,
+      "finalUrl": "https://www.linkedin.com/in/nainajangra",
+      "title": "",
+      "officialDomainOccurrencesInPublicHtml": null,
+      "officialDomainAnchorCount": null,
+      "officialDomainAnchors": [],
+      "limitation": "Non-200/blocked/challenged response; absence cannot be inferred. Manual verification required."
+    },
+    {
+      "platform": "Instagram",
+      "role": "profile",
+      "url": "https://www.instagram.com/nainajangra/",
+      "httpStatus": 200,
+      "accessOk": true,
+      "error": null,
+      "finalUrl": "https://www.instagram.com/nainajangra/",
+      "title": "Instagram",
+      "officialDomainOccurrencesInPublicHtml": 0,
+      "officialDomainAnchorCount": 0,
+      "officialDomainAnchors": [],
+      "limitation": "No official-domain anchor observed in returned HTML; check manually because platform JS/login may hide profile fields."
+    },
+    {
+      "platform": "Blogger",
+      "role": "blog/profile",
+      "url": "https://nainajangra.blogspot.com/",
+      "httpStatus": 200,
+      "accessOk": true,
+      "error": null,
+      "finalUrl": "https://nainajangra.blogspot.com/",
+      "title": "Naina Jangra",
+      "officialDomainOccurrencesInPublicHtml": 1,
+      "officialDomainAnchorCount": 0,
+      "officialDomainAnchors": [],
+      "limitation": "Official-domain text observed in public HTML but no anchor found in this response; manual/rendered verification needed."
+    },
+    {
+      "platform": "DEV Community",
+      "role": "profile",
+      "url": "https://dev.to/nainajangra2008",
+      "httpStatus": 200,
+      "accessOk": true,
+      "error": null,
+      "finalUrl": "https://dev.to/nainajangra2008",
+      "title": "Naina - DEV Community",
+      "officialDomainOccurrencesInPublicHtml": 0,
+      "officialDomainAnchorCount": 0,
+      "officialDomainAnchors": [],
+      "limitation": "No official-domain anchor observed in returned HTML; check manually because platform JS/login may hide profile fields."
+    },
+    {
+      "platform": "Medium",
+      "role": "profile/about",
+      "url": "https://medium.com/@jangra200806/about",
+      "httpStatus": 403,
+      "accessOk": false,
+      "error": null,
+      "finalUrl": "https://medium.com/@jangra200806/about",
+      "title": "Just a moment...",
+      "officialDomainOccurrencesInPublicHtml": null,
+      "officialDomainAnchorCount": null,
+      "officialDomainAnchors": [],
+      "limitation": "Non-200/blocked/challenged response; absence cannot be inferred. Manual verification required."
+    },
+    {
+      "platform": "Behance",
+      "role": "profile",
+      "url": "https://www.behance.net/nainajangra",
+      "httpStatus": 403,
+      "accessOk": false,
+      "error": null,
+      "finalUrl": "https://www.behance.net/nainajangra",
+      "title": "",
+      "officialDomainOccurrencesInPublicHtml": null,
+      "officialDomainAnchorCount": null,
+      "officialDomainAnchors": [],
+      "limitation": "Non-200/blocked/challenged response; absence cannot be inferred. Manual verification required."
+    },
+    {
+      "platform": "Hashnode",
+      "role": "profile",
+      "url": "https://hashnode.com/@NainaJangra",
+      "httpStatus": 200,
+      "accessOk": true,
+      "error": null,
+      "finalUrl": "https://hashnode.com/@NainaJangra",
+      "title": "Naina (@NainaJangra) | Hashnode",
+      "officialDomainOccurrencesInPublicHtml": 4,
+      "officialDomainAnchorCount": 1,
+      "officialDomainAnchors": [
+        {
+          "href": "https://naina-jangra.vercel.app/",
+          "rel": "noopener noreferrer nofollow ugc",
+          "target": "_blank",
+          "text": "Website"
+        }
+      ],
+      "limitation": "Anchor observed in raw public HTML; rel recorded where present."
+    },
+    {
+      "platform": "Quora",
+      "role": "profile",
+      "url": "https://www.quora.com/profile/Naina-2130",
+      "httpStatus": 403,
+      "accessOk": false,
+      "error": null,
+      "finalUrl": "https://www.quora.com/profile/Naina-2130",
+      "title": "Just a moment...",
+      "officialDomainOccurrencesInPublicHtml": null,
+      "officialDomainAnchorCount": null,
+      "officialDomainAnchors": [],
+      "limitation": "Non-200/blocked/challenged response; absence cannot be inferred. Manual verification required."
+    },
+    {
+      "platform": "Reddit",
+      "role": "profile",
+      "url": "https://www.reddit.com/user/nainajangra2008/",
+      "httpStatus": 200,
+      "accessOk": true,
+      "error": null,
+      "finalUrl": "https://www.reddit.com/user/nainajangra2008/",
+      "title": "Reddit",
+      "officialDomainOccurrencesInPublicHtml": 0,
+      "officialDomainAnchorCount": 0,
+      "officialDomainAnchors": [],
+      "limitation": "No official-domain anchor observed in returned HTML; check manually because platform JS/login may hide profile fields."
+    },
+    {
+      "platform": "Pinterest",
+      "role": "profile",
+      "url": "https://in.pinterest.com/nainajangra2008/",
+      "httpStatus": 200,
+      "accessOk": true,
+      "error": null,
+      "finalUrl": "https://in.pinterest.com/nainajangra2008/",
+      "title": "",
+      "officialDomainOccurrencesInPublicHtml": 0,
+      "officialDomainAnchorCount": 0,
+      "officialDomainAnchors": [],
+      "limitation": "No official-domain anchor observed in returned HTML; check manually because platform JS/login may hide profile fields."
+    }
+  ],
+  "apiChecks": {
+    "github": null,
+    "devCommunity": {
+      "username": "nainajangra2008",
+      "name": "Naina",
+      "website_url": "",
+      "summaryMentionsOfficialDomain": false
+    }
+  }
+}

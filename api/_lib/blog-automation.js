@@ -146,6 +146,20 @@ function dateKeyIST(date = new Date()) {
   return `${map.year}-${map.month}-${map.day}`;
 }
 
+/**
+ * Monday-based calendar week key in Asia/Kolkata. Used to enforce the
+ * four-published-posts-per-week ceiling independently of the cron schedule.
+ */
+function weekKeyIST(date = new Date()) {
+  const dayKey = dateKeyIST(date);
+  const [year, month, day] = dayKey.split('-').map(Number);
+  if (!year || !month || !day) return '';
+  const utc = new Date(Date.UTC(year, month - 1, day));
+  const daysSinceMonday = (utc.getUTCDay() + 6) % 7;
+  utc.setUTCDate(utc.getUTCDate() - daysSinceMonday);
+  return `${utc.getUTCFullYear()}-${String(utc.getUTCMonth() + 1).padStart(2, '0')}-${String(utc.getUTCDate()).padStart(2, '0')}`;
+}
+
 function isoNow() {
   return new Date().toISOString();
 }
@@ -488,7 +502,68 @@ function validateArticle(input, topic) {
   };
 }
 
-function buildFinalHtml(article, coverImage, inlineImage) {
+/**
+ * Pick up to `max` relevant existing Blogger posts for natural internal links.
+ * Links come only from the Blogger API response, must be http(s), and must
+ * share at least two meaningful tokens with the new article's title, focus
+ * keyword or labels. If nothing relevant exists, no links are added.
+ */
+function selectRelatedPosts(article, livePosts, max = 2) {
+  const safeMax = Math.max(0, Math.min(3, Number(max) || 0));
+  if (!safeMax) return [];
+  const articleTitle = String(article && article.title || '');
+  const labels = Array.isArray(article && article.labels) ? article.labels : [];
+  const sourceTokens = new Set([
+    ...titleTokens(articleTitle),
+    ...titleTokens(article && article.focus_keyword),
+    ...labels.flatMap(label => titleTokens(label)),
+  ]);
+  if (!sourceTokens.size) return [];
+
+  const candidates = [];
+  for (const post of (Array.isArray(livePosts) ? livePosts : [])) {
+    if (!post || !post.title || !post.url) continue;
+    let parsed;
+    try {
+      parsed = new URL(post.url);
+    } catch (_) {
+      continue;
+    }
+    if (!/^https?:$/.test(parsed.protocol)) continue;
+    if (articleTitle && areTitlesSimilar(post.title, articleTitle, 0.7)) continue;
+    const postTokens = new Set([
+      ...titleTokens(post.title),
+      ...(Array.isArray(post.labels) ? post.labels : []).flatMap(label => titleTokens(label)),
+    ]);
+    const matched = Array.from(sourceTokens).filter(token => postTokens.has(token));
+    if (matched.length < 2) continue;
+    candidates.push({
+      id: post.id || '',
+      title: singleLine(post.title, 160),
+      url: parsed.href,
+      score: matched.length,
+      matched,
+    });
+  }
+
+  candidates.sort((a, b) => (b.score - a.score) || (a.title < b.title ? -1 : a.title > b.title ? 1 : 0));
+  return candidates.slice(0, safeMax).map(item => ({
+    id: item.id,
+    title: item.title,
+    url: item.url,
+  }));
+}
+
+function buildRelatedLinksHtml(relatedLinks) {
+  const items = (Array.isArray(relatedLinks) ? relatedLinks : [])
+    .filter(item => item && item.title && item.url)
+    .slice(0, 3)
+    .map(item => `<li><a href="${escapeAttr(item.url)}">${escapeHtml(item.title)}</a></li>`);
+  if (!items.length) return '';
+  return `<h2>Related reading on this blog</h2>\n<ul>\n${items.join('\n')}\n</ul>`;
+}
+
+function buildFinalHtml(article, coverImage, inlineImage, relatedLinks = []) {
   const coverAlt = escapeAttr((coverImage && coverImage.alt) || article.cover_alt || article.title);
   const coverUrl = escapeAttr(coverImage && coverImage.url || '');
   const coverWidth = Number(coverImage && coverImage.width) || 1200;
@@ -537,6 +612,19 @@ function buildFinalHtml(article, coverImage, inlineImage) {
     }
   }
 
+  const related = buildRelatedLinksHtml(relatedLinks);
+  if (related) {
+    // Keep the conclusion/CTA as the final section by placing related reading
+    // just before the last H2.
+    const h2Matches = Array.from(body.matchAll(/<h2\b/gi));
+    if (h2Matches.length >= 2) {
+      const index = h2Matches[h2Matches.length - 1].index;
+      body = body.slice(0, index) + related + '\n' + body.slice(index);
+    } else {
+      body += '\n' + related;
+    }
+  }
+
   return cover + body.trim();
 }
 
@@ -571,6 +659,7 @@ module.exports = {
   containsKeyword,
   slugify,
   dateKeyIST,
+  weekKeyIST,
   isoNow,
   singleLine,
   htmlToText,
@@ -586,6 +675,8 @@ module.exports = {
   normalizeMetaDescription,
   firstMatch,
   validateArticle,
+  selectRelatedPosts,
+  buildRelatedLinksHtml,
   buildFinalHtml,
   redactSecrets,
   describeError,

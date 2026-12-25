@@ -36,6 +36,7 @@ async function generateSitemap() {
     { url: '/blog', changefreq: 'daily', priority: 0.9 },
     { url: '/contact', changefreq: 'monthly', priority: 0.8 },
     { url: '/privacy', changefreq: 'yearly', priority: 0.3 },
+    { url: '/privacy-policy', changefreq: 'yearly', priority: 0.3 },
   ];
   
   const blogUrls = (posts || []).map(post => ({

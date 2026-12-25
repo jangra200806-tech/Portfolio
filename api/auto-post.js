@@ -1,13 +1,20 @@
 /**
- * Daily Blogger automation - Vercel Cron entrypoint.
+ * Blogger automation - Vercel Cron entrypoint (4 posts per week).
  *
  *   GET  /api/auto-post   (Vercel Cron; Authorization: Bearer <CRON_SECRET>)
+ *                         a LIVE run also requires CRON_AUTOMATION_ENABLED=true
  *   POST /api/auto-post   (manual run or validation)
  *   ?action=validate      read-only diagnostics; never publishes or writes
+ *   ?action=preview       safe dry run: generates an article preview in memory,
+ *                         never writes history, creates a draft, notifies or publishes
  *   ?action=probe         verifies history storage write; never publishes
- *   ?action=run           default: publish one original post LIVE
+ *   ?action=run           default: publish one original post LIVE when the
+ *                         AUTO_PUBLISH_ENABLED approval gate is true
+ *                         (scheduled GET runs additionally require
+ *                         CRON_AUTOMATION_ENABLED=true)
  *
- * Schedule: 0 5 * * * UTC = 10:30 AM Asia/Kolkata (IST).
+ * Schedule: 0 5 * * 1,3,5,0 UTC = 10:30 AM Asia/Kolkata (IST) on
+ * Monday, Wednesday, Friday and Sunday (4 posts/week).
  * One run key per IST date. History prefers Supabase
  * public.site_settings.ai_agent when a server-writable key is configured and
  * falls back to a compact internal Blogger draft otherwise.
@@ -36,6 +43,16 @@ const GROQ_PREFERRED_MODELS = [
   'llama-3.1-8b-instant',
 ];
 const RUN_BUDGET_MS = 50000;
+const WEEKLY_POST_LIMIT = 4;
+const AUTOMATION_SCHEDULE = Object.freeze({
+  cron_utc: '0 5 * * 1,3,5,0',
+  timezone: 'Asia/Kolkata',
+  days_ist: ['Monday', 'Wednesday', 'Friday', 'Sunday'],
+  time_ist: '10:30 AM',
+  hobby_window_ist: '10:30 AM - 11:29 AM',
+  posts_per_day: 1,
+  posts_per_week: 4,
+});
 
 let groqModelsCache = null;
 
@@ -93,6 +110,37 @@ function verifyAuth(req) {
   if (!match) return { ok: false, status: 401, error: 'Authorization header missing' };
   if (!safeEqual(match[1].trim(), secret)) return { ok: false, status: 401, error: 'Invalid cron secret' };
   return { ok: true };
+}
+
+// Live publishing is intentionally approval-gated. Missing, false or any value
+// other than "true" keeps both Vercel Cron and manual run requests non-publishing.
+function autoPublishEnabled() {
+  return String(process.env.AUTO_PUBLISH_ENABLED || '').trim().toLowerCase() === 'true';
+}
+
+// Scheduled publishing has a second independent gate. Enabling the manual
+// approval gate for a single approved test must not activate the Vercel Cron
+// schedule until CRON_AUTOMATION_ENABLED is explicitly set to true and deployed.
+function cronAutomationEnabled() {
+  return String(process.env.CRON_AUTOMATION_ENABLED || '').trim().toLowerCase() === 'true';
+}
+
+function weekKeyForRunKey(runKey) {
+  const date = new Date(`${String(runKey || '')}T12:00:00+05:30`);
+  return Number.isNaN(date.getTime()) ? '' : auto.weekKeyIST(date);
+}
+
+function weeklyPublishedCount(state, runKey) {
+  const targetWeek = weekKeyForRunKey(runKey);
+  if (!targetWeek) return 0;
+  const publishedKeys = new Set();
+  for (const item of (state && Array.isArray(state.history) ? state.history : [])) {
+    if (!item || item.status !== 'published') continue;
+    const key = String(item.run_key || item.date_ist || '').trim();
+    if (!key || weekKeyForRunKey(key) !== targetWeek) continue;
+    publishedKeys.add(key);
+  }
+  return publishedKeys.size;
 }
 
 function readBody(req) {
@@ -541,7 +589,7 @@ async function uploadToCloudinary(sourceUrl, publicId, timeoutMs) {
   }
 }
 
-async function resolveImage({ kind, category, query, alt, runKey, timeoutMs }) {
+async function resolveImage({ kind, category, query, alt, runKey, timeoutMs, dryRun = false }) {
   const fallback = categoryFallbackImage(category, kind, alt);
   if (!String(process.env.PIXABAY_API_KEY || '').trim()) {
     log('image', `Pixabay not configured; using category fallback for ${kind} image`);
@@ -551,14 +599,16 @@ async function resolveImage({ kind, category, query, alt, runKey, timeoutMs }) {
   try {
     const source = await fetchPixabayImage(query, timeoutMs);
     let uploaded = null;
-    try {
-      uploaded = await uploadToCloudinary(
-        source.url,
-        `auto-${runKey}-${kind}-${Date.now()}`,
-        Math.max(2000, Math.min(6000, timeoutMs - 1500))
-      );
-    } catch (error) {
-      log('image', `Cloudinary ${kind} upload failed (${auto.describeError(error).message}); using Pixabay URL`);
+    if (!dryRun) {
+      try {
+        uploaded = await uploadToCloudinary(
+          source.url,
+          `auto-${runKey}-${kind}-${Date.now()}`,
+          Math.max(2000, Math.min(6000, timeoutMs - 1500))
+        );
+      } catch (error) {
+        log('image', `Cloudinary ${kind} upload failed (${auto.describeError(error).message}); using Pixabay URL`);
+      }
     }
 
     if (uploaded && uploaded.secure_url) {
@@ -587,7 +637,7 @@ async function resolveImage({ kind, category, query, alt, runKey, timeoutMs }) {
   }
 }
 
-async function resolveImages({ article, topic, runKey, startedAt }) {
+async function resolveImages({ article, topic, runKey, startedAt, dryRun = false }) {
   const timeoutMs = Math.max(2000, Math.min(7000, remainingBudget(startedAt, 9000)));
   const [coverImage, inlineImage] = await Promise.all([
     resolveImage({
@@ -597,6 +647,7 @@ async function resolveImages({ article, topic, runKey, startedAt }) {
       alt: article.cover_alt,
       runKey,
       timeoutMs,
+      dryRun,
     }),
     resolveImage({
       kind: 'inline',
@@ -605,6 +656,7 @@ async function resolveImages({ article, topic, runKey, startedAt }) {
       alt: article.inline_alt,
       runKey,
       timeoutMs,
+      dryRun,
     }),
   ]);
 
@@ -773,6 +825,7 @@ async function finalizePublished({ state, runKey, baseRecord, post, startedAt })
       meta_title: record.meta_title || '',
       meta_description: record.meta_description || '',
       labels: record.labels || [],
+      internal_links: record.internal_links || [],
       word_count: record.word_count || 0,
       post_id: postId,
       url,
@@ -798,12 +851,13 @@ async function finalizePublished({ state, runKey, baseRecord, post, startedAt })
   };
 }
 
-function buildBaseRecord({ article, topic, research, coverImage, inlineImage, runKey }) {
+function buildBaseRecord({ article, topic, research, coverImage, inlineImage, relatedLinks = [], runKey }) {
   const now = auto.isoNow();
   return {
     run_key: runKey,
     run_id: `daily-${runKey}`,
     date_ist: runKey,
+    schedule_slot_ist: runKey,
     status: 'running',
     title: article.title,
     slug: article.slug,
@@ -818,6 +872,7 @@ function buildBaseRecord({ article, topic, research, coverImage, inlineImage, ru
     word_count: article.word_count,
     h2_count: article.h2_count,
     h3_count: article.h3_count,
+    internal_links: Array.isArray(relatedLinks) ? relatedLinks : [],
     post_id: '',
     url: '',
     draft_url: '',
@@ -843,7 +898,7 @@ function duplicateTitleConflict(title, existingTitles, threshold = 0.6) {
 }
 
 // ---------------------------------------------------------------------------
-// Daily run
+// Scheduled run
 // ---------------------------------------------------------------------------
 
 async function handleRunFailure({ error, state, runKey, startedAt, stage }) {
@@ -925,10 +980,44 @@ async function handleRunFailure({ error, state, runKey, startedAt, stage }) {
   };
 }
 
-async function executeRun(startedAt) {
+async function executeRun(startedAt, { dryRun = false, scheduled = false } = {}) {
   const runKey = auto.dateKeyIST();
   let state = null;
   let stage = 'init';
+
+  if (!dryRun && !autoPublishEnabled()) {
+    log('skip', 'Live publishing is disabled (AUTO_PUBLISH_ENABLED is not true); no draft or post will be created');
+    return {
+      statusCode: 200,
+      body: {
+        ok: true,
+        skipped: true,
+        published: false,
+        reason: 'auto_publish_disabled',
+        run_key: runKey,
+        live_publish_enabled: false,
+        cron_automation_enabled: cronAutomationEnabled(),
+        message: 'Live automatic publishing is disabled until AUTO_PUBLISH_ENABLED=true is explicitly set in Vercel Production and the project is redeployed. No history, draft, or post was created.',
+      },
+    };
+  }
+
+  if (!dryRun && scheduled && !cronAutomationEnabled()) {
+    log('skip', 'Scheduled publishing is disabled (CRON_AUTOMATION_ENABLED is not true); no draft or post will be created');
+    return {
+      statusCode: 200,
+      body: {
+        ok: true,
+        skipped: true,
+        published: false,
+        reason: 'cron_automation_disabled',
+        run_key: runKey,
+        live_publish_enabled: true,
+        cron_automation_enabled: false,
+        message: 'The scheduled Vercel Cron run is disabled until CRON_AUTOMATION_ENABLED=true is explicitly set in Vercel Production and the project is redeployed. No history, draft, or post was created.',
+      },
+    };
+  }
 
   try {
     stage = 'history_read';
@@ -946,9 +1035,10 @@ async function executeRun(startedAt) {
         body: {
           ok: true,
           skipped: true,
+          published: false,
           reason: 'already_published_today',
           run_key: runKey,
-          message: 'One post per day only. Today\'s post is already published.',
+          message: 'One post per scheduled IST date only. This date is already published.',
           title: previous.title || '',
           post_id: previous.post_id || '',
           url: previous.url || '',
@@ -956,55 +1046,76 @@ async function executeRun(startedAt) {
       };
     }
 
-    // Preflight write: history must be writable before we touch Blogger.
-    stage = 'history_write';
-    state.last_run = auto.isoNow();
-    state.last_status = 'running';
-    state.last_run_key = runKey;
-    state.last_error = null;
-    const preflight = await store.saveAgentState(state);
-    if (!preflight.ok) {
-      // We know history is not writable; do not publish an untracked post.
-      state = null;
-      throw new StageError('history_write', `History write failed: ${preflight.error || 'unknown error'}`);
+    const weeklyPublished = weeklyPublishedCount(state, runKey);
+    if (weeklyPublished >= WEEKLY_POST_LIMIT) {
+      log('skip', `Weekly limit reached (${weeklyPublished}/${WEEKLY_POST_LIMIT}) for week ${weekKeyForRunKey(runKey)}; skipping ${runKey}`);
+      return {
+        statusCode: 200,
+        body: {
+          ok: true,
+          skipped: true,
+          published: false,
+          reason: 'weekly_limit_reached',
+          run_key: runKey,
+          weekly_published: weeklyPublished,
+          weekly_limit: WEEKLY_POST_LIMIT,
+          message: `Weekly limit of ${WEEKLY_POST_LIMIT} published posts has already been reached for this IST week. No new post was created.`,
+        },
+      };
     }
-    store.appendLog(state, 'info', 'start', `Daily run started for ${runKey}`);
-    await store.saveAgentState(state);
 
-    // Reuse a draft created earlier today by a failed publish attempt. This is
-    // the key retry-safety behavior: no second draft/post is created.
-    const pending = historyRecordForDay(state, runKey);
-    if (pending && pending.post_id && ['draft_created', 'publish_failed'].includes(pending.status)) {
-      log('pending', `Found earlier draft/post for ${runKey}: ${pending.post_id}; checking its status`);
-      let existing = null;
-      try {
-        existing = await blogger.getPost(pending.post_id);
-      } catch (error) {
-        if (error && error.kind === 'notfound') {
-          existing = null;
-        } else {
-          throw new StageError('pending_draft', `Could not read earlier draft: ${auto.describeError(error).message}`, pending);
-        }
+    if (!dryRun) {
+      // Preflight write: history must be writable before we touch Blogger.
+      stage = 'history_write';
+      state.last_run = auto.isoNow();
+      state.last_status = 'running';
+      state.last_run_key = runKey;
+      state.last_error = null;
+      const preflight = await store.saveAgentState(state);
+      if (!preflight.ok) {
+        // We know history is not writable; do not publish an untracked post.
+        state = null;
+        throw new StageError('history_write', `History write failed: ${preflight.error || 'unknown error'}`);
       }
-      if (existing && String(existing.status || '').toUpperCase() === 'LIVE') {
-        return await finalizePublished({ state, runKey, baseRecord: pending, post: existing, startedAt });
-      }
-      if (existing && String(existing.status || '').toUpperCase() === 'DRAFT') {
-        let post;
+      store.appendLog(state, 'info', 'start', `Scheduled run started for ${runKey}`);
+      await store.saveAgentState(state);
+
+      // Reuse a draft created earlier for this IST date by a failed publish
+      // attempt. This is the key retry-safety behavior: no second draft/post
+      // is created, even though Vercel Cron may retry a failed invocation.
+      const pending = historyRecordForDay(state, runKey);
+      if (pending && pending.post_id && ['draft_created', 'publish_failed'].includes(pending.status)) {
+        log('pending', `Found earlier draft/post for ${runKey}: ${pending.post_id}; checking its status`);
+        let existing = null;
         try {
-          post = await publishDraftWithRetry(pending.post_id, pending.title || existing.title || '', runKey);
+          existing = await blogger.getPost(pending.post_id);
         } catch (error) {
-          error.stage = 'publish';
-          error.postId = pending.post_id;
-          error.meta = { ...pending, post_id: pending.post_id };
-          throw error;
+          if (error && error.kind === 'notfound') {
+            existing = null;
+          } else {
+            throw new StageError('pending_draft', `Could not read earlier draft: ${auto.describeError(error).message}`, pending);
+          }
         }
-        return await finalizePublished({ state, runKey, baseRecord: pending, post, startedAt });
+        if (existing && String(existing.status || '').toUpperCase() === 'LIVE') {
+          return await finalizePublished({ state, runKey, baseRecord: pending, post: existing, startedAt });
+        }
+        if (existing && String(existing.status || '').toUpperCase() === 'DRAFT') {
+          let post;
+          try {
+            post = await publishDraftWithRetry(pending.post_id, pending.title || existing.title || '', runKey);
+          } catch (error) {
+            error.stage = 'publish';
+            error.postId = pending.post_id;
+            error.meta = { ...pending, post_id: pending.post_id };
+            throw error;
+          }
+          return await finalizePublished({ state, runKey, baseRecord: pending, post, startedAt });
+        }
+        if (existing) {
+          throw new StageError('pending_draft', `Earlier post has unexpected status ${existing.status || 'unknown'}`, pending);
+        }
+        log('pending', 'Earlier draft no longer exists; continuing with a fresh topic');
       }
-      if (existing) {
-        throw new StageError('pending_draft', `Earlier post has unexpected status ${existing.status || 'unknown'}`, pending);
-      }
-      log('pending', 'Earlier draft no longer exists; continuing with a fresh topic');
     }
 
     // Fresh or existing titles: Blogger live + draft, Supabase portfolio, history.
@@ -1087,10 +1198,9 @@ async function executeRun(startedAt) {
     });
 
     stage = 'images';
-    const { coverImage, inlineImage } = await resolveImages({ article, topic, runKey, startedAt });
-    const finalHtml = auto.buildFinalHtml(article, coverImage, inlineImage);
-    if (!article.title || !article.title.trim() || !finalHtml.trim()) {
-      throw new StageError('images', 'Refusing to publish because title or final HTML is empty');
+    const { coverImage, inlineImage } = await resolveImages({ article, topic, runKey, startedAt, dryRun });
+    if (!article.title || !article.title.trim()) {
+      throw new StageError('images', 'Refusing to publish because title is empty');
     }
     log('images', `Images ready: cover=${coverImage.provider}, inline=${inlineImage.provider}`);
 
@@ -1100,6 +1210,15 @@ async function executeRun(startedAt) {
       blogger.listLivePosts(100),
       blogger.listDrafts(100),
     ]);
+    const relatedLinks = auto.selectRelatedPosts(article, liveNow);
+    const finalHtml = auto.buildFinalHtml(article, coverImage, inlineImage, relatedLinks);
+    if (!finalHtml.trim()) {
+      throw new StageError('images', 'Refusing to publish because final HTML is empty');
+    }
+    if (relatedLinks.length) {
+      log('links', `Selected ${relatedLinks.length} relevant internal link(s) from existing Blogger posts`);
+    }
+
     const conflict = duplicateTitleConflict(article.title, [
       ...liveNow.map(p => p && p.title || ''),
       ...draftsNow
@@ -1112,7 +1231,24 @@ async function executeRun(startedAt) {
         p.published && auto.dateKeyIST(new Date(p.published)) === runKey
       );
       if (liveMatch) {
-        const baseRecord = buildBaseRecord({ article, topic, research, coverImage, inlineImage, runKey });
+        if (dryRun) {
+          return {
+            statusCode: 200,
+            body: {
+              ok: true,
+              dry_run: true,
+              skipped: true,
+              published: false,
+              reason: 'already_published_today',
+              run_key: runKey,
+              title: liveMatch.title || '',
+              post_id: liveMatch.id || '',
+              url: liveMatch.url || '',
+              message: 'A matching live post already exists for this IST date; nothing was written or published.',
+            },
+          };
+        }
+        const baseRecord = buildBaseRecord({ article, topic, research, coverImage, inlineImage, relatedLinks, runKey });
         baseRecord.post_id = liveMatch.id || '';
         baseRecord.url = liveMatch.url || '';
         log('dedupe', `Recovered a live post published today: ${liveMatch.id || 'unknown'}`);
@@ -1127,7 +1263,24 @@ async function executeRun(startedAt) {
       throw new StageError('duplicate', `Similar title already exists on Blogger: "${conflict}"`);
     }
 
-    const baseRecord = buildBaseRecord({ article, topic, research, coverImage, inlineImage, runKey });
+    const baseRecord = buildBaseRecord({ article, topic, research, coverImage, inlineImage, relatedLinks, runKey });
+    if (dryRun) {
+      log('preview', `Preview generated "${baseRecord.title}" (${baseRecord.word_count} words, ${baseRecord.h2_count} H2, ${baseRecord.h3_count} H3, ${relatedLinks.length} internal links); nothing written or published`);
+      return {
+        statusCode: 200,
+        body: {
+          ...baseRecord,
+          ok: true,
+          dry_run: true,
+          published: false,
+          status: 'preview',
+          history_saved: false,
+          content_html: finalHtml,
+          schedule: AUTOMATION_SCHEDULE,
+          note: 'Preview only: no Blogger draft was created, no history was saved, no notification was sent, and nothing was published.',
+        },
+      };
+    }
     const deadlineAt = startedAt + RUN_BUDGET_MS;
 
     let created;
@@ -1173,6 +1326,22 @@ async function executeRun(startedAt) {
 
     return await finalizePublished({ state, runKey, baseRecord: draftRecord, post, startedAt });
   } catch (error) {
+    if (dryRun) {
+      const stageName = (error && error.stage) || stage || 'run';
+      logFailure(stageName, error);
+      return {
+        statusCode: 500,
+        body: {
+          ok: false,
+          dry_run: true,
+          published: false,
+          status: 'preview_failed',
+          run_key: runKey,
+          stage: stageName,
+          error: auto.describeError(error).message,
+        },
+      };
+    }
     return await handleRunFailure({ error, state, runKey, startedAt, stage });
   }
 }
@@ -1265,12 +1434,31 @@ async function runValidation() {
   }
 
   const allOk = checks.every(check => check.ok);
+  const livePublishingEnabled = autoPublishEnabled();
+  const cronPublishingEnabled = cronAutomationEnabled();
   return {
     ok: allOk,
     checks,
     timestamp: auto.isoNow(),
-    timezone: 'Asia/Kolkata',
-    schedule: '0 5 * * * UTC = 10:30 AM IST daily',
+    timezone: AUTOMATION_SCHEDULE.timezone,
+    schedule: '0 5 * * 1,3,5,0 UTC = 10:30 AM IST on Monday, Wednesday, Friday and Sunday (4 posts/week)',
+    schedule_details: AUTOMATION_SCHEDULE,
+    live_publish_enabled: livePublishingEnabled,
+    cron_automation_enabled: cronPublishingEnabled,
+    ready_for_manual_live: allOk && livePublishingEnabled,
+    ready_for_live: allOk && livePublishingEnabled && cronPublishingEnabled,
+    publishing_gate: {
+      env: 'AUTO_PUBLISH_ENABLED',
+      enabled: livePublishingEnabled,
+      status: livePublishingEnabled ? 'enabled' : 'disabled_until_explicit_approval',
+    },
+    cron_publishing_gate: {
+      env: 'CRON_AUTOMATION_ENABLED',
+      enabled: cronPublishingEnabled,
+      status: cronPublishingEnabled ? 'enabled' : 'disabled_until_explicit_approval',
+    },
+    weekly_post_limit: WEEKLY_POST_LIMIT,
+    preview_action: 'available (?action=preview; non-writing, non-publishing)',
     storage,
     notificationChannels: channels,
     blog: blogInfo,
@@ -1301,6 +1489,8 @@ async function runWriteProbe() {
       ? { mode: saved.mode, backend: saved.backend || '' }
       : { error: saved.error || 'History write failed' }),
     read_backend: loaded.backend || '',
+    live_publish_enabled: autoPublishEnabled(),
+    cron_automation_enabled: cronAutomationEnabled(),
     storage: store.storageInfo(),
     history_count: state.history.length,
     logs_count: state.logs.length,
@@ -1335,15 +1525,22 @@ module.exports = async function handler(req, res) {
       const result = await runValidation();
       return send(res, result.ok ? 200 : 500, result);
     }
+    if (action === 'preview') {
+      const result = await executeRun(startedAt, { dryRun: true });
+      return send(res, result.statusCode, result.body);
+    }
     if (action === 'probe') {
       const result = await runWriteProbe();
       return send(res, result.ok ? 200 : 500, result);
     }
     if (action !== 'run') {
-      return send(res, 400, { ok: false, error: 'Unknown action. Use action=run, action=validate or action=probe.' });
+      return send(res, 400, { ok: false, error: 'Unknown action. Use action=run, action=preview, action=validate or action=probe.' });
     }
-    log('request', `Authorized ${req.method} run request received`);
-    const result = await executeRun(startedAt);
+    // Vercel Cron uses GET. Manual live runs must use POST so enabling the
+    // manual publishing gate cannot trigger scheduled automation on its own.
+    const scheduled = req.method === 'GET';
+    log('request', `Authorized ${req.method} ${scheduled ? 'scheduled' : 'manual'} run request received`);
+    const result = await executeRun(startedAt, { scheduled });
     return send(res, result.statusCode, result.body);
   } catch (error) {
     const message = auto.describeError(error).message;

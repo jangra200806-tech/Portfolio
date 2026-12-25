@@ -3,7 +3,9 @@
 .env.local
 .env.*.local
 *.env
-!.env.example
+!*.env.example
+projects/env file
+projects/*.env
 
 # Dependencies
 node_modules/
