@@ -93,6 +93,14 @@
   ],
   "crons": [
     {
+      "path": "/api/cron",
+      "schedule": "30 3 * * *"
+    },
+    {
+      "path": "/api/cron",
+      "schedule": "30 12 * * *"
+    },
+    {
       "path": "/api/auto-post",
       "schedule": "0 5 * * 1,3,5,0"
     }
