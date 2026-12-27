@@ -15,8 +15,9 @@ async function generateSitemap() {
   
   const { data: posts, error } = await sb
     .from('blog_posts')
-    .select('slug, updated_at, created_at')
+    .select('slug, updated_at, created_at, published_at, hide_from_google, noindex')
     .eq('published', true)
+    .eq('status', 'published')
     .order('created_at', { ascending: false });
   
   if (error) {
@@ -39,12 +40,14 @@ async function generateSitemap() {
     { url: '/privacy-policy', changefreq: 'yearly', priority: 0.3 },
   ];
   
-  const blogUrls = (posts || []).map(post => ({
-    url: `/blog/${post.slug}`,
-    lastmod: String(post.updated_at || post.published_at || post.created_at || '').split('T')[0] || undefined,
-    changefreq: 'weekly',
-    priority: 0.7
-  }));
+  const blogUrls = (posts || [])
+    .filter(post => post.slug && !post.hide_from_google && !post.noindex)
+    .map(post => ({
+      url: `/blog/${post.slug}`,
+      lastmod: String(post.updated_at || post.published_at || post.created_at || '').split('T')[0] || undefined,
+      changefreq: 'weekly',
+      priority: 0.7
+    }));
   
   const allUrls = [...staticPages, ...blogUrls];
   
@@ -65,44 +68,7 @@ ${allUrls.map(page => `  <url>
   fs.writeFileSync(outputPath, sitemap);
   console.log(`Sitemap generated at ${outputPath}`);
   console.log(`Total URLs: ${allUrls.length}`);
-  
-  // Also generate robots.txt
-  const robots = `# Public portfolio and blog crawling
-User-agent: *
-Allow: /
-Disallow: /admin
-Disallow: /api/
-
-User-agent: Googlebot
-Allow: /
-Disallow: /admin
-Disallow: /api/
-
-User-agent: Bingbot
-Allow: /
-Disallow: /admin
-Disallow: /api/
-
-User-agent: OAI-SearchBot
-Allow: /
-Disallow: /admin
-Disallow: /api/
-
-User-agent: GPTBot
-Allow: /
-Disallow: /admin
-Disallow: /api/
-
-User-agent: PerplexityBot
-Allow: /
-Disallow: /admin
-Disallow: /api/
-
-Sitemap: ${BASE_URL}/sitemap.xml
-`;
-  
-  fs.writeFileSync(path.join(__dirname, '..', 'robots.txt'), robots);
-  console.log('robots.txt generated');
+  console.log('robots.txt is maintained as a source file and is not overwritten by this script.');
 }
 
 generateSitemap().catch(console.error);

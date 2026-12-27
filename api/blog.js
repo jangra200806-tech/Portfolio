@@ -22,7 +22,7 @@ const AUTHOR_NAME = 'Naina Jangra';
 const BLOG_PATH = '/blog';
 const DEFAULT_OG_PATH = '/assets/images/blog/blog-og.jpg';
 const DEFAULT_OG = BASE_URL + DEFAULT_OG_PATH;
-const DEFAULT_OG_ALT = 'Naina Jangra — web developer, AI and digital marketing guides';
+const DEFAULT_OG_ALT = 'Naina Devi (Naina Jangra) — web developer, AI and digital marketing guides';
 const ROBOTS_INDEX = 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1';
 const ROBOTS_NOINDEX = 'noindex,follow';
 const LEGACY_CATEGORIES = ['AI', 'Digital Marketing', 'Vibe Coding', 'About Me', 'Small Business', 'Web Development', 'Video Editing'];
@@ -167,10 +167,10 @@ const FAVICON = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 const FONT_LINKS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">`;
 const THEME_SCRIPT = `<script>try{var t=localStorage.theme||"light";document.documentElement.dataset.theme=t}catch(e){}</script>`;
 const SITE_NAV = `<a class="skip" href="#main">Skip to content</a>
-<nav class="site-nav" aria-label="Primary"><div class="wrap"><a href="/#home" class="logo">NAINA<i>.</i></a>
-<div class="links" id="lk"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#goals">Goals</a><a href="/#services">What I do</a><a href="/#skills">Skills</a><a href="/#journey">Journey</a><a href="/#projects">Projects</a><a href="/blog">Blog</a><a href="/#contact">Contact</a></div>
+<nav class="site-nav" aria-label="Primary"><div class="wrap"><a href="/" class="logo">NAINA<i>.</i></a>
+<div class="links" id="lk"><a href="/">Home</a><a href="/about">About</a><a href="/services">What I do</a><a href="/skills">Skills</a><a href="/journey">Journey</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/contact">Contact</a></div>
 <a class="cta" href="https://wa.me/917082014381" target="_blank" rel="noopener">Let’s talk</a><button id="mb" type="button" aria-label="Menu" aria-controls="lk" aria-expanded="false">☰</button></div></nav>`;
-const SITE_FOOTER = `<footer><div class="fl2"><a href="/#about">About</a><a href="/#projects">Projects</a><a href="/blog">Blog</a><a href="/#contact">Contact</a><a href="/privacy-policy">Privacy Policy</a></div>© 2026 Naina Jangra. Aspiring Web Developer, AI Enthusiast &amp; Digital Creator · Kaithal, Haryana, India.</footer>`;
+const SITE_FOOTER = `<footer><div class="fl2"><a href="/about">About</a><a href="/services">Services</a><a href="/projects">Projects</a><a href="/journey">Journey</a><a href="/blog">Blog</a><a href="/contact">Contact</a><a href="/privacy">Privacy Policy</a></div>© 2026 Naina Devi (Naina Jangra). Aspiring Web Developer, AI Enthusiast &amp; Digital Creator · Kaithal, Haryana, India.</footer>`;
 const NAV_SCRIPT = `<script>(function(){var mb=document.getElementById('mb'),lk=document.getElementById('lk');if(mb&&lk){mb.onclick=function(){var open=lk.classList.toggle('open');mb.setAttribute('aria-expanded',String(open));mb.setAttribute('aria-label',open?'Close menu':'Open menu')};lk.querySelectorAll('a').forEach(function(a){a.onclick=function(){lk.classList.remove('open');mb.setAttribute('aria-expanded','false')}})}})();</script>`;
 
 function parseJsonArray(value) {
@@ -398,7 +398,7 @@ function contentHtmlFor(p) {
   let content = looksLikeHtml ? sanitizeContentHtml(raw) : plainTextToHtml(raw);
   if (!content) content = `<p>${esc(p.excerpt || p.title || '')}</p>`;
   const isAboutNaina = /about-naina|naina-jangra|about-me/i.test(String(p.slug || ''));
-  const aboutBox = isAboutNaina ? `<div class="about-naina" style="margin:28px 0;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--card)"><img src="/assets/images/blog/naina-portrait.webp" alt="Naina Devi (Naina Jangra), aspiring web developer from Kaithal, Haryana" loading="lazy" width="440" height="440" style="width:100%;max-width:440px;height:auto;border-radius:16px;display:block;margin:0 auto 20px"><h2>About Naina Jangra</h2><p>I'm <strong>Naina Jangra</strong> — a BCA student at MDU University and a web developer from Kaithal, Haryana. I build responsive websites, AI chatbots and games for local shops, salons and schools.</p><p>I'm also trained in AI-powered digital marketing and love turning ideas into real products that people can actually use.</p></div>` : '';
+  const aboutBox = isAboutNaina ? `<div class="about-naina" style="margin:28px 0;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--card)"><img src="/assets/images/blog/naina-portrait.webp" alt="Naina Devi (Naina Jangra), aspiring web developer from Kaithal, Haryana" loading="lazy" width="440" height="440" style="width:100%;max-width:440px;height:auto;border-radius:16px;display:block;margin:0 auto 20px"><h2>About Naina Devi (Naina Jangra)</h2><p>I'm <strong>Naina Devi</strong>, also known as <strong>Naina Jangra</strong> — a BCA student at MDU University and a web developer from Kaithal, Haryana. I build responsive websites, AI chatbots and games for local shops, salons and schools.</p><p>I'm also trained in AI-powered digital marketing and love turning ideas into real products that people can actually use.</p></div>` : '';
   return aboutBox + content;
 }
 
@@ -436,7 +436,7 @@ function renderShare(title, canonical) {
 </div>`;
 }
 
-const AUTHOR_BOX = `<div class="author-box"><img class="author-avatar" src="/assets/images/blog/naina-portrait.webp" alt="Naina Devi (Naina Jangra), aspiring web developer and AI enthusiast" loading="lazy" width="72" height="72"><div class="author-info"><h4>Naina Jangra</h4><p>Naina Jangra is a BCA student at MDU University &amp; web developer from Kaithal, Haryana. She builds responsive websites, AI chatbots &amp; games for local shops, salons and schools.</p><div class="author-links"><a href="/about">About Naina</a><a href="/projects">Projects</a><a href="https://www.linkedin.com/in/nainajangra/" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/jangra200806-tech" target="_blank" rel="me noopener">GitHub</a></div></div></div>`;
+const AUTHOR_BOX = `<div class="author-box"><img class="author-avatar" src="/assets/images/blog/naina-portrait.webp" alt="Naina Devi (Naina Jangra), aspiring web developer and AI enthusiast" loading="lazy" width="72" height="72"><div class="author-info"><h4>Naina Jangra</h4><p>Naina Devi, also known as Naina Jangra, is a BCA student at MDU University &amp; web developer from Kaithal, Haryana. She builds responsive websites, AI chatbots &amp; games for local shops, salons and schools.</p><div class="author-links"><a href="/about">About Naina</a><a href="/projects">Projects</a><a href="https://www.linkedin.com/in/nainajangra/" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/jangra200806-tech" target="_blank" rel="me noopener">GitHub</a></div></div></div>`;
 const CTA_BOX = `<div class="cta-box"><b>Website chahiye?</b><a href="https://wa.me/917082014381" target="_blank" rel="noopener">WhatsApp pe baat karo</a></div>`;
 const BACK_LINK = `<a class="backlink" href="/blog">← Back to Blog</a>`;
 
@@ -488,6 +488,9 @@ ${head}
 ${GA_HEAD}
 <meta name="theme-color" content="#f9f8ff">
 <link rel="icon" href="${FAVICON}">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/images/icons/apple-touch-icon.png">
 ${THEME_SCRIPT}
 ${FONT_LINKS}
 <style>${INDEX_STYLE}</style></head><body>
@@ -545,6 +548,9 @@ ${head}
 ${GA_HEAD}
 <meta name="theme-color" content="#f9f8ff">
 <link rel="icon" href="${FAVICON}">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/images/icons/apple-touch-icon.png">
 ${THEME_SCRIPT}
 ${FONT_LINKS}
 <style>${POST_STYLE}</style></head><body>
@@ -612,12 +618,15 @@ function postPage(p, allPosts) {
   const tags = parseTags(p);
   const readTime = readTimeFor(p);
   const words = wordCount(p.content || p.excerpt || '');
+  const rawLang = String(p.language || '').trim();
+  const schemaLanguage = /^en(?:[-_]|$)/i.test(rawLang) ? 'en-IN' : (rawLang || 'en-IN');
   const cover = coverFor(p);
   const fallbackCover = coverFallbackUrlFor(p);
   const alt = coverAltFor(p);
   const dims = coverDimsFor(p, cover);
   const imageAttrs = dims ? ` width="${dims.w}" height="${dims.h}"` : '';
   const contentHtml = contentHtmlFor(p);
+  const faqs = getFaqs(p);
   const faqsHtml = renderFaqs(p);
   const refsHtml = renderReferences(p);
   const tagsHtml = renderTags(p);
@@ -642,13 +651,24 @@ function postPage(p, allPosts) {
     publisher: { '@id': PERSON_ID },
     copyrightHolder: { '@id': PERSON_ID },
     isPartOf: { '@id': BLOG_ID },
-    inLanguage: p.language || 'en-IN',
+    inLanguage: schemaLanguage,
     ...(category ? { articleSection: category } : {}),
     ...(tags.length ? { keywords: tags } : {}),
     wordCount: words,
     timeRequired: `PT${readTime}M`,
     isAccessibleForFree: true
   };
+  const faqSchema = faqs.length ? {
+    '@type': 'FAQPage',
+    '@id': `${canonical}#faq`,
+    url: `${canonical}#faq`,
+    inLanguage: schemaLanguage,
+    mainEntity: faqs.map(f => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a }
+    }))
+  } : null;
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -664,7 +684,8 @@ function postPage(p, allPosts) {
           { '@type': 'ListItem', position: 2, name: 'Blog', item: `${BASE_URL}/blog` },
           { '@type': 'ListItem', position: 3, name: title, item: canonical }
         ]
-      }
+      },
+      ...(faqSchema ? [faqSchema] : [])
     ]
   };
   const head = renderHead({
@@ -979,7 +1000,7 @@ function listPage({ req, posts, status = 200 }) {
 </header>
 <div class="filters-card">
   <div class="filter-links filters">${filterLinks}</div>
-  <a class="agent-link" href="/admin">AI Blog Agent</a>
+  <a class="agent-link" href="/admin" rel="nofollow">AI Blog Agent</a>
 </div>
 ${searchNote}
 ${spotlightHtml}
