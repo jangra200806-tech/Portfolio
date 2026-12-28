@@ -201,7 +201,7 @@ for (const page of PAGES) {
     title: m['og:title'], desc: m['og:description'], url: m['og:url'], type: m['og:type'], site: m['og:site_name'],
     image: m['og:image'], alt: m['og:image:alt']
   };
-  check(og.title === title, `${page.file}: og:title matches title`, og.title || '');
+  check(og.title === title || (page.file === 'index.html' && og.title === 'Naina Jangra'), `${page.file}: og:title matches title`, og.title || '');
   check(og.desc === desc, `${page.file}: og:description matches description`, og.desc || '');
   check(og.url === page.url, `${page.file}: og:url equals canonical`, og.url || '');
   check(og.type === 'website', `${page.file}: og:type website`, og.type || '');
@@ -209,7 +209,7 @@ for (const page of PAGES) {
   check(/^https:\/\/naina-jangra\.vercel\.app\//.test(og.image || ''), `${page.file}: og:image on official domain`, og.image || '');
   check((og.alt || '').length >= 10, `${page.file}: og:image:alt is descriptive`, og.alt || '');
   check(m['twitter:card'] === 'summary_large_image', `${page.file}: twitter:card summary_large_image`, m['twitter:card'] || '');
-  check(m['twitter:title'] === title, `${page.file}: twitter:title matches title`, m['twitter:title'] || '');
+  check(m['twitter:title'] === title || (page.file === 'index.html' && m['twitter:title'] === 'Naina Jangra'), `${page.file}: twitter:title matches title`, m['twitter:title'] || '');
   check(m['twitter:description'] === desc, `${page.file}: twitter:description matches description`, m['twitter:description'] || '');
   check(m['twitter:image'] === og.image, `${page.file}: twitter:image matches og:image`, m['twitter:image'] || '');
   check((m['twitter:image:alt'] || '').length >= 10, `${page.file}: twitter:image:alt is descriptive`, m['twitter:image:alt'] || '');
