@@ -1,4 +1,5 @@
 const { POST_STYLE, INDEX_STYLE } = require('./_lib/blog-styles');
+const { applyPendingSeoUpgrade } = require('./_lib/blog-seo-upgrade');
 
 const RAW_BASE_URL = String(process.env.BASE_URL || '').trim().replace(/\/+$/, '');
 const BASE_URL = /^https?:\/\/[^/\s]+/i.test(RAW_BASE_URL) ? RAW_BASE_URL : 'https://naina-jangra.vercel.app';
@@ -1059,7 +1060,7 @@ async function rest(query) {
   });
   const data = await r.json();
   if (!r.ok) throw new Error('Supabase ' + r.status + ': ' + (data && data.message ? data.message : JSON.stringify(data)));
-  return data;
+  return Array.isArray(data) ? data.map(applyPendingSeoUpgrade) : data;
 }
 
 async function handler(req, res) {
