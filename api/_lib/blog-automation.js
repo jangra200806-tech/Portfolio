@@ -32,7 +32,7 @@ const CATEGORY_FALLBACKS = {
   },
   'Personal Branding': {
     cover: '/assets/images/blog/blog-og.jpg',
-    inline: '/assets/images/blog/naina-portrait.webp',
+    inline: '/assets/images/blog/naina-portrait-2026.webp',
     coverAlt: 'Illustration about building a personal brand online',
     inlineAlt: 'Portrait of Naina Jangra, website builder and digital creator',
   },

@@ -531,7 +531,7 @@ async function buildArticle({ topic, research, existingTitles, startedAt }) {
 function categoryFallbackImage(category, kind, alt) {
   const fallback = auto.CATEGORY_FALLBACKS[category] || auto.CATEGORY_FALLBACKS['Blogging & Online Growth'];
   const path = kind === 'inline' ? fallback.inline : fallback.cover;
-  const isPortrait = path.includes('naina-portrait.webp');
+  const isPortrait = path.includes('naina-portrait');
   return {
     url: `${siteUrl()}${path}`,
     width: isPortrait ? 600 : 1200,
