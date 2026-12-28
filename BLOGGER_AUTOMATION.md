@@ -106,10 +106,13 @@ run uses `POST` and requires only `AUTO_PUBLISH_ENABLED=true`.
    metadata lengths, unsupported statistics/claims and duplicate titles before
    publishing. Headline capitalization and overlong/undersized meta descriptions
    are normalized deterministically.
-9. Fetch two Pixabay images (cover + inline). Upload them to Cloudinary when a
-   valid `CLOUDINARY_URL` is configured; otherwise use the Pixabay image URL (or
-   a curated category image as the final fallback). Both images have descriptive
-   alt text. Standalone images are removed from model HTML.
+9. Fetch two Pixabay images (cover + inline) as optional search candidates.
+   Upload them to Cloudinary when a valid `CLOUDINARY_URL` is configured. Raw
+   Pixabay `/get/` URLs are never published directly because they are
+   hotlink-protected and expire with HTTP 400; when Cloudinary is unavailable or
+   upload fails, stable bundled category images on the site are used instead.
+   Both images have descriptive alt text. Standalone images are removed from
+   model HTML.
 10. Add up to two relevant internal links to existing live Blogger posts when
     at least two meaningful tokens match and titles are not near-duplicates. If
     no relevant post matches, no link block is added.
@@ -166,7 +169,7 @@ Images and research:
 
 | Variable | Purpose |
 | --- | --- |
-| `CLOUDINARY_URL` | Optional image hosting as `cloudinary://api_key:api_secret@cloud_name`; a placeholder or invalid value is skipped and Pixabay URLs are used |
+| `CLOUDINARY_URL` | Optional image hosting as `cloudinary://api_key:api_secret@cloud_name`; a placeholder or invalid value is skipped and bundled category images on the site are used (raw Pixabay URLs are never published) |
 
 Notifications (at least one):
 
@@ -214,8 +217,9 @@ verifies write + readback on that backend without publishing.
   returned by the endpoint; set it per post in Blogger's UI only if desired.
 - Blogger's post title is the article's H1; the body intentionally avoids a
   second H1 and uses H2/H3 sections.
-- If Cloudinary credentials are missing/invalid, images remain on Pixabay URLs or
-  the curated local fallback images; the article still publishes.
+- If Cloudinary credentials are missing/invalid or an upload fails, the bundled
+  category images hosted on the portfolio site are used so Blogger posts never
+  contain fragile Pixabay hotlink URLs; the article still publishes.
 - Vercel Cron schedules use UTC. Vercel Hobby cron executions may start later
   within the scheduled hour. The run key is always the IST date.
 - `?action=preview` never writes history or publishes, but it does call Groq,

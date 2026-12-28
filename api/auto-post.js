@@ -607,7 +607,7 @@ async function resolveImage({ kind, category, query, alt, runKey, timeoutMs, dry
           Math.max(2000, Math.min(6000, timeoutMs - 1500))
         );
       } catch (error) {
-        log('image', `Cloudinary ${kind} upload failed (${auto.describeError(error).message}); using Pixabay URL`);
+        log('image', `Cloudinary ${kind} upload failed (${auto.describeError(error).message}); using category fallback`);
       }
     }
 
@@ -623,14 +623,11 @@ async function resolveImage({ kind, category, query, alt, runKey, timeoutMs, dry
         sourceImageUrl: source.url,
       };
     }
-    return {
-      url: source.url,
-      width: source.width,
-      height: source.height,
-      alt: alt || fallback.alt,
-      provider: 'pixabay',
-      sourceImageUrl: source.url,
-    };
+    // Never publish raw Pixabay /get/ URLs: they are hotlink-protected and start
+    // returning HTTP 400 after a short time, leaving Blogger posts with broken
+    // images. Use the bundled, same-origin category image instead.
+    log('image', `Pixabay ${kind} image was not re-hosted; using bundled category fallback`);
+    return fallback;
   } catch (error) {
     log('image', `Pixabay ${kind} image failed (${auto.describeError(error).message}); using category fallback`);
     return fallback;
@@ -1363,8 +1360,8 @@ async function runValidation() {
     cloudinaryConfigured()
       ? 'configured'
       : (String(process.env.CLOUDINARY_URL || '').trim()
-        ? 'placeholder/invalid URL; images use Pixabay or fallback URLs'
-        : 'not configured; images use Pixabay or fallback URLs'));
+        ? 'placeholder/invalid URL; images use bundled category fallback URLs'
+        : 'not configured; images use bundled category fallback URLs'));
 
   try {
     const plan = await groqModelPlan(8000);
