@@ -20,7 +20,7 @@ const SITE_NAME = 'Naina Devi (Naina Jangra) Portfolio';
 const SITE_ALT_NAME = 'Naina Jangra Portfolio';
 const AUTHOR_NAME = 'Naina Jangra';
 const BLOG_PATH = '/blog';
-const DEFAULT_OG_PATH = '/assets/images/og-image.jpg';
+const DEFAULT_OG_PATH = '/assets/images/og-image-jangra.jpg';
 const DEFAULT_OG = BASE_URL + DEFAULT_OG_PATH;
 const DEFAULT_OG_ALT = 'Naina Devi (Naina Jangra) — Web Developer & AI Creator from Kaithal, Haryana';
 const ROBOTS_INDEX = 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1';
@@ -45,7 +45,7 @@ const CATEGORY_FALLBACK = {
   'AI': '/assets/images/blog/chatgpt-ai.jpg',
   'Digital Marketing': '/assets/images/blog/digital-marketing.jpg',
   'Vibe Coding': '/assets/images/blog/vibe-coding.jpg',
-  'About Me': '/assets/images/og-image.jpg',
+  'About Me': '/assets/images/og-image-jangra.jpg',
   'Small Business': '/assets/images/blog/kaithal-shop.jpg',
   'Web Development': '/assets/images/blog/no-code-website.jpg',
   'Video Editing': '/assets/images/blog/youtube-algorithm.jpg',
