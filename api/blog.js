@@ -20,9 +20,9 @@ const SITE_NAME = 'Naina Devi (Naina Jangra) Portfolio';
 const SITE_ALT_NAME = 'Naina Jangra Portfolio';
 const AUTHOR_NAME = 'Naina Jangra';
 const BLOG_PATH = '/blog';
-const DEFAULT_OG_PATH = '/assets/images/blog/blog-og.jpg';
+const DEFAULT_OG_PATH = '/assets/images/og-image.png';
 const DEFAULT_OG = BASE_URL + DEFAULT_OG_PATH;
-const DEFAULT_OG_ALT = 'Naina Devi (Naina Jangra) — web developer, AI and digital marketing guides';
+const DEFAULT_OG_ALT = 'Naina Devi (Naina Jangra) — Web Developer & AI Creator from Kaithal, Haryana';
 const ROBOTS_INDEX = 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1';
 const ROBOTS_NOINDEX = 'noindex,follow';
 const LEGACY_CATEGORIES = ['AI', 'Digital Marketing', 'Vibe Coding', 'About Me', 'Small Business', 'Web Development', 'Video Editing'];
@@ -45,7 +45,7 @@ const CATEGORY_FALLBACK = {
   'AI': '/assets/images/blog/chatgpt-ai.jpg',
   'Digital Marketing': '/assets/images/blog/digital-marketing.jpg',
   'Vibe Coding': '/assets/images/blog/vibe-coding.jpg',
-  'About Me': '/assets/images/blog/blog-og.jpg',
+  'About Me': '/assets/images/og-image.png',
   'Small Business': '/assets/images/blog/kaithal-shop.jpg',
   'Web Development': '/assets/images/blog/no-code-website.jpg',
   'Video Editing': '/assets/images/blog/youtube-algorithm.jpg',
@@ -90,6 +90,13 @@ const absUrl = u => {
 const absAsset = u => {
   const s = absUrl(u);
   return /^https?:\/\//i.test(s) ? s : '';
+};
+const imageMimeType = u => {
+  const clean = String(u || '').split(/[?#]/)[0];
+  if (/\.png$/i.test(clean)) return 'image/png';
+  if (/\.webp$/i.test(clean)) return 'image/webp';
+  if (/\.jpe?g$/i.test(clean)) return 'image/jpeg';
+  return '';
 };
 const jsonLd = obj => JSON.stringify(obj).replace(/</g, '\\u003c');
 
@@ -445,6 +452,9 @@ function renderHead(o) {
   const description = o.description;
   const image = absAsset(o.image) || DEFAULT_OG;
   const imageAlt = o.imageAlt || DEFAULT_OG_ALT;
+  const imageWidth = Number(o.imageWidth) || (image === DEFAULT_OG ? 1200 : 0);
+  const imageHeight = Number(o.imageHeight) || (image === DEFAULT_OG ? 630 : 0);
+  const imageType = o.imageType || imageMimeType(image);
   const tags = [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${attr(description)}">`,
@@ -458,8 +468,9 @@ function renderHead(o) {
     o.ogUrl ? `<meta property="og:url" content="${attr(o.ogUrl)}">` : '',
     `<meta property="og:site_name" content="${SITE_NAME}">`,
     `<meta property="og:image" content="${attr(image)}">`,
-    o.imageWidth && o.imageHeight ? `<meta property="og:image:width" content="${Number(o.imageWidth)}">` : '',
-    o.imageWidth && o.imageHeight ? `<meta property="og:image:height" content="${Number(o.imageHeight)}">` : '',
+    imageWidth && imageHeight ? `<meta property="og:image:width" content="${Number(imageWidth)}">` : '',
+    imageWidth && imageHeight ? `<meta property="og:image:height" content="${Number(imageHeight)}">` : '',
+    imageType ? `<meta property="og:image:type" content="${attr(imageType)}">` : '',
     `<meta property="og:image:alt" content="${attr(imageAlt)}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${attr(o.twitterTitle || o.ogTitle || title)}">`,
