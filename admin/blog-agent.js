@@ -859,7 +859,7 @@
         meta_description: article.meta_description,
         tags: article.keywords.join(", "),
         author_name: "Naina Jangra",
-        language: settings.language === "hinglish" ? "hinglish" : "en"
+        language: settings.language === "hinglish" ? "hi-Latn" : "en-IN"
       };
       if (Array.isArray(article.faqs) && article.faqs.length) row.faqs = article.faqs;
       if (dims && dims.width && dims.height) {

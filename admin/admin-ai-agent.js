@@ -17,6 +17,21 @@ const BLOG_LANGUAGES = [
   { value: "hinglish", label: "Hinglish" }
 ];
 
+function toSchemaLanguage(value) {
+  const raw = String(value == null ? "" : value).trim().toLowerCase().replace(/_/g, "-");
+  if (!raw || raw === "en" || raw === "english" || raw === "en-in") return "en-IN";
+  if (raw === "hi" || raw === "hindi" || raw === "hi-in") return "hi-IN";
+  if (raw === "hinglish" || raw === "hi-latn" || raw === "hi-latn-in") return "hi-Latn";
+  return /^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/.test(raw) ? raw : "en-IN";
+}
+
+function fromSchemaLanguage(value) {
+  const raw = String(value == null ? "" : value).trim().toLowerCase().replace(/_/g, "-");
+  if (raw === "hi" || raw === "hindi" || raw === "hi-in") return "hi";
+  if (raw === "hinglish" || raw === "hi-latn" || raw === "hi-latn-in") return "hinglish";
+  return "en";
+}
+
 const DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b";
 
 // Helper: safely convert any Groq response value to text string
@@ -71,7 +86,7 @@ function buildSavePayload(s, published, isDraft = false) {
     focus_keyword: s.focus_keyword || "",
     experience_notes: s.experience_notes || "",
     target_reader: s.target_reader || "",
-    language: s.language || "en",
+    language: toSchemaLanguage(s.language),
     slug: finalSlug,
     category: s.category || "Web Development",
     tags: s.tags || "",
@@ -504,7 +519,7 @@ Return JSON:
     aiState.focus_keyword = meta.focus_keyword || topic.split(' ').slice(0, 4).join(' ');
     aiState.category = meta.category || "Web Development";
     aiState.target_reader = meta.target_reader || "Beginners learning about " + topic;
-    aiState.language = meta.language || "en";
+    aiState.language = fromSchemaLanguage(meta.language || "en");
     aiState.audience = "beginners";
     aiState.tone = "friendly";
     aiState.wordCount = "800";
@@ -2413,7 +2428,7 @@ async function aiEditPost(id) {
     focus_keyword: data.focus_keyword || "",
     experience_notes: data.experience_notes || "",
     target_reader: data.target_reader || "",
-    language: data.language || "en",
+    language: fromSchemaLanguage(data.language || "en"),
     audience: "beginners",
     tone: "friendly",
     wordCount: "1500",

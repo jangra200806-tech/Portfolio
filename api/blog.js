@@ -69,6 +69,13 @@ const clampText = (value, max) => {
   return cut + '…';
 };
 const trunc = (value, max) => clampText(value, max);
+const schemaLanguage = value => {
+  const raw = String(value == null ? '' : value).trim().toLowerCase().replace(/_/g, '-');
+  if (!raw || raw === 'en' || raw === 'english' || raw === 'en-in') return 'en-IN';
+  if (raw === 'hi' || raw === 'hindi' || raw === 'hi-in') return 'hi-IN';
+  if (raw === 'hinglish' || raw === 'hi-latn' || raw === 'hi-latn-in') return 'hi-Latn';
+  return /^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/.test(raw) ? raw : 'en-IN';
+};
 const wordCount = s => {
   const t = stripTags(s);
   return t ? t.split(/\s+/).filter(Boolean).length : 0;
@@ -249,10 +256,30 @@ function localCoverDims(url) {
   if (/\/assets\/images\/blog\/[^/?#]+\.(?:jpe?g|png|webp)(?:$|\?)/i.test(url)) return { w: 1200, h: 630 };
   return null;
 }
+// Existing production covers uploaded before dimension fields were saved.
+// Keeping their real intrinsic sizes makes og:image:width/height and schema image dimensions truthful.
+const LEGACY_COVER_DIMS = new Map([
+  ['1797066905367-what-is-prompt-engineering.webp', { w: 1200, h: 628 }],
+  ['1797066888478-images__13_.jpg', { w: 596, h: 335 }],
+  ['1797067044823-1796196620361-SEO_Infographic_Icon_Network.png', { w: 1774, h: 887 }],
+  ['1797067382187-images__15_.jpg', { w: 738, h: 414 }],
+  ['1797067270977-how-the-youtube-algorithm-works.png', { w: 1184, h: 666 }],
+  ['1797067450466-images__16_.jpg', { w: 738, h: 387 }],
+  ['1797067515389-images__17_.jpg', { w: 547, h: 365 }],
+  ['1797084146797-images__18_.jpg', { w: 678, h: 452 }],
+  ['1797084239391-WhatsApp_Image_2026-12-12_at_7.33.38_PM.jpeg', { w: 1086, h: 1448 }],
+  ['1797084348918-images.png', { w: 605, h: 330 }],
+]);
 function coverDimsFor(p, coverUrl) {
   const w = Number(p.cover_image_width), h = Number(p.cover_image_height);
   if (Number.isFinite(w) && Number.isFinite(h) && w > 0 && h > 0) return { w: Math.round(w), h: Math.round(h) };
-  const local = localCoverDims(coverUrl || coverFor(p));
+  const cleanUrl = String(coverUrl || coverFor(p)).split(/[?#]/)[0];
+  const fileName = (() => {
+    try { return decodeURIComponent(cleanUrl.split('/').pop() || ''); } catch (e) { return cleanUrl.split('/').pop() || ''; }
+  })();
+  const legacy = LEGACY_COVER_DIMS.get(fileName);
+  if (legacy) return { ...legacy };
+  const local = localCoverDims(cleanUrl);
   if (local) return local;
   // Remote stock/Supabase covers are expected to be landscape OG images. Keeping explicit
   // dimensions avoids layout shift and satisfies social/structured-data requirements.
@@ -629,8 +656,7 @@ function postPage(p, allPosts) {
   const tags = parseTags(p);
   const readTime = readTimeFor(p);
   const words = wordCount(p.content || p.excerpt || '');
-  const rawLang = String(p.language || '').trim();
-  const schemaLanguage = /^en(?:[-_]|$)/i.test(rawLang) ? 'en-IN' : (rawLang || 'en-IN');
+  const language = schemaLanguage(p.language);
   const cover = coverFor(p);
   const fallbackCover = coverFallbackUrlFor(p);
   const alt = coverAltFor(p);
@@ -662,7 +688,7 @@ function postPage(p, allPosts) {
     publisher: { '@id': PERSON_ID },
     copyrightHolder: { '@id': PERSON_ID },
     isPartOf: { '@id': BLOG_ID },
-    inLanguage: schemaLanguage,
+    inLanguage: language,
     ...(category ? { articleSection: category } : {}),
     ...(tags.length ? { keywords: tags } : {}),
     wordCount: words,
@@ -673,7 +699,7 @@ function postPage(p, allPosts) {
     '@type': 'FAQPage',
     '@id': `${canonical}#faq`,
     url: `${canonical}#faq`,
-    inLanguage: schemaLanguage,
+    inLanguage: language,
     mainEntity: faqs.map(f => ({
       '@type': 'Question',
       name: f.q,
@@ -1085,7 +1111,7 @@ async function handler(req, res) {
 module.exports = handler;
 module.exports._internal = {
   baseMetaTitle, buildMetaTitleMap, deriveDescription, buildDescriptionMap, clampText, wordCount, readTimeFor,
-  plainTextToHtml, sanitizeContentHtml, getFaqs, getReferences, parseTags, coverFor, fallbackCoverFor,
+  plainTextToHtml, sanitizeContentHtml, getFaqs, getReferences, parseTags, coverFor, fallbackCoverFor, schemaLanguage,
   coverAltFor, coverDimsFor, canonicalFor, isHiddenPost, isPublicPost, sortPosts, matchesSearch, resolveDates,
   listPage, postPage, blogHref
 };
