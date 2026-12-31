@@ -1,7 +1,7 @@
 # GitHub, LinkedIn & GSC Manual Action Checklist — Naina Jangra
 
 **Prepared:** 31 December 2026  
-**Status:** Manual actions pending — none of the GitHub or LinkedIn changes below have been applied remotely.  
+**Status:** Portfolio changes committed (`18a9e78`), pushed to `seo/github-portfolio-phase1-2` and `main`, and deployed to production. GitHub profile/repository metadata and LinkedIn edits remain manual pending — none of those remote profile changes below have been applied. Google Search Console steps also remain manual.  
 **Scope:** GitHub profile + repository metadata, LinkedIn manual profile edits, and Google Search Console steps after the portfolio deploy.  
 **Not in scope here:** Blogger edits, paid directories, fake profiles, spam links, username changes, repository deletion.
 
@@ -254,7 +254,7 @@ Save any future LinkedIn posts as drafts first and publish only after separate a
 
 ## 6. After the portfolio is deployed: Google Search Console (GSC)
 
-These steps happen **after** the portfolio changes are committed, pushed and deployed with separate approval. This local phase did not deploy anything.
+The portfolio changes are now deployed to production. Complete these GSC steps manually in Google Search Console.
 
 1. Open Google Search Console for the portfolio property.
 2. Confirm the deployed pages serve the new identity and links:
@@ -310,7 +310,7 @@ Search-tool order is not the same as verified Google rankings. Record what you s
 
 ## 8. What was implemented locally in this phase
 
-On branch `seo/github-portfolio-phase1-2` (not committed, pushed or deployed):
+Committed as `18a9e78` on `seo/github-portfolio-phase1-2`, fast-forwarded to `main`, pushed to GitHub and deployed to Vercel production on 31 December 2026:
 
 - Five case-study pages under `/projects/` with a shared `assets/css/case-study.css`
 - Updated `/projects` title, meta description, schema name/description and `#case-studies` section
@@ -320,5 +320,6 @@ On branch `seo/github-portfolio-phase1-2` (not committed, pushed or deployed):
 - Offline GEO audit expanded to 908 checks covering case-study pages, breadcrumbs, live/repo links, footer `rel="me"` links, sitemap parity and case-study discoverability
 - `scripts/test-seo.js` valid internal routes extended for the five case-study pages
 - Verified locally: `npm test` → **908 passed, 0 failed, 0 warnings**; blog-agent upgrade checks → **77 passed, 0 failed**
+- Verified live on production: homepage, `/projects`, all five case-study pages, `/about`, `/contact`, both privacy pages, `/sitemap.xml` and `assets/css/case-study.css` return **HTTP 200**; `/projects` links all five case studies; `/sitemap.xml` includes all five case-study URLs; footer profile links with `rel="me"` are present; homepage Person schema uses `Naina Jangra` with alternate `Naina Devi`
 
-No GitHub remote changes, LinkedIn changes, commits, pushes or deployments were made in this phase.
+GitHub profile/repository metadata edits and LinkedIn edits were **not** applied remotely in this phase; use sections 1–5 above to complete them manually, then follow section 6 for GSC.
