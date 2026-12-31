@@ -108,6 +108,11 @@ const PAGES = [
   { file: 'skills/index.html', url: `${BASE}/skills`, pageType: 'WebPage', breadcrumb: true },
   { file: 'journey/index.html', url: `${BASE}/journey`, pageType: 'WebPage', breadcrumb: true },
   { file: 'projects/index.html', url: `${BASE}/projects`, pageType: 'WebPage', breadcrumb: true },
+  { file: 'projects/dailymate-ai/index.html', url: `${BASE}/projects/dailymate-ai`, pageType: 'WebPage', breadcrumb: true, caseStudy: { name: 'DailyMate AI', live: 'https://dailymate-ai-lilac.vercel.app', repo: 'https://github.com/jangra200806-tech/dailymate-ai' } },
+  { file: 'projects/bandbuddy-ai/index.html', url: `${BASE}/projects/bandbuddy-ai`, pageType: 'WebPage', breadcrumb: true, caseStudy: { name: 'BandBuddy AI', live: 'https://band-buddy-ai.vercel.app', repo: 'https://github.com/jangra200806-tech/Band-Buddy-Ai' } },
+  { file: 'projects/exotic-salon/index.html', url: `${BASE}/projects/exotic-salon`, pageType: 'WebPage', breadcrumb: true, caseStudy: { name: 'Exotic Hair & Beauty Salon', live: 'https://exotic-salon.vercel.app', repo: 'https://github.com/jangra200806-tech/exotic-salon-website' } },
+  { file: 'projects/quizzy-class/index.html', url: `${BASE}/projects/quizzy-class`, pageType: 'WebPage', breadcrumb: true, caseStudy: { name: 'Quizzy Class', live: 'https://crosswordmaster.ai.studio', repo: 'https://github.com/jangra200806-tech/Quizzy-class' } },
+  { file: 'projects/maa-mansa-devi-glass-works/index.html', url: `${BASE}/projects/maa-mansa-devi-glass-works`, pageType: 'WebPage', breadcrumb: true, caseStudy: { name: 'Maa Mansa Devi Glass Works', live: 'https://maa-mansa-devi-glass-works.vercel.app/', repo: 'https://github.com/jangra200806-tech/Glass-work' } },
   { file: 'contact/index.html', url: `${BASE}/contact`, pageType: 'WebPage', breadcrumb: true },
   { file: 'privacy.html', url: `${BASE}/privacy`, pageType: 'WebPage', breadcrumb: true },
   { file: 'privacy-policy.html', url: `${BASE}/privacy-policy`, pageType: 'WebPage', breadcrumb: true },
@@ -115,7 +120,7 @@ const PAGES = [
 
 const EXPECTED_FAQ = [
   'Who is Naina Jangra?',
-  'Who is Naina Devi?',
+  'Is Naina Jangra also known as Naina Devi?',
   'What does Naina Jangra do?',
   "What are Naina's skills?",
   'What projects has Naina created?',
@@ -143,12 +148,12 @@ function checkPerson(label, nodes) {
   const person = persons[0];
   if (!person) return null;
   check(person['@id'] === PERSON_ID, `${label}: Person @id is portfolio/#person`, person['@id'] || '');
-  check(person.name === 'Naina Devi', `${label}: Person name = Naina Devi`, person.name || '');
+  check(person.name === 'Naina Jangra', `${label}: Person name = Naina Jangra`, person.name || '');
   const alt = Array.isArray(person.alternateName) ? person.alternateName : [person.alternateName];
-  check(alt.includes('Naina Jangra'), `${label}: Person alternateName includes Naina Jangra`, JSON.stringify(person.alternateName || ''));
+  check(alt.includes('Naina Devi'), `${label}: Person alternateName includes Naina Devi`, JSON.stringify(person.alternateName || ''));
   check(person.url === `${BASE}/`, `${label}: Person url = official homepage`, person.url || '');
   check(/^https:\/\/naina-jangra\.vercel\.app\/assets\//.test(person.image || ''), `${label}: Person image on official domain`, person.image || '');
-  check(/Naina Devi/.test(person.description || '') && /Naina Jangra/.test(person.description || '') && /Kaithal, Haryana/.test(person.description || '') && /MDU University/.test(person.description || ''), `${label}: Person description states dual name, location and education`, person.description || '');
+  check(/Naina Jangra/.test(person.description || '') && /Kaithal, Haryana/.test(person.description || '') && /MDU University/.test(person.description || ''), `${label}: Person description states primary name, location and education`, person.description || '');
   check(person.jobTitle === 'Aspiring Web Developer | AI Enthusiast | Digital Creator', `${label}: Person jobTitle uses official headline`, person.jobTitle || '');
   const addr = person.address || {};
   check(addr['@type'] === 'PostalAddress' && addr.addressLocality === 'Kaithal' && addr.addressRegion === 'Haryana' && addr.addressCountry === 'IN', `${label}: Person address is public Kaithal/Haryana/IN only`, JSON.stringify(addr));
@@ -171,9 +176,9 @@ function checkWebsite(label, nodes, resolve) {
   if (!site) return;
   check(site['@id'] === WEBSITE_ID, `${label}: WebSite @id consistent`, site['@id'] || '');
   check(site.url === `${BASE}/`, `${label}: WebSite url = official homepage`, site.url || '');
-  check(/Naina Devi/.test(site.name || '') && /Naina Jangra/.test(site.name || ''), `${label}: WebSite name carries both names`, site.name || '');
+  check(/Naina Jangra/.test(site.name || ''), `${label}: WebSite name carries primary name`, site.name || '');
   const publisher = resolve(site.publisher);
-  check(!!publisher && publisher.name === 'Naina Devi', `${label}: WebSite publisher resolves to Person`, publisher ? publisher.name : '');
+  check(!!publisher && publisher.name === 'Naina Jangra', `${label}: WebSite publisher resolves to Person`, publisher ? publisher.name : '');
   check(site.inLanguage === 'en-IN', `${label}: WebSite inLanguage en-IN`, site.inLanguage || '');
 }
 
@@ -189,10 +194,10 @@ for (const page of PAGES) {
   const canonical = canonicalOf(html);
 
   check(title.length >= 10 && title.length <= 60, `${page.file}: unique page title <=60 chars`, `${title.length}: ${title}`);
-  check(/Naina Devi/.test(title) && /Naina Jangra/.test(title), `${page.file}: title includes official and alternate name`, title);
+  check(/Naina Jangra/.test(title), `${page.file}: title includes primary name`, title);
   check(desc.length >= 70 && desc.length <= 160, `${page.file}: meta description 70-160 chars`, `${desc.length}`);
-  check(desc.includes('Naina Devi') || desc.includes('Naina Jangra'), `${page.file}: meta description identifies Naina`, desc.slice(0, 80));
-  check(m.author === 'Naina Devi (Naina Jangra)', `${page.file}: author meta consistent`, m.author || '');
+  check(desc.includes('Naina Jangra'), `${page.file}: meta description identifies Naina Jangra`, desc.slice(0, 80));
+  check(m.author === 'Naina Jangra', `${page.file}: author meta consistent`, m.author || '');
   check(canonical === page.url, `${page.file}: canonical self-references official URL`, `${canonical} vs ${page.url}`);
   check(/^index,follow/.test(m.robots || ''), `${page.file}: robots meta indexable`, m.robots || '');
   check(/^https:\/\/naina-jangra\.vercel\.app\//.test(canonical), `${page.file}: canonical uses production domain, not preview`, canonical);
@@ -201,15 +206,15 @@ for (const page of PAGES) {
     title: m['og:title'], desc: m['og:description'], url: m['og:url'], type: m['og:type'], site: m['og:site_name'],
     image: m['og:image'], alt: m['og:image:alt']
   };
-  check(og.title === title || (page.file === 'index.html' && og.title === 'Naina Jangra'), `${page.file}: og:title matches title`, og.title || '');
+  check(og.title === title, `${page.file}: og:title matches title`, og.title || '');
   check(og.desc === desc, `${page.file}: og:description matches description`, og.desc || '');
   check(og.url === page.url, `${page.file}: og:url equals canonical`, og.url || '');
   check(og.type === 'website', `${page.file}: og:type website`, og.type || '');
-  check(og.site === 'Naina Devi (Naina Jangra) Portfolio', `${page.file}: og:site_name consistent`, og.site || '');
+  check(og.site === 'Naina Jangra Portfolio', `${page.file}: og:site_name consistent`, og.site || '');
   check(/^https:\/\/naina-jangra\.vercel\.app\//.test(og.image || ''), `${page.file}: og:image on official domain`, og.image || '');
   check((og.alt || '').length >= 10, `${page.file}: og:image:alt is descriptive`, og.alt || '');
   check(m['twitter:card'] === 'summary_large_image', `${page.file}: twitter:card summary_large_image`, m['twitter:card'] || '');
-  check(m['twitter:title'] === title || (page.file === 'index.html' && m['twitter:title'] === 'Naina Jangra'), `${page.file}: twitter:title matches title`, m['twitter:title'] || '');
+  check(m['twitter:title'] === title, `${page.file}: twitter:title matches title`, m['twitter:title'] || '');
   check(m['twitter:description'] === desc, `${page.file}: twitter:description matches description`, m['twitter:description'] || '');
   check(m['twitter:image'] === og.image, `${page.file}: twitter:image matches og:image`, m['twitter:image'] || '');
   check((m['twitter:image:alt'] || '').length >= 10, `${page.file}: twitter:image:alt is descriptive`, m['twitter:image:alt'] || '');
@@ -232,8 +237,8 @@ for (const page of PAGES) {
     const expectedId = page.pageType === 'ProfilePage' ? `${page.url}#profilepage` : `${page.url}#webpage`;
     check(pageNode['@id'] === expectedId, `${page.file}: page node @id matches URL`, pageNode['@id'] || '');
     check(pageNode.url === page.url, `${page.file}: page node url matches canonical`, pageNode.url || '');
-    check(!!pageNode.mainEntity && resolve(pageNode.mainEntity)?.name === 'Naina Devi', `${page.file}: page mainEntity resolves to Person`, JSON.stringify(pageNode.mainEntity));
-    check(!!pageNode.about && resolve(pageNode.about)?.name === 'Naina Devi', `${page.file}: page about resolves to Person`, JSON.stringify(pageNode.about));
+    check(!!pageNode.mainEntity && resolve(pageNode.mainEntity)?.name === 'Naina Jangra', `${page.file}: page mainEntity resolves to Person`, JSON.stringify(pageNode.mainEntity));
+    check(!!pageNode.about && resolve(pageNode.about)?.name === 'Naina Jangra', `${page.file}: page about resolves to Person`, JSON.stringify(pageNode.about));
   }
 
   const breadcrumbs = byType(nodes, 'BreadcrumbList');
@@ -249,6 +254,14 @@ for (const page of PAGES) {
     }
   } else {
     check(breadcrumbs.length === 0, `${page.file}: no redundant breadcrumb on homepage`, String(breadcrumbs.length));
+  }
+  if (page.caseStudy) {
+    const bc = breadcrumbs[0];
+    const items = bc ? bc.itemListElement || [] : [];
+    check(items.length === 3 && items[1].item === `${BASE}/projects`, `${page.file}: case-study breadcrumb goes Home > Projects > case study`, JSON.stringify(items.map(i => i.item)));
+    check(html.includes(`href="${page.caseStudy.live}"`), `${page.file}: links to verified live project`, page.caseStudy.live);
+    check(html.includes(`href="${page.caseStudy.repo}"`), `${page.file}: links to canonical GitHub repository`, page.caseStudy.repo);
+    check(html.includes('href="/projects"'), `${page.file}: links back to /projects`, '');
   }
 
   const faqPages = byType(nodes, 'FAQPage');
@@ -287,6 +300,12 @@ for (const page of PAGES) {
   check(missingAlt.length === 0, `${page.file}: all img tags have non-empty alt text`, `${missingAlt.length} missing of ${imgTags.length}`);
   const dimless = imgTags.filter(a => !(Number(a.width) > 0 && Number(a.height) > 0));
   warn(dimless.length === 0, `${page.file}: some images omit width/height`, `${dimless.length} images`);
+
+  const footerMatch = /<footer\b[\s\S]*?<\/footer>/i.exec(html);
+  const footerHtml = footerMatch ? footerMatch[0] : '';
+  const footerAnchors = [...footerHtml.matchAll(/<a\b[^>]*>/gi)].map(x => attrs(x[0]));
+  const missingFooterProfiles = VERIFIED_PROFILES.filter(u => !footerAnchors.some(a => a.href === u && /\bme\b/.test(a.rel || '') && a.target === '_blank'));
+  check(footerHtml.length > 0 && missingFooterProfiles.length === 0, `${page.file}: footer links all verified profiles with rel=me`, missingFooterProfiles.join(', '));
 
   pageResults.push({ file: page.file, title, desc, canonical, ldNodes: nodes.length, html });
 }
@@ -331,6 +350,24 @@ for (const p of pageResults) {
 }
 check(brokenInternal.length === 0, 'No broken internal links or assets in static pages', brokenInternal.join(' | '));
 
+// Internal linking and legal-page discoverability.
+const servicesPage = read('services/index.html');
+const serviceMoreAnchors = [...servicesPage.matchAll(/<a\b[^>]*\bservice-more\b[^>]*>/g)]
+  .map(m => (/href="([^"]+)"/.exec(m[0]) || [])[1]);
+check(!/<span\b[^>]*\bservice-more\b/.test(servicesPage), 'services: service-more labels are not dead spans', '');
+check(serviceMoreAnchors.length === 6 && serviceMoreAnchors.every(h => ['/projects', '/blog', '/contact'].includes(h)), 'services: all 6 service-more labels link to real pages', JSON.stringify(serviceMoreAnchors));
+for (const file of pageResults.map(p => p.file)) {
+  check(/href="\/privacy-policy"/.test(read(file)), `${file}: links to separate Blog Agent privacy policy`, '');
+}
+
+// Case-study discoverability from /projects.
+const CASE_STUDY_PAGES = PAGES.filter(p => p.caseStudy);
+const CASE_STUDY_ROUTES = CASE_STUDY_PAGES.map(p => p.url.replace(BASE, ''));
+const projectsHtml = pageResults.find(p => p.file === 'projects/index.html')?.html || '';
+check(/id="case-studies"/.test(projectsHtml), '/projects: case-studies section present', '');
+const missingCaseLinks = CASE_STUDY_PAGES.filter(p => !projectsHtml.includes(`href="${p.url.replace(BASE, '')}"`));
+check(missingCaseLinks.length === 0, '/projects: links to all five case-study pages', missingCaseLinks.map(p => p.url).join(', '));
+
 // Check generated sitemap page list and API robots rules.
 const sitemapSrc = read('api/sitemap.js');
 const genSitemapSrc = read('scripts/generate-sitemap.js');
@@ -341,9 +378,18 @@ const sitemapChecks = [
   ["api/sitemap.js has OAI-SearchBot group", /User-agent:\s*OAI-SearchBot[\s\S]*?Allow:\s*\//.test(sitemapSrc)],
   ["api/sitemap.js has separate GPTBot group", /User-agent:\s*GPTBot[\s\S]*?Allow:\s*\//.test(sitemapSrc)],
   ["api/sitemap.js allows Googlebot and Bingbot", /User-agent:\s*Googlebot[\s\S]*?Allow:\s*\//.test(sitemapSrc) && /User-agent:\s*Bingbot[\s\S]*?Allow:\s*\//.test(sitemapSrc)],
-  ["scripts/generate-sitemap.js static routes match API (privacy + no trailing slashes)", /url:\s*'\/privacy'/.test(genSitemapSrc) && !/url:\s*'\/about\/'/.test(genSitemapSrc)]
+  ["scripts/generate-sitemap.js static routes match API (privacy + no trailing slashes)", /url:\s*'\/privacy'/.test(genSitemapSrc) && !/url:\s*'\/about\/'/.test(genSitemapSrc)],
+  ...CASE_STUDY_ROUTES.flatMap(route => [
+    [`api/sitemap.js includes case study ${route}`, sitemapSrc.includes(`url: '${route}'`)],
+    [`scripts/generate-sitemap.js includes case study ${route}`, genSitemapSrc.includes(`url: '${route}'`)]
+  ])
 ];
 sitemapChecks.forEach(([label, ok]) => check(ok, label, ''));
+const sitemapStaticUrls = src => [...src.matchAll(/\{\s*url:\s*'([^']+)'/g)].map(m => m[1]);
+const apiStaticUrls = sitemapStaticUrls(sitemapSrc);
+const genStaticUrls = sitemapStaticUrls(genSitemapSrc);
+check(JSON.stringify(apiStaticUrls) === JSON.stringify(genStaticUrls), 'sitemap static page lists match between API and generator', `${apiStaticUrls.length} vs ${genStaticUrls.length}`);
+check(CASE_STUDY_ROUTES.every(r => apiStaticUrls.includes(r)), 'sitemap static list includes all case-study routes', CASE_STUDY_ROUTES.join(', '));
 
 // robots.txt parsing.
 const robots = read('robots.txt');
@@ -392,7 +438,7 @@ check(!/https?:\/\/naina-portfolio-[a-z0-9-]+\.vercel\.app/i.test(allPageHtml), 
 // Proper 404 page.
 const notFound = read('404.html');
 const nfMeta = metas(notFound);
-check(/<title>Page Not Found \| Naina Devi \(Naina Jangra\)<\/title>/i.test(notFound), '404: helpful branded title', titleOf(notFound));
+check(/<title>Page Not Found \| Naina Jangra<\/title>/i.test(notFound), '404: helpful branded title', titleOf(notFound));
 check(/^noindex,follow$/.test(nfMeta.robots || ''), '404: noindex,follow robots directive', nfMeta.robots || '');
 check((nfMeta.description || '').length >= 70, '404: meta description present', nfMeta.description || '');
 check(['/', '/projects', '/blog', '/about', '/skills', '/journey', '/services', '/contact'].every(h => notFound.includes(`href="${h}"`)), '404: helpful internal recovery links', '');
@@ -402,16 +448,22 @@ check(!/noindex/.test((nfMeta.robots || '').replace('noindex,follow', '')), '404
 // Blog renderer identity / schema consistency.
 const blogSrc = read('api/blog.js');
 const blogChecks = [
-  ["api/blog.js Person name = Naina Devi", /name:\s*'Naina Devi'[\s\S]{0,80}alternateName:\s*'Naina Jangra'/.test(blogSrc) || (/'@type':\s*'Person'[\s\S]*?name:\s*'Naina Devi'/.test(blogSrc) && /alternateName:\s*'Naina Jangra'/.test(blogSrc))],
+  ["api/blog.js Person name = Naina Jangra", /name:\s*'Naina Jangra'[\s\S]{0,80}alternateName:\s*'Naina Devi'/.test(blogSrc) || (/'@type':\s*'Person'[\s\S]*?name:\s*'Naina Jangra'/.test(blogSrc) && /alternateName:\s*'Naina Devi'/.test(blogSrc))],
   ["api/blog.js Person @id reuses /#person", blogSrc.includes('const PERSON_ID = `${BASE_URL}/#person`')],
   ["api/blog.js has BlogPosting schema", blogSrc.includes("'@type': 'BlogPosting'")],
   ["api/blog.js has BreadcrumbList schema", blogSrc.includes("'@type': 'BreadcrumbList'")],
   ["api/blog.js uses en_IN locale", blogSrc.includes('content="en_IN"')],
-  ["api/blog.js author box identifies Naina Devi / Naina Jangra", /Naina Devi, also known as Naina Jangra, is a BCA student at MDU University/.test(blogSrc) && /<h4>Naina Jangra<\/h4>/.test(blogSrc)],
+  ["api/blog.js author box identifies Naina Jangra", /Naina Jangra is a BCA student at MDU University/.test(blogSrc) && /<h4>Naina Jangra<\/h4>/.test(blogSrc)],
+  ["api/blog.js footer links /skills and /privacy-policy", /const SITE_FOOTER = `[\s\S]*?href="\/skills"[\s\S]*?href="\/privacy-policy"/.test(blogSrc)],
   ["api/blog.js includes sameAs Blogger profile", blogSrc.includes('https://nainajangra.blogspot.com/')],
   ["api/blog.js external references render with safe rel", /renderReferences[\s\S]*?noopener noreferrer/.test(blogSrc)]
 ];
 blogChecks.forEach(([label, ok]) => check(ok, label, ''));
+const siteFooterMatch = /const SITE_FOOTER = `([\s\S]*?)`;/.exec(blogSrc);
+const blogFooterHtml = siteFooterMatch ? siteFooterMatch[1] : '';
+const blogFooterAnchors = [...blogFooterHtml.matchAll(/<a\b[^>]*>/gi)].map(x => attrs(x[0]));
+const missingBlogProfiles = VERIFIED_PROFILES.filter(u => !blogFooterAnchors.some(a => a.href === u && /\bme\b/.test(a.rel || '') && a.target === '_blank'));
+check(blogFooterHtml.length > 0 && missingBlogProfiles.length === 0, 'api/blog.js SITE_FOOTER links verified profiles with rel=me', missingBlogProfiles.join(', '));
 
 // External profile / search submission docs and optional IndexNow script.
 for (const doc of ['docs/GEO_PROFILE_DESCRIPTIONS.md', 'docs/SEARCH_ENGINE_SUBMISSION.md']) {

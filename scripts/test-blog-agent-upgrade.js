@@ -233,6 +233,31 @@ async function runApiTests() {
   }
 }
 
+// 4. Render-time overlay for migration 005 review (no network / no database writes)
+const seoOverlay = require('../api/_lib/blog-seo-upgrade.js');
+check('Overlay timestamp matches 2026-12-28 release', seoOverlay.PENDING_CONTENT_UPDATED_AT === '2026-12-28T15:49:25.000Z', String(seoOverlay.PENDING_CONTENT_UPDATED_AT));
+const chatgptOverlay = seoOverlay.applyPendingSeoUpgrade({
+  slug: 'what-is-chatgpt-and-how-does-it-actually-work',
+  cover_url: 'https://ffughegviaujhdatcmtt.supabase.co/storage/v1/object/public/media/blog/1797067382187-images__15_.jpg',
+  external_references: null
+});
+check('Overlay replaces low-res ChatGPT cover', chatgptOverlay.cover_url === '/assets/images/blog/chatgpt-ai.jpg' && chatgptOverlay.cover_image_width === 1200 && chatgptOverlay.cover_image_height === 630, chatgptOverlay.cover_url);
+check('Overlay sets pending content updated_at', chatgptOverlay.updated_at === '2026-12-28T15:49:25.000Z', String(chatgptOverlay.updated_at));
+const chatbotOverlay = seoOverlay.applyPendingSeoUpgrade({
+  slug: 'how-to-make-your-own-chatbot-with-ai',
+  cover_url: 'https://ffughegviaujhdatcmtt.supabase.co/storage/v1/object/public/media/blog/1797067450466-images__16_.jpg',
+  external_references: null
+});
+check('Overlay replaces low-res Chatbot cover', chatbotOverlay.cover_url === '/assets/images/blog/chatbot-code.jpg' && chatbotOverlay.cover_image_width === 1200 && chatbotOverlay.cover_image_height === 630, chatbotOverlay.cover_url);
+const migratedRow = seoOverlay.applyPendingSeoUpgrade({
+  slug: 'what-is-chatgpt-and-how-does-it-actually-work',
+  external_references: '[]',
+  cover_url: '/assets/images/blog/chatgpt-ai.jpg',
+  meta_title: 'Database title',
+  updated_at: '2026-12-29T00:00:00.000Z'
+});
+check('Overlay leaves migrated rows untouched', migratedRow.meta_title === 'Database title' && migratedRow.updated_at === '2026-12-29T00:00:00.000Z', JSON.stringify(migratedRow));
+
 runApiTests().then(() => {
   console.log('\n' + '='.repeat(42));
   console.log('Blog agent upgrade checks: ' + passed + ' passed, ' + failed + ' failed');

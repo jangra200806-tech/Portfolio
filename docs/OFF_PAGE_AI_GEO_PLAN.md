@@ -1,7 +1,7 @@
 # Off-Page SEO + AI GEO Action Plan
 
 **Prepared:** 2026-12-21  
-**Official identity:** Naina Devi (Naina Jangra)  
+**Official identity:** Naina Jangra (earlier name reference: Naina Devi)
 **Official domain:** https://naina-jangra.vercel.app/  
 **Status:** Local preparation only. Nothing here has been submitted, published externally, committed, pushed or deployed.
 
@@ -125,13 +125,13 @@ To earn links rather than asking for them, publish assets people can cite:
 4. **FAQ/answer hub**:
    - Short, direct answers to real questions from local businesses/students; expand existing blog FAQs only after approval.
 
-Each asset needs a clear title, update date only when genuinely changed, internal links and a short author box for Naina Devi (Naina Jangra).
+Each asset needs a clear title, update date only when genuinely changed, internal links and a short author box for Naina Jangra.
 
 ### Priority 5 — AI citation monitoring
 
 Check monthly in fresh sessions, in English and Hinglish where relevant:
 
-- “Who is Naina Jangra?” / “Naina Devi Kaithal web developer”
+- “Who is Naina Jangra?” / “Naina Jangra Kaithal web developer” (and optionally “Naina Devi Kaithal web developer” as an earlier-name query)
 - “Naina Jangra portfolio”
 - “Who builds websites in Kaithal?”
 - “Simple guide to prompt engineering in Hindi/English”
@@ -166,7 +166,7 @@ Weekly time budget: 3–5 focused hours. Stop tasks that produce zero relevant r
 
 ### Local business / community contact
 
-> Hi [Name], I’m Naina Devi (Naina Jangra), a web developer and BCA student from Kaithal. I created a simple checklist for local businesses that want a clean website and Google presence. I’d be happy to share it if useful — no obligation. Portfolio: https://naina-jangra.vercel.app/
+> Hi [Name], I’m Naina Jangra, a web developer and BCA student from Kaithal. I created a simple checklist for local businesses that want a clean website and Google presence. I’d be happy to share it if useful — no obligation. Portfolio: https://naina-jangra.vercel.app/
 
 ### Student/college showcase
 
@@ -175,7 +175,7 @@ Weekly time budget: 3–5 focused hours. Stop tasks that produce zero relevant r
 ### Guest article pitch
 
 > Subject: Practical guide for [their audience] — from a Kaithal web developer  
-> Hi [Name], I’m Naina Devi (Naina Jangra), an aspiring web developer and AI enthusiast. I’d like to write a practical, non-promotional guide on [specific topic] for your readers, with original screenshots/examples from my projects. Portfolio: https://naina-jangra.vercel.app/
+> Hi [Name], I’m Naina Jangra, an aspiring web developer and AI enthusiast. I’d like to write a practical, non-promotional guide on [specific topic] for your readers, with original screenshots/examples from my projects. Portfolio: https://naina-jangra.vercel.app/
 
 ---
 

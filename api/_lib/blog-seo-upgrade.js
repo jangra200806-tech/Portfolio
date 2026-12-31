@@ -1026,16 +1026,20 @@ const PENDING_UPGRADES = {
   }
 };
 
+const PENDING_CONTENT_UPDATED_AT = '2026-12-28T15:49:25.000Z';
+
 const COVER_OVERRIDES = {
   "how-to-make-a-website-without-coding": "/assets/images/blog/no-code-website.jpg",
   "what-is-digital-marketing-a-simple-guide-for-beginners": "/assets/images/blog/digital-marketing.jpg",
   "why-small-businesses-in-kaithal-need-a-website": "/assets/images/blog/kaithal-shop.jpg",
-  "how-i-built-a-school-website-using-vibe-coding": "/assets/images/blog/vibe-coding.jpg"
+  "how-i-built-a-school-website-using-vibe-coding": "/assets/images/blog/vibe-coding.jpg",
+  "what-is-chatgpt-and-how-does-it-actually-work": "/assets/images/blog/chatgpt-ai.jpg",
+  "how-to-make-your-own-chatbot-with-ai": "/assets/images/blog/chatbot-code.jpg"
 };
 
 const LEGACY_LOW_RES_COVER = new RegExp(
   'storage/v1/object/public/media/blog/(?:' +
-    "1797066888478-images__13_\\.jpg|1797067515389-images__17_\\.jpg|1797084146797-images__18_\\.jpg|1797084348918-images\\.png" +
+    "1797066888478-images__13_\\.jpg|1797067382187-images__15_\\.jpg|1797067450466-images__16_\\.jpg|1797067515389-images__17_\\.jpg|1797084146797-images__18_\\.jpg|1797084348918-images\\.png" +
   ')',
   'i'
 );
@@ -1044,10 +1048,12 @@ function applyPendingSeoUpgrade(row) {
   if (!row || typeof row !== 'object') return row;
   const slug = String(row.slug || '');
   let out = row;
+  let overlaid = false;
 
   const upgrade = PENDING_UPGRADES[slug];
   if (upgrade && row.external_references == null) {
     out = { ...row, ...upgrade };
+    overlaid = true;
   }
 
   const cover = COVER_OVERRIDES[slug];
@@ -1060,9 +1066,14 @@ function applyPendingSeoUpgrade(row) {
       cover_image_width: 1200,
       cover_image_height: 630,
     };
+    overlaid = true;
+  }
+
+  if (overlaid) {
+    out = { ...out, updated_at: PENDING_CONTENT_UPDATED_AT };
   }
 
   return out;
 }
 
-module.exports = { applyPendingSeoUpgrade, PENDING_UPGRADES, COVER_OVERRIDES };
+module.exports = { applyPendingSeoUpgrade, PENDING_UPGRADES, COVER_OVERRIDES, PENDING_CONTENT_UPDATED_AT };

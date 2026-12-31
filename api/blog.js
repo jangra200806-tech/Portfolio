@@ -17,13 +17,13 @@ function getSb(usePublic) {
 }
 
 const PER_PAGE = 9;
-const SITE_NAME = 'Naina Devi (Naina Jangra) Portfolio';
+const SITE_NAME = 'Naina Jangra Portfolio';
 const SITE_ALT_NAME = 'Naina Jangra Portfolio';
 const AUTHOR_NAME = 'Naina Jangra';
 const BLOG_PATH = '/blog';
 const DEFAULT_OG_PATH = '/assets/images/og-image-jangra.jpg';
 const DEFAULT_OG = BASE_URL + DEFAULT_OG_PATH;
-const DEFAULT_OG_ALT = 'Naina Devi (Naina Jangra) — Web Developer & AI Creator from Kaithal, Haryana';
+const DEFAULT_OG_ALT = 'Naina Jangra — Web Developer & AI Creator from Kaithal, Haryana';
 const ROBOTS_INDEX = 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1';
 const ROBOTS_NOINDEX = 'noindex,follow';
 const LEGACY_CATEGORIES = ['AI', 'Digital Marketing', 'Vibe Coding', 'About Me', 'Small Business', 'Web Development', 'Video Editing'];
@@ -115,12 +115,12 @@ const PERSON_IMAGE = `${BASE_URL}/assets/images/blog/naina-portrait.webp`;
 const PERSON_SCHEMA = {
   '@type': 'Person',
   '@id': PERSON_ID,
-  name: 'Naina Devi',
-  alternateName: 'Naina Jangra',
+  name: 'Naina Jangra',
+  alternateName: 'Naina Devi',
   url: `${BASE_URL}/`,
   image: PERSON_IMAGE,
   jobTitle: 'Aspiring Web Developer | AI Enthusiast | Digital Creator',
-  description: 'Naina Devi, also known as Naina Jangra, is an aspiring web developer, AI enthusiast and digital creator from Kaithal, Haryana, India. She is pursuing a BCA at MDU University and learning digital marketing with AI.',
+  description: 'Naina Jangra is an aspiring web developer, AI enthusiast and digital creator from Kaithal, Haryana, India. She is pursuing a BCA at MDU University and learning digital marketing with AI.',
   address: { '@type': 'PostalAddress', addressLocality: 'Kaithal', addressRegion: 'Haryana', addressCountry: 'IN' },
   affiliation: { '@type': 'CollegeOrUniversity', name: 'MDU University' },
   telephone: '+917082014381',
@@ -134,7 +134,7 @@ const WEBSITE_SCHEMA = {
   url: `${BASE_URL}/`,
   name: SITE_NAME,
   alternateName: SITE_ALT_NAME,
-  description: 'Official portfolio and blog of Naina Devi (Naina Jangra), an aspiring web developer, AI enthusiast and digital creator from Kaithal, Haryana, India.',
+  description: 'Official portfolio and blog of Naina Jangra, an aspiring web developer, AI enthusiast and digital creator from Kaithal, Haryana, India.',
   publisher: { '@id': PERSON_ID },
   inLanguage: 'en-IN'
 };
@@ -142,9 +142,9 @@ const BLOG_SCHEMA = {
   '@type': 'Blog',
   '@id': BLOG_ID,
   url: `${BASE_URL}/blog`,
-  name: 'Naina Devi (Naina Jangra) Blog',
+  name: 'Naina Jangra Blog',
   alternateName: 'Naina Jangra Blog',
-  description: 'Practical guides by Naina Devi (Naina Jangra) on web development, AI tools, SEO, digital marketing and vibe coding.',
+  description: 'Practical guides by Naina Jangra on web development, AI tools, SEO, digital marketing and vibe coding.',
   author: { '@id': PERSON_ID },
   publisher: { '@id': PERSON_ID },
   isPartOf: { '@id': WEBSITE_ID },
@@ -185,7 +185,7 @@ const SITE_NAV = `<a class="skip" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Primary"><div class="wrap"><a href="/" class="logo">NAINA<i>.</i></a>
 <div class="links" id="lk"><a href="/">Home</a><a href="/about">About</a><a href="/services">What I do</a><a href="/skills">Skills</a><a href="/journey">Journey</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/contact">Contact</a></div>
 <a class="cta" href="https://wa.me/917082014381" target="_blank" rel="noopener">Let’s talk</a><button id="mb" type="button" aria-label="Menu" aria-controls="lk" aria-expanded="false">☰</button></div></nav>`;
-const SITE_FOOTER = `<footer><div class="fl2"><a href="/about">About</a><a href="/services">Services</a><a href="/projects">Projects</a><a href="/journey">Journey</a><a href="/blog">Blog</a><a href="/contact">Contact</a><a href="/privacy">Privacy Policy</a></div>© 2026 Naina Devi (Naina Jangra). Aspiring Web Developer, AI Enthusiast &amp; Digital Creator · Kaithal, Haryana, India.</footer>`;
+const SITE_FOOTER = `<footer><div class="fl2"><a href="/about">About</a><a href="/services">Services</a><a href="/skills">Skills</a><a href="/projects">Projects</a><a href="/journey">Journey</a><a href="/blog">Blog</a><a href="/contact">Contact</a><a href="/privacy">Privacy Policy</a><a href="/privacy-policy">Blog Agent Privacy</a></div><div class="fl2 fprof"><a href="https://github.com/jangra200806-tech" target="_blank" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/nainajangra/" target="_blank" rel="me noopener">LinkedIn</a><a href="https://nainajangra.blogspot.com/" target="_blank" rel="me noopener">Blogger</a><a href="https://www.instagram.com/nainajangra" target="_blank" rel="me noopener">Instagram</a></div>© 2026 Naina Jangra. Aspiring Web Developer, AI Enthusiast &amp; Digital Creator · Kaithal, Haryana, India.</footer>`;
 const NAV_SCRIPT = `<script>(function(){var mb=document.getElementById('mb'),lk=document.getElementById('lk');if(mb&&lk){mb.onclick=function(){var open=lk.classList.toggle('open');mb.setAttribute('aria-expanded',String(open));mb.setAttribute('aria-label',open?'Close menu':'Open menu')};lk.querySelectorAll('a').forEach(function(a){a.onclick=function(){lk.classList.remove('open');mb.setAttribute('aria-expanded','false')}})}})();</script>`;
 
 function parseJsonArray(value) {
@@ -433,7 +433,7 @@ function contentHtmlFor(p) {
   let content = looksLikeHtml ? sanitizeContentHtml(raw) : plainTextToHtml(raw);
   if (!content) content = `<p>${esc(p.excerpt || p.title || '')}</p>`;
   const isAboutNaina = /about-naina|naina-jangra|about-me/i.test(String(p.slug || ''));
-  const aboutBox = isAboutNaina ? `<div class="about-naina" style="margin:28px 0;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--card)"><img src="/assets/images/blog/naina-portrait.webp" alt="Naina Devi (Naina Jangra), aspiring web developer from Kaithal, Haryana" loading="lazy" width="440" height="440" style="width:100%;max-width:440px;height:auto;border-radius:16px;display:block;margin:0 auto 20px"><h2>About Naina Devi (Naina Jangra)</h2><p>I'm <strong>Naina Devi</strong>, also known as <strong>Naina Jangra</strong> — a BCA student at MDU University and a web developer from Kaithal, Haryana. I build responsive websites, AI chatbots and games for local shops, salons and schools.</p><p>I'm also trained in AI-powered digital marketing and love turning ideas into real products that people can actually use.</p></div>` : '';
+  const aboutBox = isAboutNaina ? `<div class="about-naina" style="margin:28px 0;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--card)"><img src="/assets/images/blog/naina-portrait.webp" alt="Naina Jangra, aspiring web developer from Kaithal, Haryana" loading="lazy" width="440" height="440" style="width:100%;max-width:440px;height:auto;border-radius:16px;display:block;margin:0 auto 20px"><h2>About Naina Jangra</h2><p>I'm <strong>Naina Jangra</strong>, also known as <strong>Naina Jangra</strong> — a BCA student at MDU University and a web developer from Kaithal, Haryana. I build responsive websites, AI chatbots and games for local shops, salons and schools.</p><p>I'm also trained in AI-powered digital marketing and love turning ideas into real products that people can actually use.</p></div>` : '';
   return aboutBox + content;
 }
 
@@ -471,7 +471,7 @@ function renderShare(title, canonical) {
 </div>`;
 }
 
-const AUTHOR_BOX = `<div class="author-box"><img class="author-avatar" src="/assets/images/blog/naina-portrait.webp" alt="Naina Devi (Naina Jangra), aspiring web developer and AI enthusiast" loading="lazy" width="72" height="72"><div class="author-info"><h4>Naina Jangra</h4><p>Naina Devi, also known as Naina Jangra, is a BCA student at MDU University &amp; web developer from Kaithal, Haryana. She builds responsive websites, AI chatbots &amp; games for local shops, salons and schools.</p><div class="author-links"><a href="/about">About Naina</a><a href="/projects">Projects</a><a href="https://www.linkedin.com/in/nainajangra/" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/jangra200806-tech" target="_blank" rel="me noopener">GitHub</a></div></div></div>`;
+const AUTHOR_BOX = `<div class="author-box"><img class="author-avatar" src="/assets/images/blog/naina-portrait.webp" alt="Naina Jangra, aspiring web developer and AI enthusiast" loading="lazy" width="72" height="72"><div class="author-info"><h4>Naina Jangra</h4><p>Naina Jangra is a BCA student at MDU University &amp; web developer from Kaithal, Haryana. She builds responsive websites, AI chatbots &amp; games for local shops, salons and schools.</p><div class="author-links"><a href="/about">About Naina</a><a href="/projects">Projects</a><a href="https://www.linkedin.com/in/nainajangra/" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/jangra200806-tech" target="_blank" rel="me noopener">GitHub</a><a href="https://nainajangra.blogspot.com/" target="_blank" rel="me noopener">Blogger</a><a href="https://www.instagram.com/nainajangra" target="_blank" rel="me noopener">Instagram</a></div></div></div>`;
 const CTA_BOX = `<div class="cta-box"><b>Website chahiye?</b><a href="https://wa.me/917082014381" target="_blank" rel="noopener">WhatsApp pe baat karo</a></div>`;
 const BACK_LINK = `<a class="backlink" href="/blog">← Back to Blog</a>`;
 
@@ -973,7 +973,7 @@ function listPage({ req, posts, status = 200 }) {
     const lDates = resolveDates(lp);
     const lExcerpt = clampText(String(lp.excerpt || '').trim() || stripTags(lp.content || ''), 190);
     const latestCard = `<a class="latest" href="/blog/${attr(mapPathSegment(lp.slug))}">
-      <div class="latest-th"><span class="latest-badge">Latest guide</span><img src="${attr(lCover)}" alt="${attr(lAlt)}" loading="lazy" decoding="async" width="600" height="360" onerror="this.onerror=null;this.src='${attr(lFallback)}'"></div>
+      <div class="latest-th"><span class="latest-badge">Latest guide</span><img src="${attr(lCover)}" alt="${attr(lAlt)}" loading="eager" fetchpriority="high" decoding="async" width="600" height="360" onerror="this.onerror=null;this.src='${attr(lFallback)}'"></div>
       <div class="latest-in">
         <div class="latest-meta"><span class="cat-badge">${esc(lp.category || 'Blog')}</span><span>${esc(fmtDate(lDates.published))}</span><span>·</span><span>${readTimeFor(lp)} min read</span><span>·</span><span class="byline">${esc(authorNameFor(lp))}</span></div>
         <h2>${esc(lp.title || 'Untitled')}</h2>

@@ -1,7 +1,7 @@
 {
-  "name": "Naina Devi (Naina Jangra) Portfolio",
-  "short_name": "Naina Devi",
-  "description": "Portfolio and blog of Naina Devi (Naina Jangra), an aspiring web developer, AI enthusiast and digital creator from Kaithal, Haryana.",
+  "name": "Naina Jangra Portfolio",
+  "short_name": "Naina Jangra",
+  "description": "Portfolio and blog of Naina Jangra, an aspiring web developer, AI enthusiast and digital creator from Kaithal, Haryana.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

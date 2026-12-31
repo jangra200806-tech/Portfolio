@@ -221,8 +221,8 @@ function checkPersonAndSite(label, nodes) {
   ok(label + ': Person node exists', !!person, '', 'structured-data');
   if (!person) return;
   ok(label + ': Person @id = /#person', person['@id'] === EXPECTED + '/#person', person['@id'] || '', 'structured-data');
-  ok(label + ': Person name = Naina Devi', person.name === 'Naina Devi', person.name || '', 'structured-data');
-  ok(label + ': Person alternateName = Naina Jangra', (Array.isArray(person.alternateName) ? person.alternateName : [person.alternateName]).includes('Naina Jangra'), JSON.stringify(person.alternateName || ''), 'structured-data');
+  ok(label + ': Person name = Naina Jangra', person.name === 'Naina Jangra', person.name || '', 'structured-data');
+  ok(label + ': Person alternateName = Naina Devi', (Array.isArray(person.alternateName) ? person.alternateName : [person.alternateName]).includes('Naina Devi'), JSON.stringify(person.alternateName || ''), 'structured-data');
   ok(label + ': Person url = homepage', person.url === EXPECTED + '/' || person.url === EXPECTED, person.url || '', 'structured-data');
   ok(label + ': Person jobTitle present', !!person.jobTitle, '', 'structured-data');
   ok(label + ': Person image absolute', isHttpsOrLocal(String(person.image || '')), String(person.image || ''), 'structured-data');
@@ -230,7 +230,7 @@ function checkPersonAndSite(label, nodes) {
   ok(label + ': WebSite node exists', !!site, '', 'structured-data');
   if (site) {
     ok(label + ': WebSite url = homepage', site.url === EXPECTED + '/' || site.url === EXPECTED, site.url || '', 'structured-data');
-    ok(label + ': WebSite publisher resolves to Person', res(site.publisher) && res(site.publisher).name === 'Naina Devi', '', 'structured-data');
+    ok(label + ': WebSite publisher resolves to Person', res(site.publisher) && res(site.publisher).name === 'Naina Jangra', '', 'structured-data');
   }
 }
 
@@ -325,7 +325,7 @@ function collectionSchema(label, html, expectedCanonical, positionsStart, expect
       const img = Array.isArray(item.image) ? item.image[0] : item.image;
       ok(label + ': item ' + idx + ' image has url/dimensions', !!img && !!img.url && img.width > 0 && img.height > 0, JSON.stringify(img), 'structured-data');
       const author = resolver(nodes)(item.author);
-      ok(label + ': item ' + idx + ' author resolves to Person', !!author && author.name === 'Naina Devi' && (Array.isArray(author.alternateName) ? author.alternateName : [author.alternateName]).includes('Naina Jangra'), '', 'structured-data');
+      ok(label + ': item ' + idx + ' author resolves to Person', !!author && author.name === 'Naina Jangra' && (Array.isArray(author.alternateName) ? author.alternateName : [author.alternateName]).includes('Naina Devi'), '', 'structured-data');
     });
   }
   checkBreadcrumb(label, nodes, expectedCanonical);
@@ -580,7 +580,7 @@ function collectionSchema(label, html, expectedCanonical, positionsStart, expect
       ok(label + ': schema dateModified valid and >= published', validDate(article.dateModified) && new Date(article.dateModified) >= new Date(article.datePublished), (article.datePublished || '') + ' -> ' + (article.dateModified || ''), 'structured-data');
       const author = resNode(article.author);
       const publisher = resNode(article.publisher);
-      ok(label + ': schema author resolves to Person Naina Devi (Naina Jangra)', !!author && author['@type'] === 'Person' && author.name === 'Naina Devi' && (Array.isArray(author.alternateName) ? author.alternateName : [author.alternateName]).includes('Naina Jangra'), JSON.stringify(article.author), 'structured-data');
+      ok(label + ': schema author resolves to Person Naina Jangra', !!author && author['@type'] === 'Person' && author.name === 'Naina Jangra' && (Array.isArray(author.alternateName) ? author.alternateName : [author.alternateName]).includes('Naina Devi'), JSON.stringify(article.author), 'structured-data');
       ok(label + ': schema publisher is Person/Organization and resolves', !!publisher && ['Person', 'Organization'].includes(publisher['@type']) && !!publisher.name, JSON.stringify(article.publisher), 'structured-data');
       ok(label + ': schema author @id matches Person node', article.author && author && article.author['@id'] === author['@id'], '', 'structured-data');
       const articleNode = nodeByType(nodes, 'Blog') || null;
@@ -631,7 +631,7 @@ function collectionSchema(label, html, expectedCanonical, positionsStart, expect
       let valid = false;
       const bm = /^\/blog\/([^/?#]+)$/.exec(pathOnly);
       if (bm) valid = allSlugs.has(bm[1]) && bm[1] !== slug;
-      else valid = ['/', '/services', '/projects', '/contact', '/about', '/blog', '/privacy'].includes(pathOnly);
+      else valid = ['/', '/services', '/projects', '/projects/dailymate-ai', '/projects/bandbuddy-ai', '/projects/exotic-salon', '/projects/quizzy-class', '/projects/maa-mansa-devi-glass-works', '/contact', '/about', '/blog', '/privacy'].includes(pathOnly);
       ok(label + ': valid internal link ' + x.href, valid, '', 'links');
       ok(label + ': internal link target not blank/noopener-only', x.target !== '_blank', x.href, 'links');
       internalRoutes.add(pathOnly);
@@ -734,6 +734,7 @@ function collectionSchema(label, html, expectedCanonical, positionsStart, expect
     ok('sitemap has no duplicate locs', new Set(locs).size === locs.length, '', 'sitemap');
     const postLocs = locs.filter(l => l.startsWith(EXPECTED + '/blog/'));
     ok('sitemap post entries have lastmod', [...sitemap.body.matchAll(/<url>[\s\S]*?<loc>([^<]+\/blog\/[^<]+)<\/loc>[\s\S]*?<\/url>/g)].every(m => /<lastmod>\d{4}-\d{2}-\d{2}/.test(m[0])), '', 'sitemap');
+    ok('sitemap static entries have lastmod', [...sitemap.body.matchAll(/<url>[\s\S]*?<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g)].filter(m => !/\/blog\/[^<]+<\/loc>/.test(m[0]) && !/<loc>[^<]+\/blog<\/loc>/.test(m[0])).every(m => /<lastmod>\d{4}-\d{2}-\d{2}/.test(m[0])), '', 'sitemap');
     ok('sitemap does not contain hidden/noindex test fixtures', !locs.some(l => /hidden|noindex|draft/.test(l)), '', 'sitemap');
   }
   const robots = await request('/robots.txt');

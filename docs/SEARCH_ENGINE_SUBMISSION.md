@@ -27,8 +27,8 @@ Canonical policy: every canonical, Open Graph URL, sitemap URL and schema URL us
 ## 3. XML sitemap
 
 - Live endpoint: `https://naina-jangra.vercel.app/sitemap.xml` (rewrites to `api/sitemap.js`).
-- Includes all public static routes (`/`, `/about`, `/services`, `/skills`, `/journey`, `/projects`, `/blog`, `/contact`, `/privacy`) and published, indexable blog posts.
-- Static routes omit `lastmod` because there is no reliable per-file timestamp; blog posts use their real `updated_at` / `published_at` / `created_at` date.
+- Includes all public static routes (`/`, `/about`, `/services`, `/skills`, `/journey`, `/projects`, `/blog`, `/contact`, `/privacy`, `/privacy-policy`) and published, indexable blog posts.
+- Static routes use the shared `STATIC_CONTENT_LASTMOD` date (`2026-12-28`, the last recorded content release); update that constant on the next approved content release. Blog posts use their `updated_at` date, including the `2026-12-28T15:49:25.000Z` render-time overlay timestamp for the pending Migration 005 content upgrade.
 - Manual regeneration helper: `scripts/generate-sitemap.js` (requires Supabase credentials; keep its static route list and robots output in sync with `api/sitemap.js` and `robots.txt`).
 
 ## 4. URL inspection checklist
