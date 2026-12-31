@@ -1,4 +1,6 @@
-# External profile descriptions — Naina Jangra
+# External profile descriptions - Naina Jangra
+
+> **Update note (31 Dec 2026):** This is an earlier profile-description draft. The authoritative, copy-paste-ready values are in `GITHUB_LINKEDIN_ACTION_CHECKLIST.md`. Where values differ, use the checklist.
 
 Use the same identity everywhere: **Naina Jangra**, with **Naina Devi** retained only as an earlier-name reference where useful, from **Kaithal, Haryana, India**, pursuing a **BCA at MDU University** and learning **Digital Marketing with AI**. Official portfolio: **https://naina-jangra.vercel.app/**.
 

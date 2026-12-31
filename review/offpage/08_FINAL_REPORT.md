@@ -7,6 +7,8 @@
 
 > **Approval-first note:** Everything in this folder is local working material under `review/offpage/`, which is excluded from Vercel uploads by `.vercelignore`. Website code was not modified. The earlier uncommitted Privacy Policy work and its `/privacy-policy` deployment approval remain separate and untouched.
 
+> **Latest update (31 Dec 2026):** This file is retained as the 22 Dec 2026 research record. The current verified status is in `docs/NAINA_JANGRA_SEO_DIGITAL_PR_FINAL_REPORT.md` and `review/offpage/reports/weekly-seo-report-2026-12-31.md`: portfolio deployed, GitHub repository metadata/README/topics/archive completed via API, IndexNow 25 URLs submitted, audit 25 pages / 210 checks passed / 0 failed; GitHub profile fields/social links/pins, LinkedIn and GSC remain manual.
+
 ---
 
 ## Executive snapshot

@@ -27,8 +27,8 @@ Canonical policy: every canonical, Open Graph URL, sitemap URL and schema URL us
 ## 3. XML sitemap
 
 - Live endpoint: `https://naina-jangra.vercel.app/sitemap.xml` (rewrites to `api/sitemap.js`).
-- Includes all public static routes (`/`, `/about`, `/services`, `/skills`, `/journey`, `/projects`, `/blog`, `/contact`, `/privacy`, `/privacy-policy`) and published, indexable blog posts.
-- Static routes use the shared `STATIC_CONTENT_LASTMOD` date (`2026-12-28`, the last recorded content release); update that constant on the next approved content release. Blog posts use their `updated_at` date, including the `2026-12-28T15:49:25.000Z` render-time overlay timestamp for the pending Migration 005 content upgrade.
+- Includes all public static routes (`/`, `/about`, `/services`, `/skills`, `/journey`, `/projects`, `/projects/dailymate-ai`, `/projects/bandbuddy-ai`, `/projects/exotic-salon`, `/projects/quizzy-class`, `/projects/maa-mansa-devi-glass-works`, `/blog`, `/contact`, `/privacy`, `/privacy-policy`) and published, indexable blog posts.
+- Static routes use the shared `STATIC_CONTENT_LASTMOD` date (`2026-12-31`, the last recorded content release); update that constant on the next approved content release. Blog posts use their `updated_at` date, including the `2026-12-28T15:49:25.000Z` render-time overlay timestamp for the pending Migration 005 content upgrade.
 - Manual regeneration helper: `scripts/generate-sitemap.js` (requires Supabase credentials; keep its static route list and robots output in sync with `api/sitemap.js` and `robots.txt`).
 
 ## 4. URL inspection checklist
@@ -46,6 +46,8 @@ Canonical policy: every canonical, Open Graph URL, sitemap URL and schema URL us
 - Run the offline GEO audit before every deployment: `npm run audit:geo` (runs `node scripts/geo-audit.js`).
 
 ## 6. IndexNow
+
+**Status (31 Dec 2026):** Key file confirmed live; `node scripts/indexnow-submit.js` submitted **25 production URLs** from `/sitemap.xml` → **HTTP 200 OK**. Google does not use IndexNow, so the Google Search Console steps in section 1 remain manual.
 
 Key generated for this project: `519f88de21587556cfb3f75d1f36825f`.
 

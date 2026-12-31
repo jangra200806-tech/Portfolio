@@ -1,7 +1,7 @@
 # GitHub, LinkedIn & GSC Manual Action Checklist — Naina Jangra
 
 **Prepared:** 31 December 2026  
-**Status:** Portfolio changes committed (`18a9e78`), pushed to `seo/github-portfolio-phase1-2` and `main`, and deployed to production. GitHub profile/repository metadata and LinkedIn edits remain manual pending — none of those remote profile changes below have been applied. Google Search Console steps also remain manual.  
+**Status (updated 31 December 2026):** Portfolio changes are committed (`18a9e78`), pushed to `seo/github-portfolio-phase1-2` and `main`, and deployed to production. GitHub repository README, descriptions, topics, broken-homepage cleanup and duplicate-repository archive were applied through the GitHub API and verified (README commit `a247de5`). **Remaining manual items:** GitHub profile name/bio/location and social links (the available GitHub API credential had no profile-write/user scope; social links have no REST write endpoint), pin six repositories (no GitHub API for profile pins), LinkedIn profile/Featured edits and logged-out verification, and Google Search Console sitemap/indexing actions.  
 **Scope:** GitHub profile + repository metadata, LinkedIn manual profile edits, and Google Search Console steps after the portfolio deploy.  
 **Not in scope here:** Blogger edits, paid directories, fake profiles, spam links, username changes, repository deletion.
 
@@ -15,6 +15,8 @@
 ---
 
 ## 1. GitHub profile fields
+
+> **Status: NOT APPLIED — manual only.** The available GitHub credential returned HTTP 404 for `PATCH /user` (profile writes require profile/user permission), so the fields below still need to be saved in **GitHub → Settings → Profile**.
 
 Open https://github.com/settings/profile while logged in as `jangra200806-tech`.
 
@@ -43,6 +45,8 @@ Aspiring Web Developer | AI Enthusiast | Digital Creator | BCA Student at MDU | 
 ---
 
 ## 2. GitHub profile README
+
+> **Status: README, repository description and topics APPLIED via GitHub API on 31 Dec 2026 (README commit `a247de5`) and verified against the draft below.** The manual steps remain for reference and optional independent verification.
 
 The profile README is shown from the repository whose name matches the username: `jangra200806-tech`.
 
@@ -147,9 +151,11 @@ Topics: `profile-readme`, `github-profile`, `portfolio`, `projects`.
 
 ## 3. GitHub repository descriptions, homepages and topics
 
+> **Status (31 Dec 2026): repository metadata updates APPLIED via GitHub API and verified.** Topics added to `dailymate-ai`, `Band-Buddy-Ai`, `exotic-salon-website`, `Glass-work`, `Quizzy-class`, `Portfolio`, `Blog-Agent`, `smart-glass-assistant`, `naina` and `jangra200806-tech`. `Glass-work` homepage/description, `Portfolio` description, `Blog-Agent` description and `jangra200806-tech` description updated. Broken homepage URLs removed from `smart-glass-assistant`, `naina`, `Gyan-Gurukul-AI` and `Mychatbot` (Mychatbot also had the same 404 Replit URL; it was not in the original 13-repository table). Holds kept: `Gyan-Gurukul-AI` description/topics remain blank and `jangra2008` was left untouched. `maa-mansa-evi-glass-work-website` was archived (see section 4). The manual steps and table below remain the source of truth for reference.
+
 Open each repository → **Settings** (or the gear icon beside About) → edit Description, Website and Topics → **Save changes**.
 
-All 13 repositories currently have zero topics. Add only the topics below.
+All 13 repositories originally had zero topics. The approved topics are listed below.
 
 | Repository | Website / homepage action | Recommended description | Topics |
 |---|---|---|---|
@@ -172,6 +178,8 @@ All 13 repositories currently have zero topics. Add only the topics below.
 ---
 
 ## 4. Pin repositories and archive the empty duplicate
+
+> **Status:** Pin order is **manual only** — GitHub exposes no API mutation for profile pins, and no pinned repositories were detected via GraphQL. Archive is **DONE** — `maa-mansa-evi-glass-work-website` is archived (`archived=true`) and was not deleted.
 
 ### Pin order (Profile → Customize your pins)
 
@@ -199,6 +207,8 @@ Canonical Maa Mansa repository is `Glass-work`. `maa-mansa-evi-glass-work-websit
 ---
 
 ## 5. LinkedIn manual edits
+
+> **Status: NOT APPLIED — manual only.** LinkedIn returned HTTP 999 during automated checks, so these steps must be done and checked manually in a logged-out/incognito browser. Do not change the LinkedIn username/URL.
 
 LinkedIn returned HTTP 999 during automated checks, so these steps must be checked manually in a logged-out/incognito browser after editing. Do not change the LinkedIn username/URL.
 
@@ -250,11 +260,15 @@ I am open to freelance website projects, internships and collaborations.
 
 Save any future LinkedIn posts as drafts first and publish only after separate approval.
 
+### LinkedIn post drafts (ready, not published)
+
+Five original LinkedIn post drafts are ready in `docs/NAINA_JANGRA_BRAND_AUTHORITY_DRAFTS.md` section 6 (What building my portfolio taught me; DailyMate AI; Band Buddy AI; Exotic Salon website; What I learned about being findable online). They remain **drafts only**. After the profile edits are saved, publish at most one post at a time only with separate approval, use real screenshots, do not invent metrics, and record the live post URL and any verified links.
+
 ---
 
 ## 6. After the portfolio is deployed: Google Search Console (GSC)
 
-The portfolio changes are now deployed to production. Complete these GSC steps manually in Google Search Console.
+The portfolio changes are now deployed to production. **IndexNow was submitted on 31 Dec 2026: 25 production URLs from `/sitemap.xml` returned HTTP 200 OK** (this helps IndexNow participants such as Bing/Yandex, not Google). **Google Search Console remains manual**; complete these GSC steps in Google Search Console.
 
 1. Open Google Search Console for the portfolio property.
 2. Confirm the deployed pages serve the new identity and links:
@@ -321,5 +335,8 @@ Committed as `18a9e78` on `seo/github-portfolio-phase1-2`, fast-forwarded to `ma
 - `scripts/test-seo.js` valid internal routes extended for the five case-study pages
 - Verified locally: `npm test` → **908 passed, 0 failed, 0 warnings**; blog-agent upgrade checks → **77 passed, 0 failed**
 - Verified live on production: homepage, `/projects`, all five case-study pages, `/about`, `/contact`, both privacy pages, `/sitemap.xml` and `assets/css/case-study.css` return **HTTP 200**; `/projects` links all five case studies; `/sitemap.xml` includes all five case-study URLs; footer profile links with `rel="me"` are present; homepage Person schema uses `Naina Jangra` with alternate `Naina Devi`
+- GitHub repository actions completed via API on 31 Dec 2026 and verified: profile README commit `a247de5`; topics on 10 repositories; descriptions/homepages as listed in section 3; broken homepage URLs removed from four repositories; `maa-mansa-evi-glass-work-website` archived (`archived=true`)
+- IndexNow submitted 25 URLs from the production sitemap on 31 Dec 2026 → **HTTP 200 OK**
+- Fresh read-only off-page audit on 31 Dec 2026: **25 pages / 210 checks passed / 0 failed**, 69 internal links/assets checked / 0 broken, 25 sitemap URLs; backlink tracker 39 rows, 0 errors, 2 expected warnings; report saved at `review/offpage/reports/weekly-seo-report-2026-12-31.md`
 
-GitHub profile/repository metadata edits and LinkedIn edits were **not** applied remotely in this phase; use sections 1–5 above to complete them manually, then follow section 6 for GSC.
+**Still manual:** GitHub profile fields + social links (section 1), pin order (section 4), LinkedIn edits and verification (section 5), Google Search Console sitemap/Request Indexing (section 6), and the held items `Gyan-Gurukul-AI`/`jangra2008`. Blogger remote edits remain out of scope and untouched.

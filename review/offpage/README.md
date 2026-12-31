@@ -6,6 +6,8 @@
 
 > This folder lives under `review/`, which is ignored by `.vercelignore` and is not part of the public website. Website code, Supabase/database, admin panel, Blogger automation and the pending Privacy Policy changes were not modified.
 
+> **Status update (31 Dec 2026):** The portfolio identity/case-study update is deployed (`18a9e78`), GitHub repository README/metadata/topics/broken-URL cleanup/archive were applied via the GitHub API (`a247de5` README commit), and IndexNow accepted 25 production URLs (HTTP 200 OK). Profile fields/social links/pins, LinkedIn and Google Search Console actions remain manual. Latest read-only weekly report: `reports/weekly-seo-report-2026-12-31.md`. Current consolidated handover: `docs/NAINA_JANGRA_SEO_DIGITAL_PR_FINAL_REPORT.md`.
+
 ## Start here
 
 | Task | File |

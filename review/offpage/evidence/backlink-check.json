@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-24T04:59:27.069Z",
+  "checkedAt": "2026-12-31T15:56:10.532Z",
   "note": "HTTP 401/403/429/999 means automated access is blocked; it is not proof of a broken link. A 2xx profile page does not by itself prove the target link is present or followed. Verify profile-field links manually while logged in.",
   "results": [
     {
@@ -11,8 +11,8 @@
       "classification": "reachable",
       "title": "jangra200806-tech (Naina) · GitHub",
       "containsPortfolioDomain": true,
-      "length": 177923,
-      "ms": 834,
+      "length": 176388,
+      "ms": 807,
       "error": null
     },
     {
@@ -22,10 +22,10 @@
       "finalUrl": "https://github.com/jangra200806-tech/Portfolio",
       "reachable": true,
       "classification": "reachable",
-      "title": "GitHub - jangra200806-tech/Portfolio: PORTFOLIO · GitHub",
+      "title": "GitHub - jangra200806-tech/Portfolio: Personal portfolio and blog of Naina Jangra — web developer, AI enthusiast and digital creator. · GitH",
       "containsPortfolioDomain": true,
-      "length": 338967,
-      "ms": 794,
+      "length": 356299,
+      "ms": 833,
       "error": null
     },
     {
@@ -37,8 +37,8 @@
       "classification": "manual verification required (anti-bot/access block)",
       "title": "Attention Required! | Cloudflare",
       "containsPortfolioDomain": false,
-      "length": 5572,
-      "ms": 68,
+      "length": 5596,
+      "ms": 73,
       "error": null
     },
     {
@@ -50,8 +50,8 @@
       "classification": "reachable",
       "title": "Naina (@NainaJangra) | Hashnode",
       "containsPortfolioDomain": true,
-      "length": 108035,
-      "ms": 656,
+      "length": 107936,
+      "ms": 832,
       "error": null
     }
   ],

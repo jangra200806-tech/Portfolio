@@ -3,7 +3,7 @@
 **Prepared:** 2026-12-21  
 **Official identity:** Naina Jangra (earlier name reference: Naina Devi)
 **Official domain:** https://naina-jangra.vercel.app/  
-**Status:** Local preparation only. Nothing here has been submitted, published externally, committed, pushed or deployed.
+**Status:** Earlier preparation plan. **Update 31 Dec 2026:** G1 deployed (`18a9e78`), G3 production verification passed (live audit 25 pages / 210 checks passed / 0 failed), and IndexNow submitted 25 URLs with HTTP 200 OK. G2 Migration 005, G4 Google Search Console/Bing manual actions, GitHub profile fields/social links/pins, LinkedIn and Blogger remote edits remain pending. See `docs/NAINA_JANGRA_SEO_DIGITAL_PR_FINAL_REPORT.md` for the current verified status.
 
 ## 1. What “AI GEO” means for this site
 
@@ -44,12 +44,12 @@ Complete these before serious outreach so anyone who checks a link sees the stro
 
 | Gate | Action | Status |
 |---|---|---|
-| G1 | Deploy the approved latest static site to production | Pending explicit approval |
+| G1 | Deploy the approved latest static site to production | **Done** — deployed 31 Dec 2026 (commit `18a9e78`) |
 | G2 | Apply reviewed Migration 005 only after independent approval and postflight verification | Pending approval; do not apply now |
-| G3 | Verify production HTML, canonicals, robots, sitemap, schema and `llms.txt` | Pending deployment |
-| G4 | Submit sitemap in Google Search Console and Bing Webmaster Tools | Owner action; requires account access |
-| G5 | Set up IndexNow key + key file + environment variable, then submit | Owner action |
-| G6 | Fix any live-only issues reported by `scripts/test-seo.js` | Pending deployment |
+| G3 | Verify production HTML, canonicals, robots, sitemap, schema and `llms.txt` | **Done** — live audit 25 pages / 210 checks passed / 0 failed (31 Dec 2026) |
+| G4 | Submit sitemap in Google Search Console and Bing Webmaster Tools | Pending manual owner action; requires account access |
+| G5 | Set up IndexNow key + key file + environment variable, then submit | **Done** — key file live; 25 URLs submitted via IndexNow → HTTP 200 OK (31 Dec 2026) |
+| G6 | Fix any live-only issues reported by `scripts/test-seo.js` | **No live issues found** in the 31 Dec 2026 read-only live audit; re-run `scripts/test-seo.js` after Migration 005 approval |
 
 **Important:** Do not begin paid or high-volume outreach while the production deployment is broken or outdated; links pointing to an error page waste effort.
 
